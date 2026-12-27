@@ -95,6 +95,7 @@ button.on{background:linear-gradient(180deg,#ffd98a,#f2b84b);border-color:#a86f1
 .card{max-width:560px;width:100%;max-height:94dvh;overflow-y:auto;padding:22px 24px;text-align:center}
 .card h1{margin:2px 0 2px;font-size:34px;color:#5b3d16;letter-spacing:2px;text-shadow:0 2px 0 #fff6}
 .card .sub{color:#7a5a2e;font-weight:700;margin-bottom:12px}
+#visitorCount{color:#7a5a2e;font-size:12.5px;font-weight:700;margin:-6px 0 10px}
 .modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .modes button{flex:1;min-width:130px;padding:10px 6px}
 .modes small{display:block;font-weight:600;color:#7a5a2e;margin-top:2px}
@@ -272,6 +273,7 @@ button.on{background:linear-gradient(180deg,#ffd98a,#f2b84b);border-color:#a86f1
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
   <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v1.2 城牆連續版</div>
+  <div id="visitorCount" style="display:none" aria-live="polite"></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
   <div style="font-weight:800;color:#6b4a1f;margin-top:10px">🗺️ 地圖尺寸（預設 256×256）</div>
   <div class="modes" id="mapRow">
@@ -314,6 +316,34 @@ button.on{background:linear-gradient(180deg,#ffd98a,#f2b84b);border-color:#a86f1
  </div>
 </div>
 
+<script>
+/* 訪客計數器：跨裝置累計（Abacus 免註冊公開計數 API，GitHub Pages 靜態版亦可用）。
+   同一裝置同一天只計一次（localStorage 記日期），當天再開啟只讀取不遞增；
+   API 失敗或逾時就靜默隱藏，不顯示錯誤、不擋遊戲。 */
+(function(){
+ var el=document.getElementById('visitorCount');
+ if(!el||!window.fetch)return;
+ var KEY='mengya-visitor-day-v1';
+ var now=new Date();
+ var day=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+ var counted=false;
+ try{counted=localStorage.getItem(KEY)===day;}catch(e){}
+ var url='https://abacus.jasoncameron.dev/'+(counted?'get':'hit')+'/mengya-empire-coffeeean-2026/visits';
+ var ctrl=window.AbortController?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+ fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+  if(timer)clearTimeout(timer);
+  if(!r.ok)throw new Error('counter '+r.status);
+  return r.json();
+ }).then(function(d){
+  var n=d&&typeof d.value==='number'?d.value:null;
+  if(n===null||!isFinite(n)||n<1)return;
+  if(!counted){try{localStorage.setItem(KEY,day);}catch(e){}}
+  el.textContent='👥 已有 '+n.toLocaleString('zh-TW')+' 位旅人造訪';
+  el.style.display='';
+ }).catch(function(){if(timer)clearTimeout(timer);});
+})();
+</script>
 <script>
 "use strict";
 /* ============ 萌芽帝國：文明物語 V1 ============ */
