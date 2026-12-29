@@ -652,7 +652,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v3.2 村莊生命感版</div>
+  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v3.3 海洋漁業版</div>
   <div id="visitorCount" style="display:none" aria-live="polite"></div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
@@ -686,11 +686,11 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
    <b>野生動物與狩獵</b>：野兔、野鹿、山豬、野狼、野熊依棲息地分布（草原／森林／森林深處／山區），會覓食、逃跑、反擊、群獵與冬眠，氣候季節會影響行為。選村民後點動物、或點村民面板「🏹 狩獵」再點動物即可狩獵；動物死後變成屍體資源，村民採集食物（單次上限 15）搬回倉庫才入帳。野熊不會主動追人，只在領域內警告、被攻擊才反擊，追擊距離有限、離開領域就返回；主城周邊大範圍不會生成猛獸。非戰鬥村民遇到熊／野狼／山豬會提早加速逃回主城，生命低於 55% 也會撤退休養。在研究所研究「狩獵術」可解鎖獵人職業（遠程狩獵，狩獵熊仍要小心牠 300 生命）。村民面板可切換行為模式：主動攻擊／防禦反擊／低血量撤退（預設）／禁止戰鬥。<br>
    <b>視野</b>：人物走到建築或樹木後方時，遮住他的建築／樹木會自動變半透明，人物也會以透視輪廓顯示，不會被完全擋住找不到；站在建築前方的人物則正常顯示在建築前面。建築已縮小比例並同步地基、碰撞與點擊判定，村民可在建築之間自然穿梭，不會卡住或穿牆。<br>
    <b>軍事與防禦</b>：村莊時代可建尖木防禦牆與城門，城堡時代（規格王國時代）建石基強化木牆並可升級石磚城牆，帝國時代雙層強化石牆；建造選單選城牆後有<b>單格／直線（起點→終點）／矩形封閉</b>三種模式：單指點選位置（自動吸附格子）、單指拖曳移動地圖、雙指縮放，拖曳與縮放不會誤建；預覽綠=可建、紅=占用/資源不足、黃=等待確認，即時顯示格數/資源/施工時間，<b>按「確認建造」才扣資源</b>，可用上下左右微調與旋轉方向。城牆節點連線自動連接：單格只顯示堡柱、相鄰兩格之間生成牆段、持續建造中間節點變連續牆體，自動辨識直線/90度轉角/T字/十字並與箭塔銜接，拆除或摧毀後相鄰牆段即時更新；文明升級後點城牆可一鍵「全部強化城牆」，不必拆除重建。城門可手動開關（點城門面板「開啟城門／關閉城門」，建成與舊存檔預設關閉，門頂有🔓/🔒標示與開關動畫）：開啟時所有人可通行（敵軍也能進來，要小心），關閉時己方也不可穿越，敵軍必須破壞城門（獨立血量、可修繕）才能進入，敵軍 AI 會攻擊關閉的城門開缺口；點城牆可升級、修繕、拆除，被摧毀立即形成缺口。研究所新增<b>弓術/護甲/特殊兵種</b>科技（消耗資源與研究時間）：強化弓弦、精準射擊、高級箭術、火焰箭術解鎖<b>烈弓手</b>（火焰箭燃燒3/秒持續4秒、對木造建築+30%，射箭場訓練）；強化木盾、鐵製盾牌、強化護甲、城防工藝讓<b>盾兵</b>（村莊時代兵營訓練，高防低攻）與城牆更硬；野獸馴化（特殊兵種）解鎖<b>劍齒虎獵人</b>（人口2，猛虎突襲150%冷卻12秒、視野12、對野生動物+30%，兵營訓練）。<br>
-   <b>海洋與漁業</b>：地圖外圍是不規則海岸與海洋、中央有大型湖泊（128/256 水域約 20%、384 約 25%、512 約 30%），四國主城旁約 11 格各有漁塘，開局畫面就看得到藍色水面與魚群（小地圖🐟標記、右下「🎣 漁塘」可把鏡頭移到岸邊）；更新前的舊存檔保留原地形，海洋與漁塘只出現在新王國的地圖。村民、士兵與陸地動物不能進入淺水/深水，尋路會自動繞過湖海；一般建築不能蓋在水上。選村民點水面魚群會自動到最近岸邊釣魚（6 秒得 5 食物、攜帶 20 後搬回倉庫/主城），也可指派「🎣 漁夫」職業或用自動分配。村莊時代解鎖漁夫小屋（須蓋在海岸/湖岸邊）與簡易漁船，城堡時代解鎖漁業碼頭（規格的城鎮時代對應本作城堡時代）；漁船只能在水域移動，會自動找魚群捕魚再回小屋/碼頭卸貨。捕魚效率：夏 +10%、秋 +20%、冬 -30%，暴風雨降低漁船作業。運輸船/戰艦/海戰為後續階段，尚未開放。<br>
+   <b>海洋與漁業</b>：地圖外圍是不規則海岸與海洋、中央有大型湖泊（128/256 水域約 20%、384 約 25%、512 約 30%），四國主城旁約 11 格各有漁塘，開局畫面就看得到藍色水面與魚群（小地圖🐟標記、右下「🎣 漁塘」可把鏡頭移到岸邊）；更新前的舊存檔保留原地形，海洋與漁塘只出現在新王國的地圖。村民、士兵與陸地動物不能進入淺水/深水，尋路會自動繞過湖海；一般建築不能蓋在水上。選村民點水面魚群會自動到最近岸邊釣魚（6 秒得 5 食物、攜帶 20 後搬回倉庫/主城），也可指派「🎣 漁夫」職業或用自動分配。村莊時代解鎖漁夫小屋（須蓋在海岸/湖岸邊）與簡易漁船，城堡時代解鎖漁業碼頭（規格的城鎮時代對應本作城堡時代）；漁船只能在水域移動，會自動找魚群捕魚再回小屋/碼頭卸貨。v3.3 海洋漁業：普通魚群數量增加 80%（自然隨機分布、耗盡後緩慢再生）；外海深海區另有少數鮪魚／旗魚大型魚類（體型約普通魚 1.5～2 倍、漁船捕撈 12 秒得 20 食物＝收益 2 倍、時間 1.5 倍，岸邊釣不到，須在海岸蓋漁夫小屋派漁船出海）。敵對王國也會蓋漁夫小屋（先漁塘、後海岸第二座）生產漁船自動出海捕魚（含深海大魚）卸貨，敵船帆旗與水面光圈顯示其王國顏色，敵我共享同一批魚群。捕魚效率：夏 +10%、秋 +20%、冬 -30%，暴風雨降低漁船作業。運輸船/戰艦/海戰為後續階段，尚未開放。<br>
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
    <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許劍士（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
-   <b>V3.2 村莊生命感</b>：已完工民宅煙囪冒出淡灰白炊煙（獨立透明粒子、每棟頻率大小速度隨機、隨風向飄移，冬季較濃、夏季較淡；施工中與被摧毀不冒煙），市集與漁夫小屋煙囪同樣冒煙；主城旗幟依各時代旗桿位置隨風飄動，兵營軍旗與布幔、研究所布幔、市集布棚輕微擺動，漁夫小屋水面波紋擴散（漁船浮動照舊），民宅夜晚窗戶透出暖黃燈光。樹冠與草叢、農作物隨風搖晃（陣風時更明顯），秋季偶爾飄落樹葉、冬季偶爾飄雪、晴天偶有蝴蝶與飛鳥掠過，河水流紋與海岸浪花照舊緩慢流動。本作沒有鐵匠鋪，火星特效套用在兵營火盆與研究所火炬（明火建築）。所有環境動畫各自隨機相位、只在可視範圍播放，每座煙囪最多 3~5 個煙霧粒子、地圖縮小時自動減量，不阻擋觸控與選取，不影響戰鬥、資源、尋路與存檔；「王國管理→遊戲設定→🌿 環境特效」可整體開關。<br><b>V3.1 自然生態</b>：森林（大/中/小橡樹、松樹、枯木、樹樁）、果樹（蘋果/李子/野莓，開花→結果→成熟→採集後→冬季休眠）、石礦與橙晶鐵礦全面換上立體 Sprite（每種 3 種外觀變化）；草地/泥土/沙灘/雪地改完整地形貼圖無縫拼接、相鄰地形波浪過渡不再棋盤格，建造模式才顯示格線；河流湖泊海洋依相鄰地形自動連接直線/轉角/交會，岸邊沙灘入水、海浪泡沫沿岸、河水流紋、蘆葦碎石與魚群；四季樹冠（春新芽開花、夏茂密、秋橘黃落葉、冬積雪冰河）同步變化，深海永不結冰。王國管理→遊戲設定可切換低/中/高/自動畫質。座標、資源、碰撞、尋路與存檔不變。<br>
+   <b>V3.3 海洋漁業</b>：普通魚群增至舊版 1.8 倍（128 圖 22 群／256 圖 32 群／384 圖 47 群／512 圖 65 群，含四國漁塘魚群），隨機成簇分布、位置帶自然偏移，耗盡後原地緩慢再生。外海深水區新增深海大型魚類鮪魚與旗魚（約普通魚群數 18%：4／6／8／12 群），體型 1.5～2 倍、有游動與較大水面波紋，小地圖以較大亮青點標示；漁船捕撈大魚 12 秒得 20 食物（普通魚 8 秒得 10，收益 2 倍、時間 1.5 倍），村民岸邊釣不到深海大魚。漁船自動選魚只選同一連通水域（漁塘船不會鎖定到不了的海洋魚群），並每隔一趟優先捕深海大魚；卸貨只回同一水域的漁夫小屋／碼頭。敵對王國村莊時代起蓋漁夫小屋生產漁船（先主城旁漁塘、之後海岸第二座出海），敵方漁船自動捕魚（含大魚）回小屋卸貨入其國庫，帆旗與光圈為其王國色；進攻頻率與其他機制不變。舊存檔讀取時魚群自動補增至新數量（含深海大魚，原地形無外海深水時只補普通魚群）。<br><b>V3.2 村莊生命感</b>：已完工民宅煙囪冒出淡灰白炊煙（獨立透明粒子、每棟頻率大小速度隨機、隨風向飄移，冬季較濃、夏季較淡；施工中與被摧毀不冒煙），市集與漁夫小屋煙囪同樣冒煙；主城旗幟依各時代旗桿位置隨風飄動，兵營軍旗與布幔、研究所布幔、市集布棚輕微擺動，漁夫小屋水面波紋擴散（漁船浮動照舊），民宅夜晚窗戶透出暖黃燈光。樹冠與草叢、農作物隨風搖晃（陣風時更明顯），秋季偶爾飄落樹葉、冬季偶爾飄雪、晴天偶有蝴蝶與飛鳥掠過，河水流紋與海岸浪花照舊緩慢流動。本作沒有鐵匠鋪，火星特效套用在兵營火盆與研究所火炬（明火建築）。所有環境動畫各自隨機相位、只在可視範圍播放，每座煙囪最多 3~5 個煙霧粒子、地圖縮小時自動減量，不阻擋觸控與選取，不影響戰鬥、資源、尋路與存檔；「王國管理→遊戲設定→🌿 環境特效」可整體開關。<br><b>V3.1 自然生態</b>：森林（大/中/小橡樹、松樹、枯木、樹樁）、果樹（蘋果/李子/野莓，開花→結果→成熟→採集後→冬季休眠）、石礦與橙晶鐵礦全面換上立體 Sprite（每種 3 種外觀變化）；草地/泥土/沙灘/雪地改完整地形貼圖無縫拼接、相鄰地形波浪過渡不再棋盤格，建造模式才顯示格線；河流湖泊海洋依相鄰地形自動連接直線/轉角/交會，岸邊沙灘入水、海浪泡沫沿岸、河水流紋、蘆葦碎石與魚群；四季樹冠（春新芽開花、夏茂密、秋橘黃落葉、冬積雪冰河）同步變化，深海永不結冰。王國管理→遊戲設定可切換低/中/高/自動畫質。座標、資源、碰撞、尋路與存檔不變。<br>
    <b>V3.0 小地圖修整</b>：小地圖不再是整片黑色框——已探索區顯示地形顏色（草原綠、森林深綠、水藍、山灰），未探索區改暗藍灰半透明迷霧、地形輪廓隱約可見（敵軍與敵國領地仍不揭露，打牆敵軍紅點照舊）。白色視野框加粗加深色描邊並保證最小可見尺寸：按＋放大主地圖白框跟著縮小、按－縮小白框變大、移動鏡頭白框即時跟著走，縮放當下立即更新。點（或拖曳）小地圖立即跳鏡頭到該處。手機小地圖面板精簡：預設小圖 64px，點 🗺️ 展開後地圖 116px＋縮放列＋主城／漁塘／領地同一列＋兩行圖例，不再占半個螢幕；主城 ♜、領主金圈、單位圓點、建築方點都放大更清楚。<br>
    <b>V2.9 敵方三國同盟</b>：封面移除地圖種子輸入與顯示（地圖改隨機生成）與休閒難度（舊存檔休閒自動轉普通）。敵方同盟：開拓／村莊時代維持單國進攻與和平保護；城堡時代（第三時代）起進攻改為兩國同時出兵，帝國時代（最後時代）三國同時出兵，60 秒預警顯示同盟各國國名與方向，各國仍須真實訓練備齊軍隊、守全域冷卻與戰敗休整，存活敵國不足時以存活國數出兵。<br>
    <b>V2.8 治癒師強化</b>：神聖之光回復量由最大生命 12% 提升至 30%（自身與周圍友軍皆適用，裝備治療加成照舊疊加），冷卻 18 秒縮短至 12 秒，治療範圍 4 格擴大至 5 格（野外與洞穴皆適用，自動施放判定與範圍預覽同步）；攻擊最多 2 名敵人各 10 點與普通攻擊維持原樣，不復活、不治療建築。<br>
@@ -1913,6 +1913,7 @@ function newGame(mode,mapSize,seed,difficulty){
  logEvent('🌱 王國建立！地圖 '+MAP+'×'+MAP+'（隨機生成）・水域約 '+Math.round((WATER_TARGET[MAP]||.22)*100)+'%，先派村民採集木材與食物。');
  logEvent('🕊️ 和平保護 20 分鐘・難度 '+DIFFICULTY[diffKey].icon+DIFFICULTY[diffKey].n+'：'+DIFFICULTY[diffKey].desc+'。紅/紫/黃三國在遠方發展，先安心建設文明。');
  logEvent('🎣 '+(pondHintText()||'外圍海洋與中央大湖有魚群：選村民點魚群即可到岸邊釣魚。'));
+ logEvent('🐋 外海深水區有鮪魚／旗魚深海大魚（收益 2 倍、捕撈時間 1.5 倍）：在海岸蓋漁夫小屋派漁船出海捕撈，敵國也會出海搶魚。');
  refreshUI();updateLordHud();
 }
 function addBuilding(type,x,y,owner,built,dims){
@@ -2210,9 +2211,12 @@ function commandHunt(u,animal,slot,auto){
  u.task='🏹 狩獵'+ANIMALS[animal.species].n;u.manual=auto?0:60;u.retryT=0;
  moveTo(u,animal.x,animal.y);return true;}
 
-/* ---------- 漁業系統：魚群 / 村民釣魚 / 漁船 ----------
-   魚群初始 200、緩慢自然恢復；村民釣魚 6 秒得 5 食物、攜帶 20 搬回倉庫/主城；
-   漁船只在水域移動，自動找魚群捕魚（8 秒得 10、攜帶 30）回漁夫小屋/碼頭卸貨。
+/* ---------- 漁業系統：魚群 / 村民釣魚 / 漁船（v3.3 海洋漁業） ----------
+   普通魚群數量為舊版 1.8 倍（+80%），自然隨機成簇分布、耗盡後原地緩慢再生；
+   外海深水區另有少數深海大魚（鮪魚/旗魚，體型 1.5~2 倍、收益 2 倍、捕撈時間 1.5 倍）。
+   魚群初始 200；村民岸邊釣魚 6 秒得 5 食物、攜帶 20 搬回倉庫/主城（釣不到深海大魚）；
+   漁船只在水域移動，自動找同一連通水域的魚群捕魚（普通 8 秒得 10、大魚 12 秒得 20、攜帶 30）
+   回同一水域的漁夫小屋/碼頭卸貨；敵我共享魚群與相同規則，敵國也會蓋小屋造船出海。
    季節效率：春 100% 夏 +10% 秋 +20% 冬 -30%；暴風雨降低漁船作業效率。
    運輸船/戰艦/海戰：介面預留（碼頭面板標示未開放），尚未實作。 */
 const NAVAL_RESERVED={transport:{n:'運輸船',open:false},warship:{n:'戰艦',open:false},
@@ -2252,12 +2256,121 @@ function shoreSpotForFish(u,fish){ // 魚群附近最近可釣魚岸邊（陸地
    const score=Math.hypot(tx+.5-u.x,ty+.5-u.y)+dFish*.6;
    if(score<bs){bs=score;best={x:tx+.5,y:ty+.5};}}
  return best;}
+const FISH_BIG_SPECIES={tuna:{n:'鮪魚'},marlin:{n:'旗魚'}};
+function isBigFish(f){return !!(f&&f.kind==='big');}
+function fishName(f){return isBigFish(f)?((FISH_BIG_SPECIES[f.species]||{}).n||'深海大魚'):'魚群';}
+function fishYieldMult(f){return isBigFish(f)?2:1;} // 大魚收益 2 倍
+function fishTimeMult(f){return isBigFish(f)?1.5:1;} // 大魚捕撈時間 1.5 倍
+function fishTargets(){ // 普通魚群 = 舊版數量 +80%；大魚約普通數 18%（頻率較低，維持平衡）
+ const base=MAP<=128?12:MAP<=256?18:MAP<=384?26:36;
+ const normal=Math.round(base*1.8);
+ return{base,normal,big:Math.max(2,Math.round(normal*.18))};}
+let waterCompCache=null;
+function waterComponents(){ // 連通水域標記（漁塘/湖泊/海洋分開）：漁船只選同水域魚群與據點
+ if(waterCompCache&&waterCompCache.tiles===S.tiles&&waterCompCache.map===MAP)return waterCompCache;
+ const label=new Int32Array(MAP*MAP).fill(-1),sizes=[],ocean=[];
+ for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++){
+   if(label[y*MAP+x]>=0||!isBoatWater(S.tiles[y][x].t))continue;
+   const id=sizes.length;let size=0,touchEdge=false;const stack=[x,y];label[y*MAP+x]=id;
+   while(stack.length){const cy=stack.pop(),cx=stack.pop();size++;
+     if(cx===0||cy===0||cx===MAP-1||cy===MAP-1)touchEdge=true;
+     for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+       const nx=cx+dx,ny=cy+dy;
+       if(nx<0||ny<0||nx>=MAP||ny>=MAP||label[ny*MAP+nx]>=0)continue;
+       if(!isBoatWater(S.tiles[ny][nx].t))continue;
+       label[ny*MAP+nx]=id;stack.push(nx,ny);}}
+   sizes.push(size);ocean.push(touchEdge);}
+ waterCompCache={tiles:S.tiles,map:MAP,label,sizes,ocean};
+ return waterCompCache;}
+function waterCompAt(x,y){x=Math.floor(x);y=Math.floor(y);
+ if(x<0||y<0||x>=MAP||y>=MAP||!S||!S.tiles[y])return -1;
+ return waterComponents().label[y*MAP+x];}
+function bigFishComps(){const s=new Set();
+ for(const f of S.fish||[])if(isBigFish(f)){const c=waterCompAt(f.x,f.y);if(c>=0)s.add(c);}
+ return s;}
+function compHasBigFish(comp){return comp>=0&&bigFishComps().has(comp);}
+function buildingWaterComp(b){ // 建築地基周邊鄰接水域：優先有深海大魚的水域，其次較大水域
+ const wc=waterComponents(),big=bigFishComps();let best=-1,bs=-1;
+ for(let dy=-1;dy<=b.h;dy++)for(let dx=-1;dx<=b.w;dx++){
+   if(dx>=0&&dx<b.w&&dy>=0&&dy<b.h)continue;
+   const tx=b.x+dx,ty=b.y+dy;
+   if(tx<0||ty<0||tx>=MAP||ty>=MAP||!isBoatWater(S.tiles[ty][tx].t))continue;
+   const c=wc.label[ty*MAP+tx];if(c<0)continue;
+   const score=(big.has(c)?1e9:0)+wc.sizes[c];
+   if(score>bs){bs=score;best=c;}}
+ return best;}
+function landDistAt(tx,ty,maxR){ // 距最近陸地格距離（地圖外視為海洋延伸，不算陸地）
+ let best=99;
+ for(let dy=-maxR;dy<=maxR;dy++)for(let dx=-maxR;dx<=maxR;dx++){
+   const nx=tx+dx,ny=ty+dy;
+   if(nx<0||ny<0||nx>=MAP||ny>=MAP)continue;
+   if(!isBoatWater(S.tiles[ny][nx].t))best=Math.min(best,Math.hypot(dx,dy));}
+ return best;}
+function makeFish(x,y,kind){
+ const big=kind==='big';
+ const f={id:S.uid++,x,y,amt:200,max:200,kind:big?'big':'normal',
+   species:big?(rngFn()<.5?'tuna':'marlin'):null,
+   scale:big?rnd(1.55,1.95):1, // 大魚體型為普通魚 1.5~2 倍
+   seed:rngFn()*10,phase:rngFn()*10};
+ S.fish.push(f);return f;}
+function normalizeFish(f){ // 舊存檔魚群補欄位（預設普通魚）
+ if(!f)return f;
+ if(f.kind!=='big')f.kind='normal';
+ if(isBigFish(f)){if(!FISH_BIG_SPECIES[f.species])f.species='tuna';
+   if(!(f.scale>=1.5&&f.scale<=2))f.scale=1.75;}
+ else{f.species=null;f.scale=1;}
+ f.max=f.max>0?f.max:200;f.amt=clamp(f.amt||0,0,f.max);
+ if(f.seed===undefined)f.seed=Math.random()*10;
+ if(f.phase===undefined)f.phase=Math.random()*10;
+ return f;}
+function addNormalFish(target){ // 自然隨機分布：均勻撒布 + 成簇偏移 + 間距隨機 + 格內位置偏移
+ let count=(S.fish||[]).filter(f=>!isBigFish(f)).length,attempts=0,added=0;
+ const minSepBase=Math.max(7,MAP/18);
+ while(count<target&&attempts++<24000){
+   let tx,ty;
+   if(S.fish.length&&rngFn()<.42){ // 成簇：以既有魚群為中心隨機方向距離偏移
+     const a=choice(S.fish),ang=rnd(0,6.283),d=rnd(5,20)*clamp(MAP/256,.75,1.6);
+     tx=Math.round(a.x+Math.cos(ang)*d);ty=Math.round(a.y+Math.sin(ang)*d);
+   }else{tx=ri(2,MAP-3);ty=ri(2,MAP-3);}
+   if(tx<2||ty<2||tx>=MAP-2||ty>=MAP-2)continue;
+   if(!isBoatWater(S.tiles[ty][tx].t))continue;
+   if(landDistAt(tx,ty,7)>6&&rngFn()<.62)continue; // 多數近岸（釣得到），少數外海
+   const relax=attempts>14000?.5:attempts>8000?.72:1;
+   const sep=rnd(4.2,minSepBase)*relax; // 間距隨機，避免排列過於整齊
+   if(S.fish.some(f=>Math.hypot(f.x-tx-.5,f.y-ty-.5)<sep))continue;
+   const jx=tx+.5+rnd(-.36,.36),jy=ty+.5+rnd(-.36,.36);
+   if(!isBoatWater(tileTypeAt(jx,jy)))continue;
+   makeFish(jx,jy,'normal');count++;added++;}
+ return added;}
+function addBigFish(target){ // 深海大魚：僅外海（連通至地圖邊緣）深水且遠離海岸，間距寬、頻率低
+ const wc=waterComponents();
+ let count=(S.fish||[]).filter(isBigFish).length,attempts=0,added=0;
+ const deepThr=MAP<=128?3.1:MAP<=256?3.8:4.4;
+ while(count<target&&attempts++<30000){
+   const tx=ri(1,MAP-2),ty=ri(1,MAP-2);
+   if(S.tiles[ty][tx].t!=='deep')continue;
+   const comp=wc.label[ty*MAP+tx];
+   if(comp<0||!wc.ocean[comp])continue; // 僅深海（外海），湖泊/漁塘不生成
+   const thr=attempts>18000?2.7:attempts>9000?Math.min(deepThr,3.3):deepThr;
+   if(landDistAt(tx,ty,7)<thr)continue;
+   const sep=rnd(11,Math.max(14,MAP/10))*(attempts>15000?.6:1);
+   if(S.fish.some(f=>Math.hypot(f.x-tx-.5,f.y-ty-.5)<sep*(isBigFish(f)?1:.55)))continue;
+   const jx=tx+.5+rnd(-.32,.32),jy=ty+.5+rnd(-.32,.32);
+   if(tileTypeAt(jx,jy)!=='deep'||waterCompAt(jx,jy)!==comp)continue;
+   makeFish(jx,jy,'big');count++;added++;}
+ return added;}
+function topUpFishSchools(){ // 新局生成與舊存檔補增共用：補至新數量（不移除既有魚群）
+ if(!S.fish)S.fish=[];
+ S.fish.forEach(normalizeFish);
+ const tg=fishTargets();
+ const addedNormal=addNormalFish(tg.normal);
+ const addedBig=addBigFish(tg.big);
+ pondCache=null;
+ return{addedNormal,addedBig,added:addedNormal+addedBig,targets:tg,
+   normal:S.fish.filter(f=>!isBigFish(f)).length,big:S.fish.filter(isBigFish).length};}
 function spawnFishSchools(){ // 海洋/湖泊/漁塘/河流生成魚群；每國附近保證至少一群
  S.fish=[];
- const target=MAP<=128?12:MAP<=256?18:MAP<=384?26:36;
- const minSep=Math.max(7,MAP/18);
- const addFish=(x,y)=>{const f={id:S.uid++,x,y,amt:200,max:200,
-   seed:rngFn()*10,phase:rngFn()*10};S.fish.push(f);return f;};
+ const addFish=(x,y)=>makeFish(x,y,'normal');
  const spots=kingdomSpotsCache||kingdomSpots();
  Object.values(spots).forEach((sp,i)=>{
    const pond=pondSpots[i];
@@ -2269,19 +2382,7 @@ function spawnFishSchools(){ // 海洋/湖泊/漁塘/河流生成魚群；每國
    const w=nearestWaterTile(sp.x,sp.y,34);
    if(w&&S.fish.every(f=>Math.hypot(f.x-w.x,f.y-w.y)>4))addFish(w.x,w.y);});
  pondCache=null;
- let attempts=0;
- while(S.fish.length<target&&attempts++<6000){
-   const tx=ri(2,MAP-3),ty=ri(2,MAP-3);
-   if(!isBoatWater(S.tiles[ty][tx].t))continue;
-   // 偏好近岸水域（岸邊釣得到、漁船也到得了），少數在深水
-   let landD=99;
-   for(let dy=-6;dy<=6&&landD>1;dy++)for(let dx=-6;dx<=6;dx++){
-     const nx=tx+dx,ny=ty+dy;
-     if(nx<0||ny<0||nx>=MAP||ny>=MAP||!isBoatWater(S.tiles[ny][nx].t))
-       landD=Math.min(landD,Math.hypot(dx,dy));}
-   if(landD>6&&rngFn()<.8)continue;
-   if(S.fish.some(f=>Math.hypot(f.x-tx-.5,f.y-ty-.5)<minSep))continue;
-   addFish(tx+.5,ty+.5);}
+ topUpFishSchools(); // 補至 +80% 普通魚群 + 深海大魚
  return S.fish;}
 function pondInfo(){ // 玩家主城最近魚群/水面（方向、距離、岸邊），快取供任務/小地圖/定位鈕共用
  if(pondCache)return pondCache;
@@ -2317,14 +2418,26 @@ function pondHintText(){
  if(info.near)return '漁塘就在主城'+info.dir+'約'+Math.round(info.shoreDist)+
    '格，藍色水面有魚群：選村民點魚群到岸邊釣魚，或點右下「🎣 漁塘」看岸邊';
  return '最近水面在主城'+info.dir+'約'+Math.round(info.shoreDist)+'格外（小地圖🐟標記）';}
-function nearestFish(x,y,minAmt,maxD){
- let best=null,bd=(maxD||1e9)*(maxD||1e9);
+function nearestFish(x,y,minAmt,maxD,opts){ // opts.boat：只選同連通水域並略偏好大魚；opts.shore：排除深海大魚
+ opts=opts||{};
+ const boatComp=opts.boat?waterCompAt(x,y):-2;
+ let best=null,bs=1e18;
  for(const f of S.fish||[]){if(f.amt<(minAmt||5)||isIceAt(f.x,f.y))continue; // 結冰水域暫停捕魚
-   const dx=f.x-x,dy=f.y-y,d2=dx*dx+dy*dy;
-   if(d2<bd){bd=d2;best=f;}}
+   if(opts.shore&&isBigFish(f))continue; // 深海大魚岸邊釣不到
+   if(opts.bigOnly&&!isBigFish(f))continue; // 大魚趟次只選深海大魚
+   if(opts.boat&&waterCompAt(f.x,f.y)!==boatComp)continue; // 不鎖定到不了的其他水域魚群
+   const d=Math.hypot(f.x-x,f.y-y);
+   if(d>(maxD||1e9))continue;
+   let score=d/(isBigFish(f)?2.4:1); // 大魚收益 2 倍：漁船優先出海捕大魚（敵我相同，玩家可點魚群手動改派）
+   if(opts.avoidBoatId!==undefined){ // 多艘漁船分流不同魚群，避免完全重疊搶同一群
+     const others=(S.boats||[]).filter(b=>b.id!==opts.avoidBoatId&&b.fishId===f.id&&
+       (b.state==='toFish'||b.state==='fishing')).length;
+     score*=1+others*.65;}
+   if(score<bs){bs=score;best=f;}}
  return best;}
 function commandFish(u,fish,auto){
  if(!fish||u.type!=='villager')return false;
+ if(isBigFish(fish)){if(u.owner==='player'&&!auto)toast('🐋 深海大魚（'+fishName(fish)+'）在外海深水區，岸邊釣不到：在海岸蓋漁夫小屋派漁船出海捕撈（12 秒得 20 食物）');return false;}
  if(isIceAt(fish.x,fish.y)){if(u.owner==='player'&&!auto)toast('🧊 這片水域已結冰，暫停捕魚（冰面可通行，速度 85%）');return false;}
  releaseReservation(u);u.huntId=null;u.carcassId=null;
  u.job='fisher';u.fishId=fish.id;u.state='toFish';
@@ -2333,30 +2446,51 @@ function commandFish(u,fish,auto){
  if(!spot){u.state='idle';u.task='找不到可釣魚的岸邊';
    if(u.owner==='player'&&!auto)toast('🎣 這群魚附近沒有可站立的岸邊，換一群試試');return false;}
  u.fishSpot=spot;moveTo(u,spot.x,spot.y);return true;}
-function boatHome(boat){
- let home=S.buildings.find(b=>b.id===boat.homeId&&b.hp>0&&b.built>=1);
- if(!home)home=ownerBuildings(boat.owner).find(b=>
-   (b.type==='fishhut'||b.type==='dock')&&b.built>=1&&b.hp>0);
+function boatHomes(owner){return ownerBuildings(owner).filter(b=>
+  (b.type==='fishhut'||b.type==='dock')&&b.built>=1&&b.hp>0);}
+function boatHome(boat){ // 只回同一連通水域的漁夫小屋/碼頭（漁塘船不回海洋據點，反之亦然）
+ const comp=waterCompAt(boat.x,boat.y),homes=boatHomes(boat.owner);
+ let home=homes.find(b=>b.id===boat.homeId&&buildingWaterComp(b)===comp);
+ if(!home)home=homes.filter(b=>buildingWaterComp(b)===comp)
+   .sort((a,b)=>Math.hypot(a.x-boat.x,a.y-boat.y)-Math.hypot(b.x-boat.x,b.y-boat.y))[0];
  if(home)boat.homeId=home.id;
  return home||null;}
+function boatDockPoint(home,comp){ // 小屋/碼頭周邊同水域下水/卸貨點
+ let best=null,bd=1e18;
+ for(let dy=-1;dy<=home.h;dy++)for(let dx=-1;dx<=home.w;dx++){
+   if(dx>=0&&dx<home.w&&dy>=0&&dy<home.h)continue;
+   const tx=home.x+dx,ty=home.y+dy;
+   if(tx<0||ty<0||tx>=MAP||ty>=MAP||!isBoatWater(S.tiles[ty][tx].t))continue;
+   if(comp!==undefined&&waterCompAt(tx+.5,ty+.5)!==comp)continue;
+   const d=Math.hypot(tx+.5-(home.x+home.w/2),ty+.5-(home.y+home.h/2));
+   if(d<bd){bd=d;best={x:tx+.5,y:ty+.5,tx,ty};}}
+ return best;}
 function boatMoveTo(boat,x,y){
  const p=findPath(boat.x,boat.y,x,y,true);
  if(p){boat.path=p;boat.moving=p.length>0;return true;}
  boat.path=[];boat.moving=false;return false;}
 function spawnBoat(owner,home){
- const pt=home?nearestWaterTile(home.x+home.w/2,home.y+home.h/2,7):null;
+ const pt=home?(boatDockPoint(home,buildingWaterComp(home))||nearestWaterTile(home.x+home.w/2,home.y+home.h/2,7)):null;
  if(!pt){if(owner==='player')toast('⛵ 附近沒有水域，漁船無法下水（小屋/碼頭須緊鄰海岸或湖岸）');return null;}
- const boat={id:S.uid++,type:'boat',x:pt.x,y:pt.y,owner,
+ const sibs=(S.boats||[]).filter(b=>b.homeId===(home?home.id:null)).length;
+ const offs=[[0,0],[.75,.35],[-.75,.35],[.35,-.75],[-.35,.75],[.75,-.35],[-.75,-.35]];
+ let sx=pt.x,sy=pt.y;
+ for(let i=0;i<offs.length;i++){const o=offs[(sibs+i)%offs.length];
+   const nx=pt.x+o[0],ny=pt.y+o[1];
+   if(isBoatWater(tileTypeAt(nx,ny))&&waterCompAt(nx,ny)===waterCompAt(pt.x,pt.y)){sx=nx;sy=ny;break;}}
+ const boat={id:S.uid++,type:'boat',x:sx,y:sy,owner,
    ownerUid:KINGDOM_UID[owner]||0,homeId:home?home.id:null,
-   state:'idle',fishId:null,carryAmt:0,path:[],moving:false,
+   state:'idle',fishId:null,carryAmt:0,totalCaught:0,lastUnload:null,trips:0,path:[],moving:false,
    speed:2.6,face:1,anim:rngFn()*10,workT:0,retryT:0,hp:120,maxhp:120,def:2};
  S.boats.push(boat);return boat;}
 function boatReturnHome(boat){
  const home=boatHome(boat);
  if(!home){boat.state='hold';boat.path=[];return false;}
- const pt=nearestWaterTile(home.x+home.w/2,home.y+home.h/2,7);
- if(!pt){boat.state='hold';return false;}
- boat.state='return';boatMoveTo(boat,pt.x,pt.y);return true;}
+ const pt=boatDockPoint(home,waterCompAt(boat.x,boat.y))||nearestWaterTile(home.x+home.w/2,home.y+home.h/2,7);
+ if(!pt||waterCompAt(pt.x,pt.y)!==waterCompAt(boat.x,boat.y)){boat.state='hold';boat.path=[];return false;}
+ boat.state='return';
+ if(!boatMoveTo(boat,pt.x,pt.y)){boat.state='hold';return false;} // 到不了不假裝卸貨，保留漁獲待命
+ return true;}
 function updateBoats(dt){
  for(const boat of S.boats||[]){
    boat.anim+=dt;boat.retryT=Math.max(0,(boat.retryT||0)-dt);
@@ -2381,6 +2515,9 @@ function updateBoats(dt){
      else{boat.state='idle';boat.retryT=.6;}
    }else if(boat.state==='return'){
      if(boat.carryAmt>0){const amt=Math.round(boat.carryAmt);
+       boat.totalCaught=(boat.totalCaught||0)+amt;
+       boat.lastUnload={amt,playT:S.playT,owner:boat.owner};
+       boat.trips=(boat.trips||0)+1; // 卸貨計一趟，下一趟輪換普通/大魚
        if(boat.owner==='player'){S.res.food+=amt;S.stats.gathered+=amt;
          S.rateAcc.food=(S.rateAcc.food||0)+amt;
          floater(boat.x,boat.y-1,'🐟 +'+amt+' 🍞','#c8f7c5');beep(880,.07);}
@@ -2394,16 +2531,20 @@ function updateBoats(dt){
      boat.workT+=dt*fishEff(true);
      if(Math.random()<dt*2.5)spawnParticle({x:f.x+rnd(-.7,.7),y:f.y+rnd(-.5,.5),
        vx:0,vy:-.5,t:0,life:.6,color:'rgba(220,245,255,.95)',r:2.6});
-     if(boat.workT>=8){boat.workT=0;
-       const gain=Math.min(10,f.amt,30-boat.carryAmt);
+     if(boat.workT>=8*fishTimeMult(f)){boat.workT=0; // 普通 8 秒得 10；大魚 12 秒得 20
+       const gain=Math.min(10*fishYieldMult(f),f.amt,30-boat.carryAmt);
        f.amt-=gain;boat.carryAmt+=gain;
-       if(boat.owner==='player')floater(boat.x,boat.y-1.2,'🐟 +'+Math.round(gain),'#dff4ff');
+       if(boat.owner==='player')floater(boat.x,boat.y-1.2,(isBigFish(f)?'🐋 '+fishName(f)+' ':'🐟 ')+'+'+Math.round(gain),'#dff4ff');
        if(boat.carryAmt>=29.9||f.amt<8)boatReturnHome(boat);}
    }else if(boat.state==='idle'&&boat.retryT<=0){
      if(boat.carryAmt>=29.9){boatReturnHome(boat);continue;}
-     const f=nearestFish(boat.x,boat.y,8,130);
+     // 每隔一趟優先捕深海大魚（同水域無大魚或已耗盡則改普通魚）；敵我相同，玩家可點魚群手動改派
+     const bigTrip=(boat.trips||0)%2===0;
+     const f=(bigTrip?nearestFish(boat.x,boat.y,20,1000,{boat:true,avoidBoatId:boat.id,bigOnly:true}):null)
+       ||nearestFish(boat.x,boat.y,8,1000,{boat:true,avoidBoatId:boat.id});
      if(f){boat.fishId=f.id;boat.state='toFish';
        if(!boatMoveTo(boat,f.x,f.y)){boat.state='idle';boat.retryT=2;}}
+     else if(boat.carryAmt>0)boatReturnHome(boat); // 本水域魚群耗盡：先卸貨等再生
      else boat.retryT=1.2;
    }
  }}
@@ -2489,8 +2630,8 @@ function villagerThink(u){ // 玩家與三敵國村民共用自主 AI（採集/�
    u.task='🔭 搜尋獵物中';return;
  }
  if(job==='fisher'){
-   const cur=(S.fish||[]).find(f=>f.id===u.fishId&&f.amt>=5);
-   const f=cur||nearestFish(u.x,u.y,5,140);
+   const cur=(S.fish||[]).find(f=>f.id===u.fishId&&f.amt>=5&&!isBigFish(f));
+   const f=cur||nearestFish(u.x,u.y,5,140,{shore:true});
    if(f){if(!commandFish(u,f,true))u.task='🎣 找不到可釣魚岸邊';}
    else u.task='🎣 等待魚群恢復';
    return;
@@ -2698,17 +2839,17 @@ function updateUnit(u,dt){
      if(u.state==='toDrop'){const b=dropoff(u);if(b)moveTo(u,b.x+b.w/2,b.y+b.h/2);}return;}
    u.anim+=dt*1.6;u.workT+=dt*fishEff(false);
    u.face=(f.x-u.x)-(f.y-u.y)>=0?1:-1;
-   const ph=u.workT/6;
+   const ph=u.workT/(6*fishTimeMult(f));
    u.task=ph<.14?'🎣 拋竿中':ph<.86?'🎣 等待魚兒上鉤…':'🎣 收竿中！';
    if(ph>=.86&&Math.random()<dt*8)spawnParticle({x:f.x+rnd(-.5,.5),y:f.y+rnd(-.4,.4),
      vx:rnd(-.3,.3),vy:-rnd(.5,1),t:0,life:.55,color:'rgba(220,245,255,.95)',r:2.6});
-   if(u.workT>=6){u.workT=0;
-     const gain=Math.min(5,f.amt,20-u.carryAmt);
+   if(u.workT>=6*fishTimeMult(f)){u.workT=0;
+     const gain=Math.min(5*fishYieldMult(f),f.amt,20-u.carryAmt);
      f.amt-=gain;u.carry='food';u.carryAmt+=gain;
      if(u.owner==='player'){floater(u.x,u.y-1.2,'🐟 +'+Math.round(gain),'#dff4ff');beep(980,.09);}
      for(let i=0;i<7;i++)spawnParticle({x:f.x+rnd(-.4,.4),y:f.y+rnd(-.3,.3),
        vx:rnd(-.6,.6),vy:-rnd(.7,1.4),grav:3,t:0,life:.6,color:'rgba(200,240,255,.95)',r:2.6});
-     if(u.carryAmt>=19.9||f.amt<5){
+     if(u.carryAmt>=19.9||f.amt<5*fishYieldMult(f)){
        u.carryAmt=Math.round(u.carryAmt);
        const b=dropoff(u);u.state='toDrop';u.task='🎣 搬運魚獲回倉庫/主城';
        if(b)moveTo(u,b.x+b.w/2,b.y+b.h/2);else u.state='idle';}}
@@ -3337,6 +3478,33 @@ function updateAttackScheduler(dt){
    else if(ready.length&&ready[0].waveT<-300)startWarning(ready);
  }
 }
+function findShoreBuildSpot(k,th,type,coastal){ // 敵國漁夫小屋/碼頭選址：近主城漁塘，或海岸（鄰接有深海大魚的外海）
+ const def=BUILD[type],wc=waterComponents(),big=bigFishComps();
+ const bigList=(S.fish||[]).filter(isBigFish);
+ const R=coastal?Math.min(96,Math.max(56,Math.round(MAP*.34))):26;
+ let best=null,bs=1e18;
+ for(let by=Math.max(1,th.y-R);by<=Math.min(MAP-2,th.y+R);by++)
+  for(let bx=Math.max(1,th.x-R);bx<=Math.min(MAP-2,th.x+R);bx++){
+   // 先快速檢查地基周邊有水，避免對整片陸地跑 canPlace
+   let comp=-1;
+   for(let dy=-1;dy<=def.h&&comp<0;dy++)for(let dx=-1;dx<=def.w;dx++){
+     if(dx>=0&&dx<def.w&&dy>=0&&dy<def.h)continue;
+     const tx=bx+dx,ty=by+dy;
+     if(tx<0||ty<0||tx>=MAP||ty>=MAP||!isBoatWater(S.tiles[ty][tx].t))continue;
+     comp=wc.label[ty*MAP+tx];break;}
+   if(comp<0)continue;
+   if(coastal&&!big.has(comp))continue; // 海岸小屋必須鄰接有深海大魚的外海，漁船才出得了海
+   if(!canPlace(type,bx,by))continue;
+   const realComp=buildingWaterComp({x:bx,y:by,w:def.w,h:def.h});
+   if(coastal&&!big.has(realComp))continue;
+   const d=Math.hypot(bx-th.x,by-th.y);
+   let bigD=0;
+   if(coastal&&bigList.length)bigD=Math.min.apply(null,bigList
+     .filter(f=>waterCompAt(f.x,f.y)===realComp)
+     .map(f=>Math.hypot(f.x-bx,f.y-by)).concat([120]));
+   const score=d+rnd(0,4)-(big.has(realComp)?18:0)-Math.min(12,(wc.sizes[realComp]||0)/400)+bigD*.4; // 海岸小屋兼顧離主城與離大魚距離
+   if(score<bs){bs=score;best={x:bx,y:by,comp:realComp};}}
+ return best;}
 function kingdomThink(k){
  if(!k.alive)return;
  const mineB=ownerBuildings(k.id);
@@ -3372,8 +3540,10 @@ function kingdomThink(k){
    else if(has('barracks')<1)want='barracks'; // 兵營被拆必須重建才能再訓練軍隊
    else if(pers==='purple'&&has('institute')<1)want='institute';
    else if(k.era>=1&&has('archery')<1)want='archery';
+   else if(has('tower')<1)want='tower';
+   else if(k.era>=1&&has('fishhut')<1)want='fishhut'; // 第一座：主城旁漁塘，生產漁船自動捕魚
+   else if(k.era>=1&&has('fishhut')<2)want='fishhut'; // 第二座：海岸出海，捕深海大魚（選址見下方 coastal）
    else if(has('tower')<(pers==='yellow'?3:pers==='red'?2:1))want='tower';
-   else if(k.era>=1&&has('fishhut')<1)want='fishhut';
    else if(k.era>=2&&has('dock')<1)want='dock';
    else if(pers==='yellow'&&has('market')<1&&k.era>=1)want='market';
    else if(has('institute')<1)want='institute';
@@ -3381,16 +3551,22 @@ function kingdomThink(k){
    else if(has('wall')<(pers==='yellow'?10:5)&&k.era>=1)want='wall'; // 敵國也築牆防禦（遵守碰撞）
    if(want&&!unbuilt&&canAfford(buildCost(want,k.id),k.res)){
      const shoreB=want==='fishhut'||want==='dock';
-     for(let a=0;a<(shoreB?220:70);a++){
+     const placeWant=(bx,by)=>{pay(buildCost(want,k.id),k.res);
+       const b=addBuilding(want,bx,by,k.id,false);b.built=.01;
+       const builder=vills.find(u=>u.job==='build')||vills[0];
+       if(builder){builder.job='build';builder.buildId=b.id;builder.state='toBuild';
+         builder.task='前往建造'+BUILD[want].n;const sp=buildStandPos(b,builder.id);moveTo(builder,sp.x,sp.y);}
+       if(isExplored(th.x,th.y))logEvent('👁️ '+KINGDOMS[k.id].n+' 正在擴建'+BUILD[want].n+(shoreB&&has('fishhut')>=1?'（海岸出海）':''));
+       return true;};
+     let placed=false;
+     if(shoreB){ // 漁夫小屋/碼頭確定性找岸邊：第一座近漁塘、第二座（或碼頭）去鄰接深海大魚的海岸
+       const coastal=want==='dock'||has('fishhut')>=1;
+       const spot=findShoreBuildSpot(k,th,want,coastal)||(coastal?findShoreBuildSpot(k,th,want,false):null);
+       if(spot)placed=placeWant(spot.x,spot.y);}
+     if(!placed)for(let a=0;a<(shoreB?220:70);a++){
        const ang=rnd(0,6.28),d=shoreB?rnd(9,20):rnd(3.8,11);
        const bx=Math.round(th.x+1+Math.cos(ang)*d),by=Math.round(th.y+1+Math.sin(ang)*d);
-       if(canPlace(want,bx,by)){pay(buildCost(want,k.id),k.res);
-         const b=addBuilding(want,bx,by,k.id,false);b.built=.01;
-         const builder=vills.find(u=>u.job==='build')||vills[0];
-         if(builder){builder.job='build';builder.buildId=b.id;builder.state='toBuild';
-           builder.task='前往建造'+BUILD[want].n;const sp=buildStandPos(b,builder.id);moveTo(builder,sp.x,sp.y);}
-         if(isExplored(th.x,th.y))logEvent('👁️ '+KINGDOMS[k.id].n+' 正在擴建'+BUILD[want].n);
-         break;}
+       if(canPlace(want,bx,by)){placeWant(bx,by);break;}
      }
    }
  }
@@ -3402,9 +3578,12 @@ function kingdomThink(k){
    const armyTarget=requiredSend(k)+(pers==='red'?3:pers==='purple'?2:3); // 出兵數+留守軍，戰敗後靠訓練補齊
    const barracks=mineB.find(b=>b.type==='barracks'&&b.built>=1);
    const archery=mineB.find(b=>b.type==='archery'&&b.built>=1);
-   const hut=mineB.find(b=>(b.type==='fishhut'||b.type==='dock')&&b.built>=1);
+   const huts=mineB.filter(b=>(b.type==='fishhut'||b.type==='dock')&&b.built>=1);
+   const coastalHut=huts.find(b=>compHasBigFish(buildingWaterComp(b)));
+   const hut=coastalHut||huts[0]; // 優先在海岸小屋生產出海漁船（含深海大魚）
    const myBoats=(S.boats||[]).filter(bt=>bt.owner===k.id).length;
-   if(hut&&myBoats<2&&hut.queue.length<1&&canAfford(TRAIN.boat.cost,k.res)){
+   const boatTarget=coastalHut?3:2; // 漁塘 2 艘 + 海岸出海 1 艘
+   if(hut&&myBoats<boatTarget&&hut.queue.length<1&&canAfford(TRAIN.boat.cost,k.res)){
      pay(TRAIN.boat.cost,k.res);
      hut.queue.push({type:'boat',t:TRAIN.boat.time,total:TRAIN.boat.time});
    } else if(vills.length<villTarget&&th.queue.length<2&&kingdomUnits(k).length<kingdomPopCap(k)&&
@@ -3581,7 +3760,7 @@ function simulate(dt){
  {let w=0;for(let i=0;i<hitEvents.length;i++)if(!hitEvents[i].done)hitEvents[w++]=hitEvents[i];hitEvents.length=w;}
  // 生態繁殖 + 屍體腐爛移除
  S.ecoT-=dt;if(S.ecoT<=0){S.ecoT=6;ecologyTick();}
- for(const f of S.fish||[])if(f.amt<f.max)f.amt=Math.min(f.max,f.amt+dt*.22); // 魚群緩慢自然恢復
+ for(const f of S.fish||[])if(f.amt<f.max)f.amt=Math.min(f.max,f.amt+dt*(isBigFish(f)?.14:.22)); // 魚群耗盡後原地自然再生（大魚較慢）
  updateBoats(dt);
  {let w=0;for(let i=0;i<S.carcasses.length;i++){const c=S.carcasses[i];c.age+=dt;
     if(c.age<300&&c.food>0)S.carcasses[w++]=c;}S.carcasses.length=w;}
@@ -4326,7 +4505,7 @@ function renderActions(){
    info.innerHTML='<b>⛵ 簡易漁船</b>（'+kNameHTML(bt.owner)+'）<br>❤️ '+Math.ceil(bt.hp)+'/'+bt.maxhp+
      ' 🐟 漁獲 '+Math.round(bt.carryAmt)+'/30<br>狀態：'+stateTxt+
      '<br><small>捕魚效率 '+Math.round(fishEff(true)*100)+'%（'+SEASONS[S.season]+'季'+(S.weather==='storm'?'・暴風雨降低作業':'')+'）</small>'+
-     '<span class="hint">💡 點魚群指派捕魚、點水面移動（漁船只能在水域）；自動捕魚會找魚群並回漁夫小屋/碼頭卸貨。</span>';
+     '<span class="hint">💡 點魚群指派捕魚、點水面移動（漁船只能在水域）；自動捕魚找同一水域魚群並回小屋/碼頭卸貨。外海深海大魚（鮪魚/旗魚）12 秒得 20 食物。</span>';
    box.appendChild(actBtn('🎣','自動捕魚','找魚群卸貨',()=>{bt.state='idle';bt.retryT=0;
      toast('⛵ 漁船開始自動捕魚');beep(660,.08);refreshUI();},false,'自動尋找魚群捕魚並回據點卸貨','buildBtn'));
    box.appendChild(actBtn('⚓','返回卸貨','回小屋/碼頭',()=>{if(boatReturnHome(bt))toast('⚓ 漁船返回卸貨');
@@ -4367,6 +4546,7 @@ function renderActions(){
      extra='<br>'+CROPS[b.crop].i+CROPS[b.crop].n+'・'+st+'<br>含水'+Math.round(b.moisture*100)+'% 肥沃'+Math.round(b.fertility*100)+'% 健康'+Math.round(b.health*100)+'%';}
    if(b.type==='fishhut'||b.type==='dock'){const myBoats=(S.boats||[]).filter(bt=>bt.owner===b.owner).length;
      extra='<br>⛵ 漁船 '+myBoats+' 艘・捕魚效率 '+Math.round(fishEff(true)*100)+'%（'+SEASONS[S.season]+'季）'+
+     (compHasBigFish(buildingWaterComp(b))?'<br>🌊 鄰接外海深水：漁船可出海捕鮪魚／旗魚深海大魚（12 秒得 20 食物）':'<br><small>鄰接水域無深海大魚；在海岸另蓋漁夫小屋即可派漁船出海</small>')+
      (b.type==='dock'?'<br><small>城堡時代漁業碼頭（規格城鎮時代對應）</small>':'');}
    if(b.type==='well')extra='<br>💧 產水 +33/分・乾旱時每口井減少 25 點水損失'+(b.built>=1?'・🏮 提燈夜間照明':'');
    if(b.type==='wall'||b.type==='gate'){const nb=wallNeighbors(b);
@@ -5154,7 +5334,7 @@ function issueCommand(sx,sy,forcedPick){
  if(S.selBoat&&(S.boats||[]).includes(S.selBoat)&&pick.kind!=='boat'){
    const bt=S.selBoat;
    if(pick.kind==='fish'){bt.fishId=pick.f.id;bt.state='toFish';
-     if(boatMoveTo(bt,pick.f.x,pick.f.y))toast('⛵ 漁船前往魚群捕魚（剩餘 '+Math.floor(pick.f.amt)+'）');
+     if(boatMoveTo(bt,pick.f.x,pick.f.y))toast(isBigFish(pick.f)?'🐋 漁船前往深海大魚（'+fishName(pick.f)+'，剩餘 '+Math.floor(pick.f.amt)+'，12 秒得 20 食物）':'⛵ 漁船前往魚群捕魚（剩餘 '+Math.floor(pick.f.amt)+'）');
      else{bt.state='idle';toast('⛵ 漁船到不了那群魚（水域不連通）');}}
    else if(isBoatWater(tileTypeAt(t.x,t.y))){bt.state='move';
      if(boatMoveTo(bt,t.x,t.y))toast('⛵ 漁船移動中（只能在水域）');
@@ -5167,7 +5347,7 @@ function issueCommand(sx,sy,forcedPick){
    else if(pick.kind==='unit'){selEnemyUnit=pick.u;S.selBuilding=null;S.selAnimal=null;S.selBoat=null;beep(600,.06);toast(KINGDOMS[pick.u.owner].icon+' '+KINGDOMS[pick.u.owner].n+'的'+(UNIT_NAME[pick.u.type]||pick.u.type)+'（敵軍）');}
    else if(pick.kind==='boat'&&pick.boat.owner==='player'){S.selBoat=pick.boat;S.selBuilding=null;S.selAnimal=null;selEnemyUnit=null;beep(700,.06);}
    else if(pick.kind==='boat'){toast(KINGDOMS[pick.boat.owner].icon+' '+KINGDOMS[pick.boat.owner].n+'的漁船（敵船）');beep(600,.06);}
-   else if(pick.kind==='fish'){toast('🐟 魚群：剩餘 '+Math.floor(pick.f.amt)+'/200（選村民點它到岸邊釣魚，或派漁船捕魚；魚群會緩慢恢復）');}
+   else if(pick.kind==='fish'){toast(isBigFish(pick.f)?'🐋 深海大魚（'+fishName(pick.f)+'）：剩餘 '+Math.floor(pick.f.amt)+'/'+pick.f.max+'，體型約普通魚 '+(pick.f.scale||1.75).toFixed(1)+' 倍；漁船捕撈 12 秒得 20 食物（收益 2 倍、時間 1.5 倍），岸邊釣不到，耗盡後緩慢再生':'🐟 魚群：剩餘 '+Math.floor(pick.f.amt)+'/'+pick.f.max+'（選村民點它到岸邊釣魚，或派漁船捕魚；耗盡後會緩慢再生）');}
    else if(pick.kind==='animal'){S.selAnimal=pick.a;S.selBuilding=null;S.selBoat=null;beep(640,.06);}
    else if(pick.kind==='carcass'){toast('🍖 '+ANIMALS[pick.c.species].n+'屍體：剩餘食物 '+Math.floor(pick.c.food)+'（選村民點它採集，單次上限 15）');}
    else if(pick.kind==='building'){S.selBuilding=pick.b;S.selAnimal=null;S.selBoat=null;beep(600,.06);}
@@ -7009,42 +7189,76 @@ function drawCarcass(c,time){
  ctx.fillText('🍖',p.x+def.size*.34*z,p.y-def.size*.42*z);
  bar(p.x,p.y-def.size*.62*z,36*z,clamp(c.food/c.maxFood,0,1),'#e88ca0');
 }
-function drawFish(f,time){ // 魚影游動 + 水波 + 偶爾跳魚（僅鏡頭可見時繪製）
+function drawFish(f,time){ // 魚影游動 + 水波 + 偶爾跳魚（僅鏡頭可見時繪製）；深海大魚體型 1.5~2 倍
  const z=cam.zoom,p=tileToScreen(f.x,f.y);
- if(p.x<-90||p.x>W+90||p.y<-90||p.y>H+90)return;
+ if(p.x<-110||p.x>W+110||p.y<-110||p.y>H+110)return;
+ const big=isBigFish(f),sc=big?(f.scale||1.75):1;
  const frac=clamp(f.amt/f.max,0,1);
- ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1.6;
- for(let k=0;k<2;k++){const ph=(time*.4+k*.5+f.phase)%1;
-   ctx.strokeStyle='rgba(255,255,255,'+((1-ph)*.5)+')';
-   ctx.beginPath();ctx.ellipse(p.x,p.y,(8+22*ph)*z,(3.5+10*ph)*z,0,0,7);ctx.stroke();}
- const n=frac>.6?4:frac>.3?3:frac>.05?2:1;
+ const swimT=ENVFX.on?time:0; // 環境特效關閉時游動/波紋靜止
+ for(let k=0;k<(big?3:2);k++){const ph=(swimT*(big?.3:.4)+k*(big?.34:.5)+f.phase)%1;
+   ctx.strokeStyle='rgba(255,255,255,'+((1-ph)*(big?.6:.5))+')';ctx.lineWidth=big?2:1.6;
+   ctx.beginPath();ctx.ellipse(p.x,p.y,(8+22*ph)*sc*z,(3.5+10*ph)*sc*z,0,0,7);ctx.stroke();}
+ const n=frac<=.005?0:big?(frac>.35?2:1):(frac>.6?4:frac>.3?3:frac>.05?2:1); // 耗盡只剩波紋，等再生
  for(let i=0;i<n;i++){
-   const a=time*.55+f.phase+i*1.7,r=(7+i*4)*z;
+   const a=swimT*(big?.38:.55)+f.phase+i*1.7,r=(7+i*4)*sc*z;
    const fx=p.x+Math.cos(a)*r*1.5,fy=p.y+Math.sin(a)*r*.62;
    const dir=Math.cos(a)>=0?1:-1;
-   ctx.save();ctx.translate(fx,fy);ctx.scale(dir,1);
-   ctx.fillStyle='rgba(18,52,84,.62)';
-   ctx.beginPath();ctx.ellipse(0,0,8.5*z,3.1*z,0,0,7);ctx.fill();
-   ctx.beginPath();ctx.moveTo(-7.5*z,0);ctx.lineTo(-12.5*z,-3.6*z);
-   ctx.lineTo(-12.5*z,3.6*z);ctx.closePath();ctx.fill();
-   ctx.fillStyle='rgba(190,230,255,.85)';
-   ctx.beginPath();ctx.arc(4.5*z,-.8*z,1.1*z,0,7);ctx.fill();
+   const wig=ENVFX.on?Math.sin(swimT*6+f.phase*7+i*2.1)*.14:0; // 輕微游動擺尾
+   ctx.save();ctx.translate(fx,fy);ctx.scale(dir,1);ctx.rotate(wig*.4);
+   if(big&&f.species==='marlin'){ // 旗魚：長吻 + 高背鰭帆
+     ctx.fillStyle='rgba(24,58,110,.78)';
+     ctx.beginPath();ctx.ellipse(0,0,13.5*sc*z,3.4*sc*z,0,0,7);ctx.fill();
+     ctx.beginPath();ctx.moveTo(12*sc*z,-.6*sc*z);ctx.lineTo(24*sc*z,-1.4*sc*z);
+     ctx.lineTo(12.5*sc*z,.8*sc*z);ctx.closePath();ctx.fill(); // 長吻
+     ctx.fillStyle='rgba(46,96,160,.85)';
+     ctx.beginPath();ctx.moveTo(-4*sc*z,-2.6*sc*z);ctx.quadraticCurveTo(2*sc*z,-11*sc*z,7*sc*z,-3*sc*z);
+     ctx.closePath();ctx.fill(); // 背鰭帆
+     ctx.fillStyle='rgba(24,58,110,.78)';
+     ctx.beginPath();ctx.moveTo(-12*sc*z,0);ctx.lineTo(-18.5*sc*z,-5.5*sc*z);
+     ctx.lineTo(-16.5*sc*z,0);ctx.lineTo(-18.5*sc*z,5.5*sc*z);ctx.closePath();ctx.fill();
+     ctx.fillStyle='rgba(210,238,255,.9)';
+     ctx.beginPath();ctx.ellipse(3*sc*z,1.4*sc*z,7*sc*z,1.7*sc*z,0,0,7);ctx.fill();
+   }else if(big){ // 鮪魚：深藍背、銀白腹、月牙尾
+     ctx.fillStyle='rgba(20,64,104,.8)';
+     ctx.beginPath();ctx.ellipse(0,0,12.5*sc*z,4.6*sc*z,0,0,7);ctx.fill();
+     ctx.beginPath();ctx.moveTo(-11*sc*z,0);ctx.lineTo(-17.5*sc*z,-6*sc*z);
+     ctx.lineTo(-15*sc*z,0);ctx.lineTo(-17.5*sc*z,6*sc*z);ctx.closePath();ctx.fill();
+     ctx.beginPath();ctx.moveTo(-2*sc*z,-4*sc*z);ctx.lineTo(2.5*sc*z,-8.5*sc*z);
+     ctx.lineTo(5*sc*z,-3.6*sc*z);ctx.closePath();ctx.fill(); // 背鰭
+     ctx.fillStyle='rgba(205,232,248,.92)';
+     ctx.beginPath();ctx.ellipse(2.5*sc*z,1.9*sc*z,8*sc*z,2.3*sc*z,0,0,7);ctx.fill();
+     ctx.strokeStyle='rgba(255,214,90,.85)';ctx.lineWidth=1.4*z;
+     ctx.beginPath();ctx.moveTo(-8*sc*z,.4*sc*z);ctx.quadraticCurveTo(0,2.2*sc*z,9*sc*z,.2*sc*z);ctx.stroke();
+   }else{
+     ctx.fillStyle='rgba(18,52,84,.62)';
+     ctx.beginPath();ctx.ellipse(0,0,8.5*z,3.1*z,0,0,7);ctx.fill();
+     ctx.beginPath();ctx.moveTo(-7.5*z,0);ctx.lineTo(-12.5*z,-3.6*z);
+     ctx.lineTo(-12.5*z,3.6*z);ctx.closePath();ctx.fill();
+   }
+   ctx.fillStyle='rgba(190,230,255,.9)';
+   ctx.beginPath();ctx.arc((big?9.5:4.5)*sc*z,-.9*sc*z,1.25*sc*z,0,7);ctx.fill();
    ctx.restore();}
- const jumpPh=(time+f.phase*3)%7; // 每約 7 秒一尾跳出水面
- if(jumpPh<.85&&frac>.05){const k=jumpPh/.85;
-   const jx=p.x+(k-.5)*34*z,jy=p.y-Math.sin(k*Math.PI)*22*z;
+ const jumpPh=(swimT+f.phase*3)%(big?9:7); // 偶爾跳出水面（大魚水花較大）
+ if(ENVFX.on&&jumpPh<.85&&frac>.05){const k=jumpPh/.85;
+   const jx=p.x+(k-.5)*34*sc*z,jy=p.y-Math.sin(k*Math.PI)*22*sc*z;
    ctx.save();ctx.translate(jx,jy);ctx.rotate((k-.5)*1.5);
-   ctx.fillStyle='#7fb8d9';ctx.beginPath();ctx.ellipse(0,0,9.5*z,3.8*z,0,0,7);ctx.fill();
-   ctx.fillStyle='#5d9ec4';ctx.beginPath();ctx.moveTo(-8.5*z,0);
-   ctx.lineTo(-14*z,-4.5*z);ctx.lineTo(-14*z,4.5*z);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#eaf6ff';ctx.beginPath();ctx.ellipse(2*z,1.2*z,5.5*z,2*z,0,0,7);ctx.fill();
-   ctx.fillStyle='#173a56';ctx.beginPath();ctx.arc(5.5*z,-1*z,1.3*z,0,7);ctx.fill();
+   ctx.fillStyle=big?'#4d8fc4':'#7fb8d9';ctx.beginPath();ctx.ellipse(0,0,9.5*sc*z,3.8*sc*z,0,0,7);ctx.fill();
+   ctx.fillStyle=big?'#2c5f96':'#5d9ec4';ctx.beginPath();ctx.moveTo(-8.5*sc*z,0);
+   ctx.lineTo(-14*sc*z,-4.5*sc*z);ctx.lineTo(-14*sc*z,4.5*sc*z);ctx.closePath();ctx.fill();
+   if(big&&f.species==='marlin'){ctx.fillStyle='#2c5f96';ctx.beginPath();
+     ctx.moveTo(8.5*sc*z,-.5*sc*z);ctx.lineTo(19*sc*z,-1.2*sc*z);ctx.lineTo(9*sc*z,.8*sc*z);ctx.closePath();ctx.fill();}
+   ctx.fillStyle='#eaf6ff';ctx.beginPath();ctx.ellipse(2*sc*z,1.2*sc*z,5.5*sc*z,2*sc*z,0,0,7);ctx.fill();
+   ctx.fillStyle='#173a56';ctx.beginPath();ctx.arc(5.5*sc*z,-1*sc*z,1.3*sc*z,0,7);ctx.fill();
    ctx.restore();
    ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.8;
-   ctx.beginPath();ctx.ellipse(p.x-17*z,p.y,7*z,3*z,0,0,7);ctx.stroke();}
+   ctx.beginPath();ctx.ellipse(p.x-17*sc*z,p.y,7*sc*z,3*sc*z,0,0,7);ctx.stroke();}
  if(z>.7){ctx.font=(13*z)+'px sans-serif';ctx.textAlign='center';
-   ctx.fillText('🐟',p.x,p.y-17*z);
-   bar(p.x,p.y-13*z,34*z,frac,'#6ec6ff');}
+   ctx.fillText(big?'🐋':'🐟',p.x,p.y-(big?24:17)*z);
+   if(big){ctx.font='700 '+(11*z)+'px sans-serif';
+     ctx.strokeStyle='rgba(10,40,70,.85)';ctx.lineWidth=3*z;
+     ctx.strokeText(fishName(f),p.x,p.y-30*z);
+     ctx.fillStyle='#dff4ff';ctx.fillText(fishName(f),p.x,p.y-30*z);}
+   bar(p.x,p.y-(big?19:13)*z,(big?46:34)*z,frac,big?'#37c8e8':'#6ec6ff');}
 }
 function drawBoat(boat,time){ // Q 版漁船：木船身、王國色帆、尾流、漁獲
  const z=cam.zoom,p=tileToScreen(boat.x,boat.y);
@@ -7760,8 +7974,10 @@ function drawMinimap(){
  S.animals.forEach(a=>{if(a.hp>0&&isVisible(a.x,a.y)){
    mmx.fillStyle=ANIMALS[a.species].aggro?'#ff9a3c':'#fff3b0';
    mmx.beginPath();mmx.arc(a.x*s,a.y*s,1.8,0,7);mmx.fill();}});
- (S.fish||[]).forEach(f=>{if(isExplored(f.x,f.y)){mmx.fillStyle='#bfeaff';
-   mmx.beginPath();mmx.arc(f.x*s,f.y*s,2,0,7);mmx.fill();}});
+ (S.fish||[]).forEach(f=>{if(isExplored(f.x,f.y)){
+   if(isBigFish(f)){mmx.fillStyle='#7fe7ff';mmx.strokeStyle='#fff';mmx.lineWidth=1.2;
+     mmx.beginPath();mmx.arc(f.x*s,f.y*s,3.2,0,7);mmx.fill();mmx.stroke();}
+   else{mmx.fillStyle='#bfeaff';mmx.beginPath();mmx.arc(f.x*s,f.y*s,2,0,7);mmx.fill();}}});
  {const info=pondInfo(); // 主城旁漁塘標記：脈動圈 + 🐟，點標記附近鏡頭移至岸邊
   if(info&&info.fish&&isExplored(info.fish.x,info.fish.y)){
    const mx=info.fish.x*s,my=info.fish.y*s;
@@ -7867,7 +8083,7 @@ function decodeExplored(str){const bin=atob(str),arr=new Uint8Array(MAP*MAP);
 function saveGame(auto){
  if(!S||S.over)return;
  if(caveBattle)saveCaveProgress(caveBattle);
- try{const data={v:3,terrainV:2,v2:S.v2||defaultV2(),mapSize:MAP,mode:S.mode,difficulty:S.difficulty,globalCdT:S.globalCdT||0,lastLaunchT:S.lastLaunchT,showTerritory:S.showTerritory!==false,seed:S.seed,tick:Math.floor(S.tick||0),player:S.player,commandLog:(S.commandLog||[]).slice(-500),res:S.res,era:S.era,time:S.time,day:S.day,
+ try{const data={v:3,terrainV:2,fishV:3,v2:S.v2||defaultV2(),mapSize:MAP,mode:S.mode,difficulty:S.difficulty,globalCdT:S.globalCdT||0,lastLaunchT:S.lastLaunchT,showTerritory:S.showTerritory!==false,seed:S.seed,tick:Math.floor(S.tick||0),player:S.player,commandLog:(S.commandLog||[]).slice(-500),res:S.res,era:S.era,time:S.time,day:S.day,
    season:S.season,weather:S.weather,temp:S.temp,tiles:encodeTiles(),nodes:S.nodes,
    buildings:S.buildings.map(b=>({...b,queue:b.queue,burnSrc:null})),
    units:S.units.filter(u=>u.hp>0).map(u=>({...u,inCave:false,path:[],target:null,lastAttacker:null,resume:null,counterTarget:null,attackMove:false,retreating:false,
@@ -7947,11 +8163,15 @@ function normalizeLoaded(){
      u.vision=u.vision||st.vision;}
  }
  if(!S.fish)S.fish=[];
+ S.fish.forEach(normalizeFish);
  if(!S.boats)S.boats=[];
  S.selBoat=null;
  for(const bt of S.boats){bt.path=[];bt.moving=false;bt.retryT=0;
    if(bt.state==='toFish'||bt.state==='return'||bt.state==='move')bt.state='idle';
    if(bt.carryAmt===undefined)bt.carryAmt=0;
+   if(bt.totalCaught===undefined)bt.totalCaught=0;
+   if(bt.lastUnload===undefined)bt.lastUnload=null;
+   if(bt.trips===undefined)bt.trips=0;
    if(bt.hp===undefined){bt.hp=120;bt.maxhp=120;}}
  const playerTH=S.buildings.find(b=>b.owner==='player'&&b.type==='townhall');
  for(const a of S.animals){a.target=null;a.lastAttacker=null;a.alertTarget=null;
@@ -7979,6 +8199,7 @@ function loadGame(){
  try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;
   encTilesCache=null;encTilesKey=''; // 載入舊地形後地形編碼快取失效，避免存檔寫回新地圖
   const d=JSON.parse(raw);
+  let fishTopUp=null;
   if(d.v>=2){ // v2 舊存檔與 v3（V2.0 領主/洞穴）共用遷移路徑
     MAP=d.mapSize||256;chosenMapSize=MAP;
     newGame(d.mode||'conquest',MAP,d.seed);
@@ -7994,7 +8215,7 @@ function loadGame(){
       uid:d.uid,nameIdx:d.nameIdx,events:d.events||[],seed:d.seed!==undefined?d.seed:S.seed,
       tick:d.tick||0,player:d.player||S.player,commandLog:d.commandLog||[],v2:d.v2||defaultV2()}); // 舊存檔無 v2 時補預設，不重置進度
     kingdomSpotsCache=kingdomSpots();habitatPools=null;
-    if(!S.fish)spawnFishSchools(); // 舊存檔保留原地形，依原水域補魚群（新地形只套新局）
+    if(!S.fish)spawnFishSchools();else fishTopUp=topUpFishSchools(); // 舊存檔保留原地形，魚群補增至 v3.3 新數量（含深海大魚）
     normalizeLoaded();v2Normalize();rebuildGrids();terrSig='';rebuildTerritory(true);syncTerritoryBtn();syncDiffButtons();
     {const wk=S.kingdoms.find(k=>k.alive&&k.atkState==='warn');
      const ik=S.kingdoms.find(k=>k.alive&&k.atkState==='invade');
@@ -8024,7 +8245,10 @@ function loadGame(){
     logEvent('📂 舊存檔已遷移到 V1.1（野生動物與迷霧已加入）');
   }
   pondCache=null;
-  if(!d.terrainV){ // 更新前存檔：明示保留原地形，新海洋/漁塘只套用新王國
+  if(fishTopUp&&fishTopUp.added>0){ // v3.3 舊存檔魚群補增明示
+  logEvent('🐋 v3.3 海洋漁業：舊存檔魚群已補增 +'+fishTopUp.addedNormal+' 群普通魚'+(fishTopUp.addedBig?'、+'+fishTopUp.addedBig+' 群深海大魚（鮪魚/旗魚）':'（原地形無外海深水，未生成深海大魚）')+'，目前普通 '+fishTopUp.normal+' 群／大魚 '+fishTopUp.big+' 群。');
+  setTimeout(()=>toast('🐋 v3.3 海洋漁業：魚群已補增（普通 '+fishTopUp.normal+' 群'+(fishTopUp.big?'＋深海大魚 '+fishTopUp.big+' 群':'')+'），海岸蓋漁夫小屋派漁船出海捕大魚'),1600);}
+ if(!d.terrainV){ // 更新前存檔：明示保留原地形，新海洋/漁塘只套用新王國
    logEvent('📂 這是更新前的存檔：保留原地形繼續玩；海洋與主城旁漁塘的新地形只會出現在「開始新王國」的新地圖。');
    setTimeout(()=>toast('📂 更新前存檔保留原地形；要看海洋與主城旁漁塘，請「開始新王國」'),700);}
   if(S.weather==='fog')S.weather='wind'; // 舊存檔濃霧天氣已取消，轉為強風（戰爭迷霧保留）
@@ -9572,13 +9796,13 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'3.2',get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'3.3',get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
  get cam(){return cam;},CommandBus,SyncAdapter,Matchmaking,GameClock,Economy,Combat,parseSeed,executeCommand,
  handleTap,selectNearbySameKind,unitKindKey,unitKindLabel,perf:PERF,setQuality,quality,resetPathBudget:()=>{pathSpent=0;},
- waterStats,fishEff,commandFish,pondInfo,pondHintText,spawnBoat,boatReturnHome,updateBoats,nearestShore,nearestFish,isWaterType,isBoatWater,tileTypeAt,NAVAL_RESERVED,train,
+ waterStats,fishEff,commandFish,pondInfo,pondHintText,spawnBoat,boatReturnHome,updateBoats,nearestShore,nearestFish,isWaterType,isBoatWater,tileTypeAt,NAVAL_RESERVED,train,fishTargets,topUpFishSchools,spawnFishSchools,isBigFish,fishName,fishYieldMult,fishTimeMult,waterComponents,waterCompAt,compHasBigFish,buildingWaterComp,findShoreBuildSpot,kingdomThink,
  get menuCollapsed(){return menuCollapsed;},setMenuCollapsed,
  DIFFICULTY,diffCfg,attackGatesOpen,requiredSend,availableArmy,armyReady,sampleInterval,
  updateAttackScheduler,kingdomAttackStatus,enemyStatusText,attackDirectionText,allianceSize,warGroup,startWarning,
