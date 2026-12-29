@@ -652,7 +652,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v3.1 自然生態版</div>
+  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v3.2 村莊生命感版</div>
   <div id="visitorCount" style="display:none" aria-live="polite"></div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
@@ -690,7 +690,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
    <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許劍士（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
-   <b>V3.1 自然生態</b>：森林（大/中/小橡樹、松樹、枯木、樹樁）、果樹（蘋果/李子/野莓，開花→結果→成熟→採集後→冬季休眠）、石礦與橙晶鐵礦全面換上立體 Sprite（每種 3 種外觀變化）；草地/泥土/沙灘/雪地改完整地形貼圖無縫拼接、相鄰地形波浪過渡不再棋盤格，建造模式才顯示格線；河流湖泊海洋依相鄰地形自動連接直線/轉角/交會，岸邊沙灘入水、海浪泡沫沿岸、河水流紋、蘆葦碎石與魚群；四季樹冠（春新芽開花、夏茂密、秋橘黃落葉、冬積雪冰河）同步變化，深海永不結冰。王國管理→遊戲設定可切換低/中/高/自動畫質。座標、資源、碰撞、尋路與存檔不變。<br>
+   <b>V3.2 村莊生命感</b>：已完工民宅煙囪冒出淡灰白炊煙（獨立透明粒子、每棟頻率大小速度隨機、隨風向飄移，冬季較濃、夏季較淡；施工中與被摧毀不冒煙），市集與漁夫小屋煙囪同樣冒煙；主城旗幟依各時代旗桿位置隨風飄動，兵營軍旗與布幔、研究所布幔、市集布棚輕微擺動，漁夫小屋水面波紋擴散（漁船浮動照舊），民宅夜晚窗戶透出暖黃燈光。樹冠與草叢、農作物隨風搖晃（陣風時更明顯），秋季偶爾飄落樹葉、冬季偶爾飄雪、晴天偶有蝴蝶與飛鳥掠過，河水流紋與海岸浪花照舊緩慢流動。本作沒有鐵匠鋪，火星特效套用在兵營火盆與研究所火炬（明火建築）。所有環境動畫各自隨機相位、只在可視範圍播放，每座煙囪最多 3~5 個煙霧粒子、地圖縮小時自動減量，不阻擋觸控與選取，不影響戰鬥、資源、尋路與存檔；「王國管理→遊戲設定→🌿 環境特效」可整體開關。<br><b>V3.1 自然生態</b>：森林（大/中/小橡樹、松樹、枯木、樹樁）、果樹（蘋果/李子/野莓，開花→結果→成熟→採集後→冬季休眠）、石礦與橙晶鐵礦全面換上立體 Sprite（每種 3 種外觀變化）；草地/泥土/沙灘/雪地改完整地形貼圖無縫拼接、相鄰地形波浪過渡不再棋盤格，建造模式才顯示格線；河流湖泊海洋依相鄰地形自動連接直線/轉角/交會，岸邊沙灘入水、海浪泡沫沿岸、河水流紋、蘆葦碎石與魚群；四季樹冠（春新芽開花、夏茂密、秋橘黃落葉、冬積雪冰河）同步變化，深海永不結冰。王國管理→遊戲設定可切換低/中/高/自動畫質。座標、資源、碰撞、尋路與存檔不變。<br>
    <b>V3.0 小地圖修整</b>：小地圖不再是整片黑色框——已探索區顯示地形顏色（草原綠、森林深綠、水藍、山灰），未探索區改暗藍灰半透明迷霧、地形輪廓隱約可見（敵軍與敵國領地仍不揭露，打牆敵軍紅點照舊）。白色視野框加粗加深色描邊並保證最小可見尺寸：按＋放大主地圖白框跟著縮小、按－縮小白框變大、移動鏡頭白框即時跟著走，縮放當下立即更新。點（或拖曳）小地圖立即跳鏡頭到該處。手機小地圖面板精簡：預設小圖 64px，點 🗺️ 展開後地圖 116px＋縮放列＋主城／漁塘／領地同一列＋兩行圖例，不再占半個螢幕；主城 ♜、領主金圈、單位圓點、建築方點都放大更清楚。<br>
    <b>V2.9 敵方三國同盟</b>：封面移除地圖種子輸入與顯示（地圖改隨機生成）與休閒難度（舊存檔休閒自動轉普通）。敵方同盟：開拓／村莊時代維持單國進攻與和平保護；城堡時代（第三時代）起進攻改為兩國同時出兵，帝國時代（最後時代）三國同時出兵，60 秒預警顯示同盟各國國名與方向，各國仍須真實訓練備齊軍隊、守全域冷卻與戰敗休整，存活敵國不足時以存活國數出兵。<br>
    <b>V2.8 治癒師強化</b>：神聖之光回復量由最大生命 12% 提升至 30%（自身與周圍友軍皆適用，裝備治療加成照舊疊加），冷卻 18 秒縮短至 12 秒，治療範圍 4 格擴大至 5 格（野外與洞穴皆適用，自動施放判定與範圍預覽同步）；攻擊最多 2 名敵人各 10 點與普通攻擊維持原樣，不復活、不治療建築。<br>
@@ -4253,6 +4253,7 @@ function renderActions(){
   box.appendChild(actBtn('📂','讀檔','繼續上次',()=>{uiSheet=null;if(loadGame())toast('📂 讀檔完成');else toast('❌ 沒有存檔');refreshUI();}));
   box.appendChild(actBtn('🔊','音效','開/關',()=>{$('soundBtn').click();toast($('soundBtn').textContent);}));
   box.appendChild(actBtn('🎨','畫質',qualityLabel()+'（點按切換）',()=>{cycleQuality();refreshUI();})); // v3.1 低/中/高/自動
+  box.appendChild(actBtn('🌿','環境特效',(ENVFX.on?'目前：開':'目前：關')+'・炊煙/旗幟/落葉',()=>{envFxToggle();toast(ENVFX.on?'🌿 環境特效：開（炊煙、旗幟、落葉、蝴蝶）':'🌿 環境特效：關');refreshUI();})); // v3.2 村莊生命感開關
   box.appendChild(actBtn('🎵','音樂','四季音樂',()=>{uiSheet=null;$('musicBtn').click();refreshUI();}));
   box.appendChild(actBtn('❓','說明','操作與玩法',()=>{uiSheet=null;$('helpBtn').click();}));
   box.appendChild(actBtn('⛶','全螢幕橫向','不支援保留直向',()=>toggleFullscreenLandscape()));
@@ -5858,6 +5859,7 @@ function drawTile(x,y,tile,time){
  if(sx<-90||sx>W+90||sy<-90||sy>H+90)return;
  const z=cam.zoom,w=TW*z,h=TH*z,season=S.season;
  const detail=quality().detail;
+ if(!ENVFX.on)time=0; // v3.2 環境特效關閉：水流/浪花/草叢搖晃靜止
  if(z<.55){ /* 遠景：柔和色塊（依 tile.v 混色，不再棋盤格） */
   const c2=isIceTile(x,y)?'#cfe8f4':tile.t==='deep'?'#2e6ea8':tile.t==='shallow'?'#7fd4d8'
    :tile.t==='water'?'#4a90c4':tile.t==='waterfall'?'#7d9db4':tile.t==='ford'?'#8fc3dd'
@@ -6556,7 +6558,7 @@ function drawBuilding(b,time){
    for(let r=0;r<4;r++)for(let i=0;i<5;i++){
      const fx=b.x+.3+i*.35,fy=b.y+.3+r*.47,p=tileToScreen(fx,fy);
      const j=Math.abs(Math.sin(fx*12.9898+fy*78.233)*43758.5453)%1; // 每株固定抖動
-     const sway=Math.sin(time*2.4+fx*3+fy)*(S.weather==='wind'?3:1.2)*z;
+     const sway=ENVFX.on?Math.sin(time*2.4+fx*3+fy+b.id*1.31)*(S.weather==='wind'?3:1.2)*(1+Math.abs(envWind(time))*.45)*z:0; // v3.2 作物隨風（含陣風、每田相位不同）
      const sownHere=b.stage>=1||(r*5+i)/20<sow;
      if(sownHere){ // 土丘 + 種子點（剛播種最明顯，發芽後被小苗取代）
        ctx.fillStyle='rgba(50,34,14,.5)';ctx.beginPath();ctx.ellipse(p.x,p.y,5.2*z,2.4*z,0,0,7);ctx.fill();
@@ -6728,11 +6730,26 @@ function doorWin(r,z){
  ctx.fillStyle='#ffe9a8';ctx.fillRect(p.x+8*z,p.y-19*z,6*z,6*z);ctx.fillRect(p.x-14*z,p.y-19*z,6*z,6*z);
  ctx.strokeStyle='#8a6238';ctx.lineWidth=1.2;ctx.strokeRect(p.x+8*z,p.y-19*z,6*z,6*z);ctx.strokeRect(p.x-14*z,p.y-19*z,6*z,6*z);
 }
+function envFlag(px,py,len,color,z,time,phase){ // v3.2 隨風飄動旗幟：波形旗面、每面相位不同、風向決定飄向
+ const wv=ENVFX.on?envWind(time):0,dir=wv>=-.2?1:-1,t=ENVFX.on?time:0;
+ const amp=(ENVFX.on?2.4+Math.abs(wv)*2.4:0)*z,seg=4;
+ ctx.strokeStyle='#5d4020';ctx.lineWidth=2.2*z;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(px,py+15*z);ctx.lineTo(px,py);ctx.stroke();
+ ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(px,py);
+ for(let i=1;i<=seg;i++){const k=i/seg;
+  ctx.lineTo(px+dir*len*k,py+2.4*k*z+Math.sin(t*6.2+phase+k*3.6)*amp*k);}
+ for(let i=seg;i>=0;i--){const k=i/seg;
+  ctx.lineTo(px+dir*len*k,py+(10-2.4*k)*z+Math.sin(t*6.2+phase+k*3.6-.8)*amp*k);}
+ ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(255,246,224,.85)';ctx.lineWidth=1.1;ctx.stroke();
+ ctx.fillStyle='#f2c93c';ctx.beginPath();ctx.arc(px,py-1.6*z,2*z,0,7);ctx.fill();}
+const ENV_FLAG_POLE={townhall:[[.515,.04],[.155,.135],[.515,.055],[.805,.12]]}; // 各時代主城實際旗桿位置
 function flag(b,color,z,time){
+ const r=envSpriteRect(b);
+ if(r&&b.type==='townhall'){const f=ENV_FLAG_POLE.townhall[ownerEra(b.owner)];
+  envFlag(r.left+r.w*f[0],r.top+r.h*f[1],27*z,color,z,time,b.id*1.73);return;}
  const p=tileToScreen(b.x+b.w/2,b.y+b.h/2);
- const baseY=b.type==='townhall'?-(townhallSpr(b).h-townhallSpr(b).bottom)+8:-52,pl=b.type==='townhall'?20:16;
- ctx.strokeStyle='#5d4020';ctx.lineWidth=2.2*z;ctx.beginPath();ctx.moveTo(p.x,p.y+baseY*z);ctx.lineTo(p.x,p.y+(baseY-pl)*z);ctx.stroke();
- const w=Math.sin(time*5)*2*z;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p.x,p.y+(baseY-pl)*z);ctx.lineTo(p.x+16*z,p.y+(baseY-pl+5)*z+w);ctx.lineTo(p.x,p.y+(baseY-pl+10)*z);ctx.closePath();ctx.fill();
+ envFlag(p.x,p.y-68*z,20*z,color,z,time,b.id*1.73);
 }
 function bar(x,y,w,frac,color,border){
  ctx.fillStyle='rgba(30,20,10,.72)';ctx.fillRect(x-w/2,y,w,6);
@@ -6768,7 +6785,7 @@ function drawNode(n,time){
   return;
  }
  ctx.globalAlpha=fadeAlpha(n,occluderSet.has(n)?.38:1);
- const swayRot=Math.sin(time*1.35+n.seed*3)*(S.weather==='wind'?.02:.008);
+ const swayRot=ENVFX.on?Math.sin(time*(1.05+n.seed*.8)+n.seed*9.7)*((S.weather==='wind'?.02:.0085)*(1+Math.abs(envWind(time))*.5)):0; // v3.2 樹冠搖晃：每棵速度/相位不同
  const hitShake=n.hitAt&&performance.now()-n.hitAt<280
   ?Math.sin(performance.now()/26+n.seed)*.035:0;
  if(n.type==='tree'){
@@ -7183,6 +7200,324 @@ function drawTilesLOD(tx0,ty0,tx1,ty1){
  ctx.restore();
  ctx.setTransform(DPR,0,0,DPR,0,0);
 }
+/* ============ v3.2 村莊生命感：動態環境特效 ============
+   民宅/市集/漁夫小屋煙囪炊煙（獨立透明粒子，不畫死在貼圖上，生成點對應
+   各建築貼圖實際煙囪位置）、兵營軍旗布幔、研究所布幔、市集布棚擺動、
+   漁夫小屋水面波紋、民宅夜晚窗光、秋季落葉、冬季偶雪、晴天蝴蝶飛鳥。
+   本作無鐵匠鋪：火星套用兵營火盆與研究所火炬（明火建築）。
+   效能保護：只播放可視範圍、每座煙囪同時最多 3~5 個煙霧粒子、地圖縮小
+   自動減量、低畫質再減；王國管理→遊戲設定可整體開關（localStorage 記住，
+   不寫入存檔）。純裝飾繪製，不阻擋觸控/建造/選取，不影響戰鬥、資源、
+   尋路與既有存檔；隨機一律 Math.random，不耗用遊戲種子 RNG。 */
+const ENVFX={on:true,smoke:[],sparks:[],leaves:[],flies:[],birds:[],snow:[],
+ lastT:0,birdT:14,leafT:0};
+try{ENVFX.on=localStorage.getItem('mengya-envfx')!=='0';}catch(e){}
+const envState=new WeakMap(); // 每棟建築隨機相位/冒煙間隔（不進存檔）
+function envFxToggle(){ENVFX.on=!ENVFX.on;
+ try{localStorage.setItem('mengya-envfx',ENVFX.on?'1':'0');}catch(e){}
+ if(!ENVFX.on){ENVFX.smoke.length=0;ENVFX.sparks.length=0;ENVFX.leaves.length=0;
+  ENVFX.flies.length=0;ENVFX.birds.length=0;ENVFX.snow.length=0;}
+ return ENVFX.on;}
+function envWind(time){ // 緩慢變化的風向/風力：炊煙、旗幟、樹冠、作物共用
+ const base=Math.sin(time*.045)*.55+Math.sin(time*.011+2.1)*.45;
+ return base*(S&&S.weather==='wind'?2.2:S&&S.weather==='storm'?2.8:1);}
+let envPuff=null;
+function envPuffSpr(){if(envPuff)return envPuff; // 柔邊煙霧粒子貼圖（快取一次）
+ const c=document.createElement('canvas');c.width=c.height=64;
+ const g=c.getContext('2d');
+ const gr=g.createRadialGradient(32,32,2,32,32,31);
+ gr.addColorStop(0,'rgba(244,247,249,.95)');
+ gr.addColorStop(.45,'rgba(230,235,239,.52)');
+ gr.addColorStop(.8,'rgba(226,231,236,.13)');
+ gr.addColorStop(1,'rgba(226,231,236,0)');
+ g.fillStyle=gr;g.fillRect(0,0,64,64);envPuff=c;return c;}
+/* 煙囪/明火在各建築貼圖上的實際位置 [fx,fy,濃度] */
+const ENV_CHIMNEY={house:[[.74,.15,1]],market:[[.72,.08,.9]],fishhut:[[.855,.08,.8]],
+ barracks:[[.625,.595,.5]],institute:[[.575,.74,.38]]};
+const ENV_TOWNHALL_CHIMNEY=[null,[.68,.325,.65],null,null]; // 村莊時代主城有煙囪
+const ENV_SPARKS={barracks:[[.625,.61],[.29,.57]],institute:[[.352,.755],[.575,.755]]};
+const ENV_WINDOWS=[[.37,.40],[.648,.40],[.638,.625]]; // 民宅窗戶（夜晚暖光）
+function envSpriteRect(b){const spr=spriteOf(b);if(!spr)return null;
+ const img=b.type==='townhall'?(imgs['townhall'+ownerEra(b.owner)]||imgs.townhall0):imgs[b.type];
+ if(!img||!img.complete||!img.naturalWidth)return null;
+ const sp=tileToScreen(b.x+b.w/2,b.y+b.h/2),z=cam.zoom;
+ const wdt=spr.w*z,hgt=wdt*img.naturalHeight/img.naturalWidth;
+ return{left:sp.x-wdt/2,top:sp.y+spr.bottom*z-hgt,w:wdt,h:hgt,sp,z};}
+function envBState(b,time){let st=envState.get(b);
+ if(!st){st={phase:Math.random()*Math.PI*2,next:time+Math.random()*1.4,
+  rate:.75+Math.random()*.8,sparkNext:time+Math.random()*2};
+  envState.set(b,st);}
+ return st;}
+function drawEnvBuildingFx(time){
+ if(!ENVFX.on||!S)return;
+ const dt=clamp(time-ENVFX.lastT,0,.1);ENVFX.lastT=time; // 低幀率手機煙霧也長得起來
+ const z=cam.zoom,detail=quality().detail,wind=envWind(time);
+ const seasonRate=[1,.55,1.05,1.65][S.season]; // 冬季炊煙較濃、夏季較淡
+ const perChimney=z>=.85?5:z>=.6?4:z>=.45?3:2; // 縮小自動減量（上限 5）
+ const smokeCap=detail===0?90:220,sparkCap=detail===0?40:110;
+ const counts={};
+ for(const p of ENVFX.smoke)counts[p.bid]=(counts[p.bid]||0)+1;
+ const vb=viewBounds;
+ for(const b of S.buildings){
+  if(b.built<1||b.hp<=0)continue; // 施工中/已摧毀不冒煙、不飄旗
+  if(vb&&(b.x<vb.tx0-6||b.x>vb.tx1+6||b.y<vb.ty0-6||b.y>vb.ty1+6))continue;
+  if(b.owner!=='player'&&!isExplored(b.x+b.w/2,b.y+b.h/2))continue;
+  const chim=b.type==='townhall'
+   ?(ENV_TOWNHALL_CHIMNEY[ownerEra(b.owner)]?[ENV_TOWNHALL_CHIMNEY[ownerEra(b.owner)]]:null)
+   :ENV_CHIMNEY[b.type];
+  const sparkPts=ENV_SPARKS[b.type];
+  const deco=b.type==='barracks'||b.type==='institute'||b.type==='market'
+   ||b.type==='fishhut'||b.type==='dock';
+  if(!chim&&!sparkPts&&!deco)continue;
+  const r=envSpriteRect(b);if(!r)continue;
+  if(r.sp.x<-240||r.sp.x>W+240||r.sp.y<-300||r.sp.y>H+200)continue;
+  const st=envBState(b,time);
+  /* --- 煙囪炊煙：每棟頻率/大小/速度隨機，隨風飄移、擴散變淡 --- */
+  if(chim&&z>=.42&&ENVFX.smoke.length<smokeCap&&time>=st.next){
+   st.next=time+(.62*st.rate/seasonRate)*(.65+Math.random()*.9);
+   if((counts[b.id]||0)<Math.min(perChimney,detail===0?3:5)){
+    const c=chim[0],sx=r.left+r.w*c[0],sy=r.top+r.h*c[1];
+    ENVFX.smoke.push({bid:b.id,
+     wx:(sx-W/2)/z+cam.x,wy:(sy-H/2)/z+cam.y,h:0,
+     vy:(12+Math.random()*7)*(0.85+seasonRate*.18),
+     r:(4.2+Math.random()*2.6)*c[2],vr:3.2+Math.random()*2.6,
+     t:0,life:2.3+Math.random()*1.1,
+     a0:(.46+Math.random()*.2)*c[2]*(S.season===3?1.12:S.season===1?.78:1),
+     wob:Math.random()*Math.PI*2,drift:.7+Math.random()*.7});
+    counts[b.id]=(counts[b.id]||0)+1;
+   }
+  }
+  /* --- 火星：兵營火盆/研究所火炬（無鐵匠鋪，明火替代） --- */
+  if(sparkPts&&z>=.55&&detail>0&&ENVFX.sparks.length<sparkCap&&time>=st.sparkNext){
+   st.sparkNext=time+.25+Math.random()*.9;
+   const c=sparkPts[Math.floor(Math.random()*sparkPts.length)];
+   const sx=r.left+r.w*c[0],sy=r.top+r.h*c[1];
+   const n=1+Math.floor(Math.random()*3);
+   for(let i=0;i<n;i++)ENVFX.sparks.push({
+    wx:(sx-W/2)/z+cam.x+(Math.random()-.5)*4,wy:(sy-H/2)/z+cam.y,
+    h:0,vy:22+Math.random()*26,vx:(Math.random()-.5)*7,
+    t:0,life:.5+Math.random()*.7,r:.9+Math.random()*1.1,
+    hue:Math.random()<.5?'255,190,80':'255,130,40'});
+  }
+  if(z<.5)continue; // 遠景只留炊煙，旗幟布幔波紋省略
+  const ph=st.phase;
+  if(b.type==='barracks'){ // 軍旗 + 左側布幔擺動
+   envFlag(r.left+r.w*.175,r.top+r.h*.045,24*z,
+    b.owner==='player'?'#2b4f9e':KINGDOMS[b.owner].color,z,time,ph);
+   envBanner(r,.068,.345,.075,.20,'rgba(43,79,158,',time,ph);
+  }else if(b.type==='institute'){ // 中央布幔 + 右側藍棚擺動
+   envBanner(r,.422,.20,.085,.22,'rgba(43,79,158,',time,ph);
+   envAwning(r,[.63,.455,.83,.50,.815,.565,.635,.525],'255,255,255',time,ph);
+  }else if(b.type==='market'){ // 旗幟 + 條紋布棚輕晃
+   envFlag(r.left+r.w*.425,r.top+r.h*.07,22*z,
+    b.owner==='player'?'#c0392b':KINGDOMS[b.owner].color,z,time,ph);
+   envAwning(r,[.50,.355,.885,.395,.865,.475,.515,.45],'255,255,255',time,ph);
+   envAwning(r,[.155,.40,.36,.43,.35,.50,.165,.475],'255,255,255',time,ph+2.2);
+  }else if(b.type==='fishhut'||b.type==='dock'){ // 水面波紋擴散
+   envRipples(r,time,ph);
+  }
+ }
+ /* --- 煙霧粒子更新/繪製（世界座標，鏡頭移動不漂移） --- */
+ const puff=envPuffSpr();
+ let w=0;
+ for(let i=0;i<ENVFX.smoke.length;i++){const p=ENVFX.smoke[i];
+  p.t+=dt;if(p.t>=p.life)continue;
+  p.h+=p.vy*dt;p.r+=p.vr*dt;
+  p.wx+=(wind*6.5*p.drift*(0.3+p.t/p.life)+Math.sin(time*1.7+p.wob)*1.8)*dt;
+  const sx=(p.wx-cam.x)*z+W/2,sy=(p.wy-cam.y)*z+H/2-p.h*z;
+  if(sx>-70&&sx<W+70&&sy>-90&&sy<H+40){
+   const k=p.t/p.life,alpha=p.a0*Math.pow(Math.sin(Math.PI*Math.min(1,k)),.65);
+   const size=p.r*2.1*z;
+   ctx.globalAlpha=alpha;
+   ctx.drawImage(puff,sx-size/2,sy-size/2,size,size);
+  }
+  ENVFX.smoke[w++]=p;}
+ ENVFX.smoke.length=w;ctx.globalAlpha=1;
+ /* --- 火星更新/繪製 --- */
+ w=0;ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<ENVFX.sparks.length;i++){const p=ENVFX.sparks[i];
+  p.t+=dt;if(p.t>=p.life)continue;
+  p.h+=p.vy*dt;p.vy-=34*dt;p.wx+=(p.vx+wind*6)*dt;
+  const sx=(p.wx-cam.x)*z+W/2,sy=(p.wy-cam.y)*z+H/2-p.h*z;
+  if(sx>-30&&sx<W+30&&sy>-40&&sy<H+20){
+   const flick=.55+.45*Math.sin(time*26+i*2.7);
+   ctx.fillStyle='rgba('+p.hue+','+((1-p.t/p.life)*flick)+')';
+   ctx.beginPath();ctx.arc(sx,sy,Math.max(.7,p.r*z),0,7);ctx.fill();}
+  ENVFX.sparks[w++]=p;}
+ ENVFX.sparks.length=w;ctx.restore();
+}
+function envBanner(r,fx,fy,fw,fh,rgb,time,phase){ // 懸掛布幔：下緣隨風擺動的半透明布面
+ const z=r.z,x=r.left+r.w*fx,y=r.top+r.h*fy,wdt=r.w*fw,hgt=r.h*fh;
+ const sway=Math.sin(time*2.6+phase)*(2.2+Math.abs(envWind(time))*2.4)*z;
+ ctx.fillStyle=rgb+'0.20)';
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+wdt,y);
+ ctx.quadraticCurveTo(x+wdt+sway,y+hgt*.7,x+wdt*.82+sway,y+hgt);
+ ctx.quadraticCurveTo(x+wdt/2+sway*.7,y+hgt*.92,x+wdt*.18+sway,y+hgt);
+ ctx.quadraticCurveTo(x+sway*.6,y+hgt*.7,x,y);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(242,201,60,.55)';ctx.lineWidth=1.3*z;
+ ctx.beginPath();ctx.moveTo(x+wdt*.18+sway,y+hgt);
+ ctx.quadraticCurveTo(x+wdt/2+sway*.7,y+hgt*.92,x+wdt*.82+sway,y+hgt);ctx.stroke();}
+function envAwning(r,pts,rgb,time,phase){ // 布棚：移動光影條紋 + 下緣輕晃
+ const z=r.z,P=[];
+ for(let i=0;i<pts.length;i+=2)P.push([r.left+r.w*pts[i],r.top+r.h*pts[i+1]]);
+ ctx.save();ctx.beginPath();
+ P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+ ctx.closePath();ctx.clip();
+ const off=((time*9+phase*13)%26)*z;
+ ctx.fillStyle='rgba('+rgb+',.13)';
+ for(let x=P[0][0]-30*z+off;x<P[1][0]+10;x+=26*z){
+  ctx.beginPath();ctx.moveTo(x,P[0][1]-8*z);ctx.lineTo(x+11*z,P[0][1]-8*z);
+  ctx.lineTo(x+7*z,P[2][1]+10*z);ctx.lineTo(x-4*z,P[2][1]+10*z);
+  ctx.closePath();ctx.fill();}
+ ctx.restore();
+ ctx.strokeStyle='rgba(90,50,20,.35)';ctx.lineWidth=1.4*z;ctx.beginPath();
+ const n=7;
+ for(let i=0;i<=n;i++){const k=i/n;
+  const x=P[3][0]+(P[2][0]-P[3][0])*k;
+  const y=P[3][1]+(P[2][1]-P[3][1])*k+Math.sin(time*3.1+phase+i*1.15)*1.7*z;
+  i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ ctx.stroke();}
+function envRipples(r,time,phase){ // 漁夫小屋/碼頭水面波紋（漁船浮動為既有 drawBoat）
+ const z=r.z;
+ [[.30,.865],[.56,.905],[.80,.875]].forEach((c,k)=>{
+  const ph=(time*.30+k*.37+phase*.13)%1;
+  const cx=r.left+r.w*c[0],cy=r.top+r.h*c[1];
+  ctx.strokeStyle='rgba(220,245,255,'+((1-ph)*.5)+')';ctx.lineWidth=1.6*z;
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,(7+24*ph)*z,(2.6+8*ph)*z,0,0,7);ctx.stroke();});}
+function drawEnvWindowLights(night,time){ // 民宅夜晚窗戶暖黃燈光（逐棟相位微閃）
+ const z=cam.zoom,vb=viewBounds;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(const b of S.buildings){
+  if(b.type!=='house'||b.built<1||b.hp<=0)continue;
+  if(vb&&(b.x<vb.tx0-6||b.x>vb.tx1+6||b.y<vb.ty0-6||b.y>vb.ty1+6))continue;
+  if(b.owner!=='player'&&!isExplored(b.x,b.y))continue;
+  const r=envSpriteRect(b);if(!r)continue;
+  if(r.sp.x<-160||r.sp.x>W+160||r.sp.y<-200||r.sp.y>H+140)continue;
+  const st=envBState(b,time);
+  const flick=.88+.12*Math.sin(time*7.3+st.phase*3);
+  for(const wn of ENV_WINDOWS){
+   const wx=r.left+r.w*wn[0],wy=r.top+r.h*wn[1];
+   const rr=17*z;
+   const g=ctx.createRadialGradient(wx,wy,1,wx,wy,rr);
+   g.addColorStop(0,'rgba(255,198,96,'+(night*.62*flick)+')');
+   g.addColorStop(1,'rgba(255,198,96,0)');
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(wx,wy,rr,0,7);ctx.fill();
+   const pw=7.5*z,ph2=9.5*z;
+   ctx.fillStyle='rgba(255,214,120,'+(night*.9*flick)+')';
+   ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect(wx-pw/2,wy-ph2/2,pw,ph2,3*z);
+   else ctx.rect(wx-pw/2,wy-ph2/2,pw,ph2);
+   ctx.fill();
+   ctx.strokeStyle='rgba(120,70,20,'+(night*.65)+')';ctx.lineWidth=1.1*z;
+   ctx.beginPath();ctx.moveTo(wx,wy-ph2/2);ctx.lineTo(wx,wy+ph2/2);
+   ctx.moveTo(wx-pw/2,wy);ctx.lineTo(wx+pw/2,wy);ctx.stroke();
+  }
+ }
+ ctx.restore();}
+function drawEnvAmbient(time){ // 秋葉/冬雪/蝴蝶/飛鳥（可視範圍、數量上限）
+ if(!ENVFX.on||!S)return;
+ const dt=frameDt,z=cam.zoom,detail=quality().detail;
+ const day=S.time>.27&&S.time<.73,sunny=S.weather==='sunny';
+ /* --- 秋季落葉：自可視樹冠飄落 --- */
+ if(S.season===2&&detail>0&&z>=.55){
+  ENVFX.leafT-=dt;
+  if(ENVFX.leafT<=0&&ENVFX.leaves.length<30){
+   ENVFX.leafT=.5+Math.random()*1.1;
+   for(let tries=0;tries<6;tries++){
+    const n=S.nodes[Math.floor(Math.random()*S.nodes.length)];
+    if(!n||(n.type!=='tree'&&n.type!=='fruit')||n.amt<=0)continue;
+    if(viewBounds&&(n.x<viewBounds.tx0||n.x>viewBounds.tx1
+     ||n.y<viewBounds.ty0||n.y>viewBounds.ty1))continue;
+    if(!isExplored(n.x,n.y))continue;
+    const p=tileToScreen(n.x,n.y);
+    ENVFX.leaves.push({wx:(p.x-W/2)/z+cam.x+(Math.random()-.5)*26,
+     wy:(p.y-H/2)/z+cam.y,h:44+Math.random()*26,t:0,
+     life:3.2+Math.random()*1.8,phase:Math.random()*Math.PI*2,
+     col:['#d98a3a','#c96a2c','#e2b84e','#b85a30'][Math.floor(Math.random()*4)]});
+    break;}
+  }
+ }
+ let w=0;
+ for(let i=0;i<ENVFX.leaves.length;i++){const p=ENVFX.leaves[i];
+  p.t+=dt;if(p.t>=p.life||p.h<=0)continue;
+  p.h-=(13+Math.sin(time*2+p.phase)*3)*dt;
+  p.wx+=(Math.sin(time*2.4+p.phase)*9+envWind(time)*7)*dt;
+  const sx=(p.wx-cam.x)*z+W/2,sy=(p.wy-cam.y)*z+H/2-p.h*z;
+  if(sx>-30&&sx<W+30&&sy>-40&&sy<H+20){
+   ctx.save();ctx.translate(sx,sy);
+   ctx.rotate(Math.sin(time*3.2+p.phase)*1.1);
+   ctx.globalAlpha=.9*(1-p.t/p.life)+.1;
+   ctx.fillStyle=p.col;ctx.beginPath();
+   ctx.ellipse(0,0,4.4*z,2.4*z,.5,0,7);ctx.fill();ctx.restore();}
+  ENVFX.leaves[w++]=p;}
+ ENVFX.leaves.length=w;ctx.globalAlpha=1;
+ /* --- 冬季偶爾飄雪（晴天陣雪；降雪天氣由既有天氣系統負責） --- */
+ const flurry=S.season===3&&sunny&&((time/47)%1)<.34;
+ if(flurry&&ENVFX.snow.length<80){
+  const n=Math.round(2*quality().weather)+1;
+  for(let i=0;i<n;i++)if(Math.random()<.6)ENVFX.snow.push({
+   x:Math.random()*(W+40)-20,y:-8,r:1.3+Math.random()*1.9,
+   vy:34+Math.random()*30,phase:Math.random()*Math.PI*2});
+ }
+ w=0;ctx.fillStyle='rgba(255,255,255,.92)';
+ for(let i=0;i<ENVFX.snow.length;i++){const p=ENVFX.snow[i];
+  p.y+=p.vy*dt;p.x+=(Math.sin(time*1.6+p.phase)*14+envWind(time)*16)*dt;
+  if(p.y>H+10||p.x<-30||p.x>W+30)continue;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+  ENVFX.snow[w++]=p;}
+ ENVFX.snow.length=w;
+ if(!(sunny&&day&&(S.season===0||S.season===1)))ENVFX.flies.length=0;
+ if(S.season!==2)ENVFX.leaves.length=0;
+ /* --- 晴天蝴蝶（春/夏白天） --- */
+ if(sunny&&day&&(S.season===0||S.season===1)&&detail>0&&z>=.6
+  &&ENVFX.flies.length<3&&Math.random()<dt*.14){
+  ENVFX.flies.push({x:60+Math.random()*(W-120),y:H*.35+Math.random()*H*.45,
+   t:0,life:13+Math.random()*9,phase:Math.random()*Math.PI*2,
+   col:['#f2a7c3','#a7c8f2','#f7d774','#c3a7f2'][Math.floor(Math.random()*4)]});
+ }
+ w=0;
+ for(let i=0;i<ENVFX.flies.length;i++){const p=ENVFX.flies[i];
+  p.t+=dt;if(p.t>=p.life)continue;
+  p.x+=Math.sin(time*.9+p.phase)*26*dt+envWind(time)*8*dt;
+  p.y+=Math.cos(time*1.25+p.phase*1.7)*17*dt;
+  p.x=clamp(p.x,24,W-24);p.y=clamp(p.y,70,H-60);
+  const flap=Math.abs(Math.sin(time*13+p.phase)),ww=(3+6*flap)*z;
+  const bobY=p.y+Math.sin(time*5+p.phase)*2.4*z;
+  ctx.fillStyle=p.col;
+  ctx.beginPath();ctx.ellipse(p.x-ww*.55,bobY,ww*.62,4.4*z,-.5,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(p.x+ww*.55,bobY,ww*.62,4.4*z,.5,0,7);ctx.fill();
+  ctx.fillStyle='#4a3520';ctx.beginPath();
+  ctx.ellipse(p.x,bobY,1.7*z,4.6*z,0,0,7);ctx.fill();
+  ENVFX.flies[w++]=p;}
+ ENVFX.flies.length=w;
+ /* --- 晴天飛鳥（偶爾一群掠過） --- */
+ if(sunny&&day){
+  ENVFX.birdT-=dt;
+  if(ENVFX.birdT<=0){
+   ENVFX.birdT=26+Math.random()*30;
+   const dir=Math.random()<.5?1:-1;
+   ENVFX.birds.push({x:dir>0?-70:W+70,y:56+Math.random()*H*.26,
+    vx:dir*(52+Math.random()*26),n:5+Math.floor(Math.random()*3),
+    phase:Math.random()*Math.PI*2});}
+ }
+ w=0;ctx.strokeStyle='rgba(52,64,84,.78)';ctx.lineCap='round';
+ for(let i=0;i<ENVFX.birds.length;i++){const f=ENVFX.birds[i];
+  f.x+=f.vx*dt;f.y+=Math.sin(time*.8+f.phase)*5*dt;
+  if(f.x<-160||f.x>W+160)continue;
+  const dir=f.vx>0?1:-1;
+  for(let k=0;k<f.n;k++){
+   const side=k===0?0:(k%2?1:-1),rank=Math.ceil(k/2);
+   const bx=f.x-dir*rank*17,by=f.y+side*rank*10+Math.sin(time*2.2+f.phase+k)*1.6;
+   const flap=Math.sin(time*7+f.phase+k*1.3)*4.2;
+   ctx.lineWidth=2.1;ctx.beginPath();
+   ctx.moveTo(bx-7,by+flap);
+   ctx.quadraticCurveTo(bx-2.5,by-2.6-flap*.4,bx,by);
+   ctx.quadraticCurveTo(bx+2.5,by-2.6-flap*.4,bx+7,by+flap);
+   ctx.stroke();}
+  ENVFX.birds[w++]=f;}
+ ENVFX.birds.length=w;
+}
 const entPool=[];let gradCache={key:'',grad:null},lastMinimapT=-9;
 function render(time){
  if(caveBattle&&S){drawCaveBattle(time);return;} // 洞穴獨立地圖（外部模擬持續）
@@ -7245,6 +7580,7 @@ function render(time){
    else if(e.kind===8)drawCave(e.obj,time);
    else drawUnit(e.obj,time);
  }
+ drawEnvBuildingFx(time); // v3.2 炊煙/火星/旗幟布幔/布棚/波紋（迷霧之下，裝飾不阻擋觸控）
  // 戰爭迷霧覆蓋：單趟迴圈同時建兩條路徑（遠景 LOD 已烘進地磚色，跳過）
  if(fogExplored&&!lodTiles){
    const z=cam.zoom,w=TW*z+1,h=TH*z+1;
@@ -7368,14 +7704,17 @@ function render(time){
    ctx.fillStyle='#ffe9a8';ctx.fillText(label,x+4,Math.max(76,y-6));}
  // weather + day/night
  drawWeather(time);
+ drawEnvAmbient(time); // v3.2 秋葉/冬雪/蝴蝶/飛鳥
  const night=S.time<.24?(.24-S.time)/.24:S.time>.76?(S.time-.76)/.24:0;
  if(night>0){ctx.fillStyle='rgba(16,22,52,'+(night*.42)+')';ctx.fillRect(0,0,W,H);
    // window lights glow
    ctx.globalCompositeOperation='lighter';
-   S.buildings.forEach(b=>{if(b.built<1||b.x<viewBounds.tx0-6||b.x>viewBounds.tx1+6||b.y<viewBounds.ty0-6||b.y>viewBounds.ty1+6||!isExplored(b.x,b.y))return;const p=tileToScreen(b.x+b.w/2,b.y+b.h/2);if(p.x<-90||p.x>W+90||p.y<-90||p.y>H+90)return;
+   S.buildings.forEach(b=>{if(b.built<1||b.x<viewBounds.tx0-6||b.x>viewBounds.tx1+6||b.y<viewBounds.ty0-6||b.y>viewBounds.ty1+6||!isExplored(b.x,b.y))return;if(ENVFX.on&&b.type==='house')return; // v3.2 民宅改窗戶暖光（下方）
+     const p=tileToScreen(b.x+b.w/2,b.y+b.h/2);if(p.x<-90||p.x>W+90||p.y<-90||p.y>H+90)return;
      const g=ctx.createRadialGradient(p.x,p.y-15*cam.zoom,2,p.x,p.y-15*cam.zoom,42*cam.zoom);
      g.addColorStop(0,'rgba(255,190,90,'+(night*.5)+')');g.addColorStop(1,'rgba(255,190,90,0)');
      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y-15*cam.zoom,42*cam.zoom,0,7);ctx.fill();});
+   if(ENVFX.on)drawEnvWindowLights(night,time); // v3.2 民宅夜晚窗光
    ctx.globalCompositeOperation='source-over';}
  const dawn=Math.max(0,1-Math.abs(S.time-.27)/.06)+Math.max(0,1-Math.abs(S.time-.73)/.06);
  if(dawn>0){ctx.fillStyle='rgba(255,150,70,'+(dawn*.13)+')';ctx.fillRect(0,0,W,H);}
@@ -9233,7 +9572,7 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'3.1',get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'3.2',get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
@@ -9269,7 +9608,9 @@ window.MengyaGame={version:'3.1',get S(){return S;},get MAP(){return MAP;},
  isMinimalUI,BUILD_CATS,setUiSheet,closeUiSheet,toggleImmersive,openResearch,updateDock,
  get uiSheet(){return uiSheet;},get buildCat(){return buildCat;},
  set buildCat(v){buildCat=v;},get immersive(){return immersive;},
- get ctxExpanded(){return ctxExpanded;}};
+ get ctxExpanded(){return ctxExpanded;},
+ /* V3.2 村莊生命感 */
+ envFx:{get on(){return ENVFX.on;},toggle:envFxToggle,counts:()=>({smoke:ENVFX.smoke.length,sparks:ENVFX.sparks.length,leaves:ENVFX.leaves.length,flies:ENVFX.flies.length,birds:ENVFX.birds.length,snow:ENVFX.snow.length}),sample:()=>ENVFX.smoke.slice(0,8).map(p=>({t:+p.t.toFixed(2),life:+p.life.toFixed(2),r:+p.r.toFixed(1),h:+p.h.toFixed(1),a0:+p.a0.toFixed(2)}))}};
 requestAnimationFrame(loop);
 </script>
 
