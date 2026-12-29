@@ -684,7 +684,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v4.7 紫晶聖僧版</div>
+  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v4.8 文明經濟版</div>
   <div id="visitorCount" style="display:none" aria-live="polite"></div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
@@ -721,6 +721,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
    <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許矛槍兵（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
+   <b>V4.8 文明經濟與資源平衡</b>：石礦採集效率改為原本 90%、鐵礦 85%（木材／農田／果樹／水不變，礦區座數與單座礦量不變）。建築成本改 V2.8.2 固定表（取代分類倍率）：民宅🪵150、農田🪵100、倉庫🪵200🪨100、水井🪵80🪨80、市集🪵300🪨150、漁夫小屋🪵200🪨80、兵營🪵350🪨200、射箭場🪵300🪨150⛏️50、箭塔🪵200🪨250、城牆每格🪨40、城門🪵150🪨200、研究所（研究室；本作無鐵匠鋪）🪵400🪨300⛏️150、治癒塔🪵300🪨400⛏️100；漁業碼頭未列入固定表維持🪵210🪨90。修復費依新成本 40% 比例。開局資源微調（四國相同）：食物 200→250、木材 200→300、石材 100→150，農田＋民宅可直接建造。玩家研究所面板不再顯示紫晶聖僧卡、兵營面板不顯示赤焰槍騎兵卡（專屬兵種僅敵國 AI 生產）。文明升級：村莊時代 +25%（🍞313🪵250）、城堡時代 +50%（🍞750🪨450💰225📚90；本作無王國時代，規格城鎮／王國對應城堡時代）、帝國時代 +100%（🍞1600🪨1000💰600📚240）。研究所中後期科技（村莊／城堡時代軍事科技）成本 +20%，狩獵術、軍隊與專屬精銳成本、修復費比例、領主裝備與洞穴寶物不變；不新增軍隊維持費或飢餓系統。敵國與玩家完全同規則：同開局資源與 5 名村民（不再免費送民宅／農田／兵營）、同採集效率、同建築與升級成本及需求建築、同 25 秒升級時間，市集同速率產金、研究員同速率產研究點，不再有被動科技點；進攻頻率不變。<br>
    <b>V4.7 紫晶聖僧</b>：紫晶王國專屬純治療輔助兵種——帝國時代（第四時代）由紫晶王國在<b>研究所</b>生產（🍞150 ⛏️80／35 秒／人口 2／上限 5 名，敵國真實扣資源排佇列），萌芽與其他王國無法生產。❤️80 ⚔️0 🛡️1、速度為矛槍兵 90%，無攻擊能力、不是領主、無領主技能。自動治療 4 格內血量百分比最低的己方士兵／村民／領主：每 4 秒治療 1 名 +8（戰鬥中可治療；不治療自己／建築／主堡、不復活、不超過最大血量）；同一單位每 4 秒最多接受一次僧侶治療，多名僧侶不疊加；與治癒泉／治癒塔同時生效只取較高回血速率、不疊加；受擊後暫停施法 2 秒；無自動回血、無護盾或增益。紫晶 AI 會讓聖僧跟隨軍隊後方治療，敵軍接近時向軍隊後方撤退；聖僧不計入出兵人數、不提高進攻頻率。Q 版三頭身紫米長袍＋金邊紫晶紋章＋大型紫水晶法杖，八方向待機（法杖微光）／行走／舉杖施法，淡紫金色能量粒子飛向隊友＋腳下治癒光圈＋綠色回血數字（無十字標誌）。<br>
     <b>V4.6 矛槍兵</b>：原劍士全面改版為矛槍兵（不新增兵種欄位）——解鎖時代、生產成本（🍞60 ⛏️10）、血量 150、攻擊 14、防禦 5、速度與人口全部不變，攻擊距離由 0.95 格提升為 <b>1.5 格</b>，武器改雙手長矛、攻擊改向前刺擊（無新增主動／被動技能）。Q 版三頭身銀金立體盔甲＋大羽飾披風戰袍，羽飾／披風／戰袍／矛旗依王國陣營色變化（萌芽綠、赤焰紅、紫晶紫、金穗黃）；八方向待機、兩幀踏步移動與長矛刺擊動畫，面向與移動／攻擊方向一致。兵營訓練按鈕圖示、兵種名稱與敵國 AI 生產同步改為矛槍兵；舊存檔中的劍士（含訓練佇列）讀檔時自動轉換為矛槍兵並保留原血量比例。重裝盾兵與赤焰槍騎兵不受影響。<br>
 <b>V4.5 赤焰槍騎兵</b>：赤焰王國專屬精銳兵種登場——帝國時代（第四時代）由赤焰王國在兵營訓練，萌芽與其他王國無法生產。重裝近戰騎兵：❤️200 ⚔️18 🛡️6、速度為矛槍兵 1.4 倍、攻擊間隔 1.5 秒、距離 1.5 格、人口 2，訓練費 🍞180 ⛏️120／35 秒（敵國真實扣資源排佇列，不憑空生成、不提高進攻頻率）。無技能、無範圍／衝鋒／燃燒傷害、不自動回血，可被治癒泉與赤焰自家治癒塔治療。原創 Q 版赤紅玄黑鎏金重甲＋龍牙長槍＋黑鬃戰馬，八方向待機／奔跑（四肢交替）／長槍刺擊／受擊／倒地動畫。敵國文明現可發展至帝國時代（同成本規則）。<br>
@@ -730,7 +731,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
    <b>V4.1 暗影深淵持續傷害</b>：暗影巫師「暗影深淵」改為持續傷害——施法後紫黑漩渦在指定區域持續約 3 秒，區域內敵方單位每秒受一次魔法傷害、共 3 次（施法後第 1、2、3 秒各一跳，每次基礎傷害 15，沿用領主等級／裝備加成與既有防禦公式）；離開半徑 3 格區域就不再受傷，中途新進入的敵人只受剩餘次數。施法距離 5 格、冷卻 20 秒不變，不傷友軍與建築、不附加暈眩或吸血；漩渦上方 3 顆紫色光點顯示剩餘傷害次數。敵國暗影巫師同規則，其他三位領主技能不變。<br>
    <b>V4.0 礦脈與森林</b>：地圖資源重新分布——石礦生成量 +25%、鐵礦 +35%、樹木 +30%（單座礦容量與採集速度不變）。礦產改為一般分散礦點＋大型自然礦區：大型石礦區集中 8～12 座石礦配少量鐵礦、大型鐵礦區集中 8～12 座鐵礦配少量石礦、稀有混合礦區石鐵俱豐且優先在中立地帶；礦區數依地圖尺寸（256 圖石/鐵礦區各 2～3 處＋混合 1 處、384 圖各 4～6 處＋混合 2～3 處、128 圖各 1 處＋混合 1 處、512 圖各 5～7 處＋混合 2～3 處，皆納入總量預算不額外堆疊）。每國主城附近 18 格內保證至少石礦 3 座＋鐵礦 3 座；大型礦區優先落在王國外圍、山區與中立區，排列自然不整齊，周圍有岩石、碎石與裸露泥地（石礦區灰白、鐵礦區深灰帶紅褐礦脈），礦點間保留採集與行走空間，不堵道路、渡口、洞穴入口與治癒泉。森林成簇自然分布並保留主城周邊空地與道路暢通。各尺寸生成量約：128 圖石 68／鐵 32／樹 478、256 圖石 194／鐵 92／樹 1365、384 圖石 436／鐵 207／樹 3071、512 圖石 465／鐵 220／樹 3276。敵國村民同樣會前往大型礦區採集，附近礦耗盡自動改找其他礦脈，敵我共享同一批礦產與採集規則、進攻頻率不變。舊存檔讀取時一次性補齊礦產與樹木差額並標記，之後讀檔不再重複增加。<br>
     <b>V3.6 暗影深淵</b>：暗影巫師唯一技能由「黑暗契約」改為「暗影深淵」，取消最多攻擊 2 名敵人的限制。手動施法先點技能，再點地圖指定區域（紫色虛線為 5 格施法距離、預覽圈為 3 格傷害半徑，提示條顯示範圍內敵人數，可按取消／Esc／右鍵取消）；自動施法會瞄準可命中最多敵人的敵群中心，敵國暗影巫師同規則。指定區域出現紫黑色魔法陣、暗影漩渦、地面裂痕與黑暗能量爆發，範圍內敵方單位受魔法傷害（v4.1 起改為每秒一次、共 3 次持續傷害，見上方 V4.1）：每次基礎傷害 15、冷卻 20 秒，沿用領主等級與裝備攻擊加成及既有防禦公式；不傷友軍與建築，不附加暈眩或吸血。其他三位領主技能與戰鬥平衡不變。<br>
-   <b>V3.5 村民修復＋治癒塔／治癒泉</b>：選村民點受損的己方建築即可修復（自動尋路到建築旁、最多 3 人同時修、效率 100%/70%/40%、每秒回最大生命 1%、費用為原建造成本 40% 依恢復比例扣除、資源不足自動停止、建築受攻擊後 5 秒內不能修、修滿自動停、可隨時取消；已摧毀的建築不能修，必須重建）。<b>主城（主堡）永遠不可修復</b>：不顯示修復按鈕，村民、治癒塔、治癒泉、領主技能都不能恢復主城血量，文明升級也保留原本血量百分比。敵國村民同樣會修城牆／城門／箭塔與生產建築（同速度同成本、主城同樣禁修）。現有建築無「鐵匠鋪」（標示）：研究所即研究室、市集即市場、漁業碼頭即漁港，其餘民宅／兵營／射箭場／箭塔／城牆／城門／漁夫小屋／治癒塔與一般建築皆可修復。村莊時代（第二時代）建造選單新增<b>治癒塔</b>（🪵80 🪨60）：自動恢復 6 格內己方村民／士兵／領主，每秒 1.5% 最大生命、多單位同時、不耗資源；戰鬥中或受擊 5 秒內暫停、多塔不疊加、被摧毀即停止、無攻擊不復活、不修建築。野外新增<b>治癒泉</b>（瀑布水池藍水晶，避開各國主城安全區，數量依地圖大小 2～8 座，小地圖青綠標記）：敵我單位靠近 4.5 格每秒回 1%，與治癒塔不疊加取最高；敵國第二時代也會在主城集結區建治癒塔，傷兵安全時自動返回治療。<br>
+   <b>V3.5 村民修復＋治癒塔／治癒泉</b>：選村民點受損的己方建築即可修復（自動尋路到建築旁、最多 3 人同時修、效率 100%/70%/40%、每秒回最大生命 1%、費用為原建造成本 40% 依恢復比例扣除、資源不足自動停止、建築受攻擊後 5 秒內不能修、修滿自動停、可隨時取消；已摧毀的建築不能修，必須重建）。<b>主城（主堡）永遠不可修復</b>：不顯示修復按鈕，村民、治癒塔、治癒泉、領主技能都不能恢復主城血量，文明升級也保留原本血量百分比。敵國村民同樣會修城牆／城門／箭塔與生產建築（同速度同成本、主城同樣禁修）。現有建築無「鐵匠鋪」（標示）：研究所即研究室、市集即市場、漁業碼頭即漁港，其餘民宅／兵營／射箭場／箭塔／城牆／城門／漁夫小屋／治癒塔與一般建築皆可修復。村莊時代（第二時代）建造選單新增<b>治癒塔</b>（V2.8.2 現行成本🪵300 🪨400 ⛏️100）：自動恢復 6 格內己方村民／士兵／領主，每秒 1.5% 最大生命、多單位同時、不耗資源；戰鬥中或受擊 5 秒內暫停、多塔不疊加、被摧毀即停止、無攻擊不復活、不修建築。野外新增<b>治癒泉</b>（瀑布水池藍水晶，避開各國主城安全區，數量依地圖大小 2～8 座，小地圖青綠標記）：敵我單位靠近 4.5 格每秒回 1%，與治癒塔不疊加取最高；敵國第二時代也會在主城集結區建治癒塔，傷兵安全時自動返回治療。<br>
    <b>V3.4 移除和平經營</b>：敵國難度只剩普通／困難，封面不再提供和平經營；舊存檔若為和平經營，讀取時自動轉為普通難度，敵國進攻排程依普通難度重新計時（仍守開局 20 分鐘和平保護、村莊時代門檻、60 秒預警與同盟規則）。<br>
    <b>V3.3 海洋漁業</b>：普通魚群增至舊版 1.8 倍（128 圖 22 群／256 圖 32 群／384 圖 47 群／512 圖 65 群，含四國漁塘魚群），隨機成簇分布、位置帶自然偏移，耗盡後原地緩慢再生。外海深水區新增深海大型魚類鮪魚與旗魚（約普通魚群數 18%：4／6／8／12 群），體型 1.5～2 倍、有游動與較大水面波紋，小地圖以較大亮青點標示；漁船捕撈大魚 12 秒得 20 食物（普通魚 8 秒得 10，收益 2 倍、時間 1.5 倍），村民岸邊釣不到深海大魚。漁船自動選魚只選同一連通水域（漁塘船不會鎖定到不了的海洋魚群），並每隔一趟優先捕深海大魚；卸貨只回同一水域的漁夫小屋／碼頭。敵對王國村莊時代起蓋漁夫小屋生產漁船（先主城旁漁塘、之後海岸第二座出海），敵方漁船自動捕魚（含大魚）回小屋卸貨入其國庫，帆旗與光圈為其王國色；進攻頻率與其他機制不變。舊存檔讀取時魚群自動補增至新數量（含深海大魚，原地形無外海深水時只補普通魚群）。<br><b>V3.2 村莊生命感</b>：已完工民宅煙囪冒出淡灰白炊煙（獨立透明粒子、每棟頻率大小速度隨機、隨風向飄移，冬季較濃、夏季較淡；施工中與被摧毀不冒煙），市集與漁夫小屋煙囪同樣冒煙；主城旗幟依各時代旗桿位置隨風飄動，兵營軍旗與布幔、研究所布幔、市集布棚輕微擺動，漁夫小屋水面波紋擴散（漁船浮動照舊），民宅夜晚窗戶透出暖黃燈光。樹冠與草叢、農作物隨風搖晃（陣風時更明顯），秋季偶爾飄落樹葉、冬季偶爾飄雪、晴天偶有蝴蝶與飛鳥掠過，河水流紋與海岸浪花照舊緩慢流動。本作沒有鐵匠鋪，火星特效套用在兵營火盆與研究所火炬（明火建築）。所有環境動畫各自隨機相位、只在可視範圍播放，每座煙囪最多 3~5 個煙霧粒子、地圖縮小時自動減量，不阻擋觸控與選取，不影響戰鬥、資源、尋路與存檔；「王國管理→遊戲設定→🌿 環境特效」可整體開關。<br><b>V3.1 自然生態</b>：森林（大/中/小橡樹、松樹、枯木、樹樁）、果樹（蘋果/李子/野莓，開花→結果→成熟→採集後→冬季休眠）、石礦與橙晶鐵礦全面換上立體 Sprite（每種 3 種外觀變化）；草地/泥土/沙灘/雪地改完整地形貼圖無縫拼接、相鄰地形波浪過渡不再棋盤格，建造模式才顯示格線；河流湖泊海洋依相鄰地形自動連接直線/轉角/交會，岸邊沙灘入水、海浪泡沫沿岸、河水流紋、蘆葦碎石與魚群；四季樹冠（春新芽開花、夏茂密、秋橘黃落葉、冬積雪冰河）同步變化，深海永不結冰。王國管理→遊戲設定可切換低/中/高/自動畫質。座標、資源、碰撞、尋路與存檔不變。<br>
    <b>V3.0 小地圖修整</b>：小地圖不再是整片黑色框——已探索區顯示地形顏色（草原綠、森林深綠、水藍、山灰），未探索區改暗藍灰半透明迷霧、地形輪廓隱約可見（敵軍與敵國領地仍不揭露，打牆敵軍紅點照舊）。白色視野框加粗加深色描邊並保證最小可見尺寸：按＋放大主地圖白框跟著縮小、按－縮小白框變大、移動鏡頭白框即時跟著走，縮放當下立即更新。點（或拖曳）小地圖立即跳鏡頭到該處。手機小地圖面板精簡：預設小圖 64px，點 🗺️ 展開後地圖 116px＋縮放列＋主城／漁塘／領地同一列＋兩行圖例，不再占半個螢幕；主城 ♜、領主金圈、單位圓點、建築方點都放大更清楚。<br>
@@ -933,7 +934,7 @@ function openResearch(){
   S.sel=[];S.selBuilding=inst;S.selAnimal=null;S.selBoat=null;selEnemyUnit=null;
   refreshUI();toast('🔬 研究所科技：選一項研究（同時只能研究一項）');}
  else{buildCat='sp';openBuildMenu(selectedVillagers());
-  toast('🔬 尚未建造研究所，先在「特殊建築」蓋研究所（🪵100 🪨40）');}
+  toast('🔬 尚未建造研究所，先在「特殊建築」蓋研究所（🪵400 🪨300 ⛏️150）');}
  beep(660,.07);}
 function selectTownhallForEra(){
  if(!S)return;uiSheet=null;
@@ -996,42 +997,48 @@ const WEATHERS={sunny:{n:'晴天',i:'☀️'},rain:{n:'小雨',i:'🌧️'},stor
 const GOLD_HTML='<span class="coinIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.6" cy="4.6" r="3" fill="#ffd23e" stroke="#96600a" stroke-width="1.3"/><circle cx="16.2" cy="4.2" r="2.6" fill="#ffe066" stroke="#96600a" stroke-width="1.3"/><path d="M9.2 6.8 L7.4 9.6 L16.6 9.6 L14.8 6.8 Z" fill="#e89b0c" stroke="#96600a" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.2 10.2 C5.2 12.6 3.8 15.2 4.7 18.4 C5.6 21.4 8.6 22.6 12 22.6 C15.4 22.6 18.4 21.4 19.3 18.4 C20.2 15.2 18.8 12.6 15.8 10.2 Z" fill="#f5b921" stroke="#96600a" stroke-width="1.3" stroke-linejoin="round"/><rect x="7.6" y="9.2" width="8.8" height="2.5" rx="1.2" fill="#b97a06"/><ellipse cx="8.6" cy="15.4" rx="1.7" ry="2.8" fill="#ffe9a8" opacity=".75"/><text x="12.4" y="20" text-anchor="middle" font-size="8.5" font-weight="900" fill="#8a5a00">$</text></svg></span>'; /* v3.7 全遊戲一致的💰金色錢袋（HTML 用 SVG；純文字/畫布用 💰） */
 const RES={food:{n:'食物',i:'🍞'},wood:{n:'木材',i:'🪵'},stone:{n:'石材',i:'🪨'},gold:{n:'金幣',i:GOLD_HTML},iron:{n:'鐵礦',i:'⛏️'},water:{n:'水',i:'💧'},research:{n:'研究',i:'📚'}};
 const CROPS={wheat:{n:'小麥',i:'🌾',seasons:[0,2],grow:55,yield:60,water:1},carrot:{n:'胡蘿蔔',i:'🥕',seasons:[0,2],grow:35,yield:42,water:1},corn:{n:'玉米',i:'🌽',seasons:[1],grow:50,yield:95,water:2.2},pumpkin:{n:'南瓜',i:'🎃',seasons:[2],grow:70,yield:120,water:1.4},potato:{n:'馬鈴薯',i:'🥔',seasons:[0,2],grow:45,yield:55,water:.7},winterveg:{n:'耐寒蔬菜',i:'🥬',seasons:[3],grow:60,yield:50,water:.6}};
-/* 建築比例優化：地基佔用格同步縮小（主城 2×2、農田 2×2、兵營 2×1、其餘 1×1），碰撞/點擊/施工皆以此為準 */
+/* 建築比例優化：地基佔用格同步縮小（主城 2×2、農田 2×2、兵營 2×1、其餘 1×1），碰撞/點擊/施工皆以此為準
+   v4.8 經濟平衡＋V2.8.2 固定建築成本（取代分類倍率）：民宅木150/農田木100/倉庫200+100/水井80+80/市集300+150/
+   漁夫小屋200+80/兵營350+200/射箭場300+150+鐵50/箭塔200+250/城牆每格石40/城門150+200/
+   研究所(研究室;無鐵匠鋪)400+300+鐵150/治癒塔300+400+鐵100；漁業碼頭未列入固定表，維持210+90。
+   修復費=新成本40%依恢復比例(自動套用)。敵我共用同一 BUILD/buildCost */
 const BUILD={
- house:{n:'民宅',i:'🏠',w:1,h:1,cost:{wood:60},era:0,hp:220,desc:'紅瓦小屋：人口上限 +5，煙囪炊煙、提燈夜間照明、木桶木箱'},
- farm:{n:'農田',i:'🌾',w:2,h:2,cost:{wood:40},era:0,hp:150,desc:'種植作物收成食物'},
- warehouse:{n:'倉庫',i:'📦',w:1,h:1,cost:{wood:80,stone:20},era:0,hp:300,desc:'紅瓦倉庫：就近搬運入帳點，煙囪冒煙、藍旗木箱木桶麻袋'},
- well:{n:'水井',i:'🪣',w:1,h:1,cost:{wood:30,stone:30},era:0,hp:160,desc:'藍瓦木亭水井：持續產水、抗旱，提燈夜間照明'},
- institute:{n:'研究所',i:'🔭',w:1,h:1,cost:{wood:100,stone:40},era:0,hp:260,desc:'藍瓦石塔研究所：金環藍水晶、書本藍旗、望遠鏡書堆藥水瓶，研究員產研究點數'},
- barracks:{n:'兵營',i:'⚔️',w:2,h:1,cost:{wood:120,stone:30},era:0,hp:420,desc:'藍瓦石木兵營：訓練矛槍兵與盾兵，瞭望塔藍旗徽'},
- tower:{n:'箭塔',i:'🗼',w:1,h:1,cost:{wood:60,stone:80},era:0,hp:380,desc:'石砌箭塔紅瓦紅旗：自動射擊敵人，雙箭徽提燈箭筒'},
- fishhut:{n:'漁夫小屋',i:'🎣',w:2,h:1,cost:{wood:90,stone:20},era:1,hp:300,desc:'藍瓦木屋魚招牌、木棧道小漁船：須蓋在海岸或湖岸邊，可訓練簡易漁船自動捕魚'},
- archery:{n:'射箭場',i:'🏹',w:1,h:1,cost:{wood:110},era:1,hp:320,desc:'藍瓦木亭靶場：訓練弓箭手，藍旗弓徽箭靶'},
- market:{n:'市集',i:'🏪',w:1,h:1,cost:{wood:100,gold:20},era:1,hp:280,desc:'貿易換金幣'},
- wall:{n:'城牆',i:'🧱',w:1,h:1,cost:{wood:15},era:1,hp:350,desc:'模組化自動連接：單格只顯示堡柱，相鄰自動生成牆段、轉角/T字/十字節點，與箭塔銜接；村莊尖木牆→城堡石基強化牆（可升級石磚城牆）→帝國雙層強化石牆，單格/直線/矩形三種建造模式，預覽確認後才扣資源，獨立血量可修繕/拆除/升級'},
- gate:{n:'城門',i:'🚪',w:1,h:1,cost:{wood:25,stone:10},era:1,hp:320,desc:'主城門模組：與相鄰城牆/箭塔自動銜接，可手動開關（預設關閉）：開啟所有人可通行、關閉己方也不可穿越，敵軍須破壞城門才能進入；可直接蓋在既有城牆段上改建'},
- healtower:{n:'治癒塔',i:'💚',w:1,h:1,cost:{wood:80,stone:60},era:1,hp:340,desc:'村莊時代（第二時代）解鎖：瀑布治癒塔（藍水晶拱門），自動恢復6格內己方村民/士兵/領主（每秒1.5%最大生命、多單位、不耗資源）；戰鬥中或受擊5秒內暫停、多塔不疊加、摧毀停止、無攻擊不復活、不修建築'},
- dock:{n:'漁業碼頭',i:'⚓',w:2,h:1,cost:{wood:140,stone:60},era:2,hp:420,desc:'城堡時代（規格城鎮時代）解鎖：須蓋在有效海岸或湖岸，訓練漁船、卸貨效率佳；運輸船/戰艦/海戰後續開放'},
+ house:{n:'民宅',i:'🏠',w:1,h:1,cost:{wood:150},era:0,hp:220,desc:'紅瓦小屋：人口上限 +5，煙囪炊煙、提燈夜間照明、木桶木箱'},
+ farm:{n:'農田',i:'🌾',w:2,h:2,cost:{wood:100},era:0,hp:150,desc:'種植作物收成食物'},
+ warehouse:{n:'倉庫',i:'📦',w:1,h:1,cost:{wood:200,stone:100},era:0,hp:300,desc:'紅瓦倉庫：就近搬運入帳點，煙囪冒煙、藍旗木箱木桶麻袋'},
+ well:{n:'水井',i:'🪣',w:1,h:1,cost:{wood:80,stone:80},era:0,hp:160,desc:'藍瓦木亭水井：持續產水、抗旱，提燈夜間照明'},
+ institute:{n:'研究所',i:'🔭',w:1,h:1,cost:{wood:400,stone:300,iron:150},era:0,hp:260,desc:'藍瓦石塔研究所：金環藍水晶、書本藍旗、望遠鏡書堆藥水瓶，研究員產研究點數'},
+ barracks:{n:'兵營',i:'⚔️',w:2,h:1,cost:{wood:350,stone:200},era:0,hp:420,desc:'藍瓦石木兵營：訓練矛槍兵與盾兵，瞭望塔藍旗徽'},
+ tower:{n:'箭塔',i:'🗼',w:1,h:1,cost:{wood:200,stone:250},era:0,hp:380,desc:'石砌箭塔紅瓦紅旗：自動射擊敵人，雙箭徽提燈箭筒'},
+ fishhut:{n:'漁夫小屋',i:'🎣',w:2,h:1,cost:{wood:200,stone:80},era:1,hp:300,desc:'藍瓦木屋魚招牌、木棧道小漁船：須蓋在海岸或湖岸邊，可訓練簡易漁船自動捕魚'},
+ archery:{n:'射箭場',i:'🏹',w:1,h:1,cost:{wood:300,stone:150,iron:50},era:1,hp:320,desc:'藍瓦木亭靶場：訓練弓箭手，藍旗弓徽箭靶'},
+ market:{n:'市集',i:'🏪',w:1,h:1,cost:{wood:300,stone:150},era:1,hp:280,desc:'貿易換金幣'},
+ wall:{n:'城牆',i:'🧱',w:1,h:1,cost:{stone:40},era:1,hp:350,desc:'模組化自動連接：單格只顯示堡柱，相鄰自動生成牆段、轉角/T字/十字節點，與箭塔銜接；村莊尖木牆→城堡石基強化牆（可升級石磚城牆）→帝國雙層強化石牆，單格/直線/矩形三種建造模式，預覽確認後才扣資源，獨立血量可修繕/拆除/升級'},
+ gate:{n:'城門',i:'🚪',w:1,h:1,cost:{wood:150,stone:200},era:1,hp:320,desc:'主城門模組：與相鄰城牆/箭塔自動銜接，可手動開關（預設關閉）：開啟所有人可通行、關閉己方也不可穿越，敵軍須破壞城門才能進入；可直接蓋在既有城牆段上改建'},
+ healtower:{n:'治癒塔',i:'💚',w:1,h:1,cost:{wood:300,stone:400,iron:100},era:1,hp:340,desc:'村莊時代（第二時代）解鎖：瀑布治癒塔（藍水晶拱門），自動恢復6格內己方村民/士兵/領主（每秒1.5%最大生命、多單位、不耗資源）；戰鬥中或受擊5秒內暫停、多塔不疊加、摧毀停止、無攻擊不復活、不修建築'},
+ dock:{n:'漁業碼頭',i:'⚓',w:2,h:1,cost:{wood:210,stone:90},era:2,hp:420,desc:'城堡時代（規格城鎮時代）解鎖：須蓋在有效海岸或湖岸，訓練漁船、卸貨效率佳；運輸船/戰艦/海戰後續開放'},
 };
 /* v3.5 村民修復＋治癒塔/治癒泉共用規則（敵我相同） */
 const REPAIR={rate:.01,eff:[1,.7,.4],maxCrew:3,costFrac:.4,hitPause:5}; // 每秒1%最大生命；第1/2/3人100/70/40%；成本=建造成本40%依恢復比例；受擊5秒禁修
 const HEAL={towerRange:6,towerRate:.015,springRange:4.5,springRate:.01,hitPause:5};
 const MONK={range:4,amount:8,interval:4,lockout:4,hitPause:2,cap:5,search:11}; // v4.7 紫晶聖僧：治療4格/+8/4秒，目標4秒限一次，受擊暫停2秒，上限5 // 治癒塔1.5%/秒、治癒泉1%/秒，不疊加取最高；戰鬥/受擊5秒暫停
-const ERAS=[{n:'開拓時代'},{n:'村莊時代',cost:{food:250,wood:200},req:'民宅+農田'},{n:'城堡時代',cost:{food:500,stone:300,gold:150,research:60},req:'兵營+市集'},{n:'帝國時代',cost:{food:800,stone:500,gold:300,research:120},req:'研究所+射箭場'}];
-/* 城牆四階（素材總表切解）：1村莊厚實尖木牆 2城堡石造地基強化木牆 3城堡可升級石磚城牆+城垛平台 4帝國雙層強化石牆+金屬裝飾旗幟
+/* v4.8 文明升級成本（v4.7 基準一次計算）：村莊+25%(250→313 四捨五入)、城堡+50%、帝國+100%；本作四時代開拓/村莊/城堡/帝國，規格城鎮/王國(+75%)無對應時代不另增 */
+const ERAS=[{n:'開拓時代'},{n:'村莊時代',cost:{food:313,wood:250},req:'民宅+農田'},{n:'城堡時代',cost:{food:750,stone:450,gold:225,research:90},req:'兵營+市集'},{n:'帝國時代',cost:{food:1600,stone:1000,gold:600,research:240},req:'研究所+射箭場'}];
+const ERA_REQ=[null,['house','farm'],['barracks','market'],['institute','archery']]; // 升級至該時代的需求建築（敵我共用）
+function eraReqOk(owner,nextEra){const req=ERA_REQ[nextEra];if(!req)return true;
+ return req.every(t=>S.buildings.some(b=>b.owner===owner&&b.type===t&&b.built>=1&&b.hp>0));}
+const GATHER_EFF={tree:1,fruit:1,stone:.9,iron:.85}; // v4.8 採集效率：石礦90%/鐵礦85%，木材/果樹不變（農田/水另有系統不變）；敵我共用，搬運上限15與單座礦量不變
+/* 城牆四階（素材總表切解；V2.8.2 固定成本：城牆每格石40（各階相同）、城門木150石200，升級費維持 v4.8 數值）：1村莊厚實尖木牆 2城堡石造地基強化木牆 3城堡可升級石磚城牆+城垛平台 4帝國雙層強化石牆+金屬裝飾旗幟
    規格「王國時代」對應遊戲城堡時代、城鎮時代對應城堡時代石基牆，遊戲內標示。 */
 const WALL_TIERS=[null,
- {n:'尖木防禦牆',era:'村莊時代',hp:350,def:4,cost:{wood:15},upCost:{wood:10,stone:20}},
- {n:'石基強化木牆',era:'城堡時代（規格城鎮）',hp:550,def:6,cost:{wood:10,stone:15},upCost:{stone:30,gold:5}},
- {n:'石磚城牆',era:'城堡時代（規格王國）',hp:820,def:8,cost:{stone:30,gold:5},upCost:{stone:45,gold:20,iron:10}},
- {n:'雙層強化石牆',era:'帝國時代',hp:1250,def:10,cost:{stone:45,gold:15,iron:10},upCost:null}];
+ {n:'尖木防禦牆',era:'村莊時代',hp:350,def:4,cost:{stone:40},upCost:{wood:14,stone:28}},
+ {n:'石基強化木牆',era:'城堡時代（規格城鎮）',hp:550,def:6,cost:{stone:40},upCost:{stone:42,gold:7}},
+ {n:'石磚城牆',era:'城堡時代（規格王國）',hp:820,def:8,cost:{stone:40},upCost:{stone:63,gold:28,iron:14}},
+ {n:'雙層強化石牆',era:'帝國時代',hp:1250,def:10,cost:{stone:40},upCost:null}];
 function wallTierForEra(era){return era>=3?4:era>=2?2:1;}
-function buildCost(type,owner){ // 城牆/城門費用依目前時代階級
- if(type==='wall'||type==='gate'){
-   const era=owner&&owner!=='player'?((kingdomOf(owner)||{}).era||0):(S?S.era:1);
-   const t=WALL_TIERS[wallTierForEra(era)];
-   if(type==='wall')return {...t.cost};
-   const c={...t.cost};c.wood=(c.wood||0)+10;c.stone=(c.stone||0)+5;return c;}
+function buildCost(type,owner){ // V2.8.2 固定成本：城牆每格石40、城門木150石200（不分時代階級，敵我相同）
+ if(type==='wall')return {stone:40};
+ if(type==='gate')return {wood:150,stone:200};
  return BUILD[type].cost;}
 function wallMaxHp(tier,type,owner){let hp=WALL_TIERS[tier].hp*(type==='gate'?.92:1);
  if(owner==='player'&&S&&S.tech&&S.tech.wallcraft)hp*=1.2;return Math.round(hp);}
@@ -1087,17 +1094,18 @@ const UNIT_ICON={villager:'🧑‍🌾',spearman:'🔱',archer:'🏹',shield:'�
 function unitLabel(u){return u.isLord?u.name:(UNIT_NAME[u.type]||u.type);} /* v4.4 一般人物不顯示名字，只顯示職業；領主保留名字/職業 */
 const MELEE_TYPES=['spearman','shield','saber','flamelancer'];
 const WOODEN_BUILDINGS=['house','farm','warehouse','archery','market','fishhut'];
-/* 研究所軍事科技：弓術/護甲/特殊兵種三分類，消耗資源+研究時間，完成永久生效、不可重複 */
+/* 研究所軍事科技：弓術/護甲/特殊兵種三分類，消耗資源+研究時間，完成永久生效、不可重複
+   v4.8 中後期科技成本+20%（村莊/城堡時代軍事科技，v4.7 基準×1.2）；狩獵術(📚40)為前期特殊科技不變 */
 const TECHS={
- bowstring:{n:'強化弓弦',cat:'弓術',icon:'iconArrows',cost:{research:40,wood:60},time:25,era:1,desc:'弓箭手攻擊力 +15%'},
- precision:{n:'精準射擊',cat:'弓術',icon:'iconArrows',cost:{research:60,gold:40},time:30,era:1,pre:'bowstring',desc:'弓箭手攻擊距離 +1 格'},
- advanced:{n:'高級箭術',cat:'弓術',icon:'iconArrows',cost:{research:80,wood:80},time:35,era:1,pre:'precision',desc:'弓箭手攻擊速度 +15%（間隔縮短）'},
- flame:{n:'火焰箭術',cat:'弓術',icon:'iconFire',cost:{research:120,gold:80},time:45,era:2,pre:'advanced',desc:'解鎖烈弓手（城堡時代規格王國時代）：火焰箭、燃燒3/秒持續4秒、對木造建築+30%'},
- woodshield:{n:'強化木盾',cat:'護甲',icon:'iconShield',cost:{research:40,wood:60},time:25,era:1,desc:'持盾兵種（盾兵）防禦力 +2'},
- ironshield:{n:'鐵製盾牌',cat:'護甲',icon:'iconShield',cost:{research:70,iron:40},time:35,era:1,pre:'woodshield',desc:'持盾兵種防禦力再 +3'},
- armor:{n:'強化護甲',cat:'護甲',icon:'iconShield',cost:{research:90,iron:60},time:40,era:2,pre:'ironshield',desc:'近戰兵種受到的物理傷害 -10%'},
- wallcraft:{n:'城防工藝',cat:'護甲',icon:'iconShield',cost:{research:80,stone:100},time:40,era:1,desc:'城牆與城門最大血量 +20%（現有與新建皆生效）'},
- beast:{n:'野獸馴化',cat:'特殊兵種',icon:'iconPaw',cost:{research:120,food:100},time:45,era:2,desc:'解鎖劍齒虎獵人（城堡時代規格王國時代）：猛虎突襲150%冷卻12秒、野獸追蹤大視野、對野生動物+30%'}};
+ bowstring:{n:'強化弓弦',cat:'弓術',icon:'iconArrows',cost:{research:48,wood:72},time:25,era:1,desc:'弓箭手攻擊力 +15%'},
+ precision:{n:'精準射擊',cat:'弓術',icon:'iconArrows',cost:{research:72,gold:48},time:30,era:1,pre:'bowstring',desc:'弓箭手攻擊距離 +1 格'},
+ advanced:{n:'高級箭術',cat:'弓術',icon:'iconArrows',cost:{research:96,wood:96},time:35,era:1,pre:'precision',desc:'弓箭手攻擊速度 +15%（間隔縮短）'},
+ flame:{n:'火焰箭術',cat:'弓術',icon:'iconFire',cost:{research:144,gold:96},time:45,era:2,pre:'advanced',desc:'解鎖烈弓手（城堡時代規格王國時代）：火焰箭、燃燒3/秒持續4秒、對木造建築+30%'},
+ woodshield:{n:'強化木盾',cat:'護甲',icon:'iconShield',cost:{research:48,wood:72},time:25,era:1,desc:'持盾兵種（盾兵）防禦力 +2'},
+ ironshield:{n:'鐵製盾牌',cat:'護甲',icon:'iconShield',cost:{research:84,iron:48},time:35,era:1,pre:'woodshield',desc:'持盾兵種防禦力再 +3'},
+ armor:{n:'強化護甲',cat:'護甲',icon:'iconShield',cost:{research:108,iron:72},time:40,era:2,pre:'ironshield',desc:'近戰兵種受到的物理傷害 -10%'},
+ wallcraft:{n:'城防工藝',cat:'護甲',icon:'iconShield',cost:{research:96,stone:120},time:40,era:1,desc:'城牆與城門最大血量 +20%（現有與新建皆生效）'},
+ beast:{n:'野獸馴化',cat:'特殊兵種',icon:'iconPaw',cost:{research:144,food:120},time:45,era:2,desc:'解鎖劍齒虎獵人（城堡時代規格王國時代）：猛虎突襲150%冷卻12秒、野獸追蹤大視野、對野生動物+30%'}};
 function techIconHTML(key,size){const d=IMG_DATA[key];return d?'<img src="'+d+'" alt="" style="width:'+(size||26)+'px;height:'+(size||26)+'px;border-radius:6px;vertical-align:-6px">':'🔬';}
 function applyTechStats(u){ // 依科技重算玩家單位數值（生命比例保留）
  if(!u||u.type==='villager'||u.isLord)return; // 領主數值由職業/等級/裝備重算
@@ -1211,7 +1219,7 @@ function executeCommand(cmd){ // 指令執行器（單機與未來遠端指令�
  if(cmd.type==='declareWar'){declareWar(cmd.kingdomId,'replay');return true;}
  if(cmd.type==='job'){const u=S.units.find(x=>x.id===cmd.unitId);if(u)setJob(u,cmd.job);return !!u;}
  if(cmd.type==='stance'){(cmd.unitIds||[]).forEach(id=>{const u=S.units.find(x=>x.id===id);if(u)u.stance=cmd.stance;});return true;}
- if(cmd.type==='eraUpgrade'){if(S.era<3&&!S.eraUpgrading&&canAfford(ERAS[S.era+1].cost)){
+ if(cmd.type==='eraUpgrade'){if(S.era<3&&!S.eraUpgrading&&eraReqOk('player',S.era+1)&&canAfford(ERAS[S.era+1].cost)){
    pay(ERAS[S.era+1].cost);S.eraUpgrading=25;return true;}return false;}
  if(cmd.type==='tech'&&cmd.tech==='hunter'){if(!S.tech.hunter&&S.res.research>=40){
    S.res.research-=40;S.tech.hunter=true;return true;}return false;}
@@ -2159,11 +2167,10 @@ function setupKingdoms(spots){
  for(let i=0;i<5;i++)addUnit('villager',p.x-2.2+i*1.1,p.y+2.7,'player');
  for(const id of ENEMY_IDS){const sp=spots[id];
    addBuilding('townhall',sp.x-1,sp.y-1,id,true);
-   addBuilding('house',sp.x-6,sp.y-2,id,true);
-   addBuilding('farm',sp.x+3,sp.y+2,id,true);
-   addBuilding('barracks',sp.x+2,sp.y-5,id,true);
-   const jobs=['wood','food','farm','stone'];
-   for(let i=0;i<4;i++){const u=addUnit('villager',sp.x-1.5+i*1.2,sp.y+2.6,id);u.job=jobs[i];}}
+   /* v4.8 公平性：敵國與玩家同為主城+5村民起步，不再免費送民宅/農田/兵營；
+      民宅/農田/兵營/市集等皆須採集付費建造，文明升級需求建築同玩家 */
+   const jobs=['wood','food','farm','stone','wood'];
+   for(let i=0;i<5;i++){const u=addUnit('villager',sp.x-2.2+i*1.1,sp.y+2.7,id);u.job=jobs[i];}}
 }
 /* ---------- 野生動物生成（區域性棲息地） ---------- */
 function animalScale(){return clamp((MAP/256)*(MAP/256),.25,2.2);}
@@ -2238,12 +2245,12 @@ function newGame(mode,mapSize,seed,difficulty){
  chosenDifficulty=diffKey;
  S={mode:mode||'conquest',difficulty:diffKey,mapSize:MAP,seed:seedVal,tick:0,weatherTick:0,commandLog:[],
    globalCdT:0,lastLaunchT:-1e9,showTerritory:true,
-  player:{id:1,name:'玩家',kingdomId:'player'},res:{food:200,wood:200,stone:100,gold:50,iron:0,water:60,research:0},
+  player:{id:1,name:'玩家',kingdomId:'player'},res:{food:250,wood:300,stone:150,gold:50,iron:0,water:60,research:0}, // V2.8.2 開局微調:食物200→250/木200→300/石100→150(農田100+民宅150可直接蓋,餘木50)
   era:0,time:0.32,day:1,season:0,weather:'sunny',weatherT:30,temp:16,speed:1,paused:false,
   units:[],buildings:[],nodes:[],tiles:[],events:[],sel:[],selBuilding:null,selAnimal:null,
   quest:0,stats:{gathered:0,built:0,harvests:0,kills:0,waves:0,hunted:0},rate:{},rateAcc:{},rateT:0,
   kingdoms:ENEMY_IDS.map((id,i)=>({id,uid:KINGDOM_UID[id],cx:spots[id].x,cy:spots[id].y,
-    res:{food:220,wood:220,stone:120,gold:60,iron:70},era:0,techPts:0,wave:0,
+    res:{food:250,wood:300,stone:150,gold:50,iron:0,water:60,research:0},era:0,eraUpgrading:0,techPts:0,wave:0, // v4.8 開局資源與玩家完全相同
     waveT:DIFFICULTY[diffKey].first+i*60,
     atkState:'develop',warnT:0,restT:0,invadeT:0,launchT:-1e9,nextInterval:0,warnDir:'',
     alive:true,declared:false,buildT:18+i*9,trainT:6+i*4,aiT:i*.37})),
@@ -2272,6 +2279,7 @@ function newGame(mode,mapSize,seed,difficulty){
   logEvent('🏰 v4.3：主堡換藍穹頂城堡新圖（四時代以旗幟/裝飾區分並標示）、民宅換紅瓦小屋新圖、倉庫煙囪開始冒煙。');
   logEvent('🏇 v4.5：赤焰王國專屬兵種「赤焰槍騎兵」登場——帝國時代於赤焰兵營訓練（❤️200 ⚔️18 🛡️6、速度矛槍兵1.4倍、人口2），萌芽無法生產；敵國文明可發展至帝國時代。');
   logEvent('🔱 v4.6：劍士全面改版為矛槍兵——數值成本不變、攻擊距離 1.5 格、雙手長矛向前刺擊，羽飾披風依王國色，八方向踏步與刺擊動畫；舊存檔劍士自動轉換保留血量比例。');
+logEvent('⚖️ v4.8 文明經濟平衡（V2.8.2 固定建築成本）：石礦採集90%、鐵礦85%；民宅🪵150/農田🪵100/倉庫🪵200🪨100/水井🪵80🪨80/市集🪵300🪨150/兵營🪵350🪨200/射箭場🪵300🪨150⛏️50/箭塔🪵200🪨250/城牆每格🪨40/城門🪵150🪨200/研究所🪵400🪨300⛏️150/治癒塔🪵300🪨400⛏️100；開局🍞250🪵300🪨150（四國相同）；村莊時代🍞313🪵250、城堡🍞750🪨450💰225📚90、帝國🍞1600🪨1000💰600📚240；中後期科技+20%。敵國同開局、同採集、同成本與升級條件，不再免費送建築，進攻頻率不變。');
 logEvent('🔮 v4.7：紫晶王國專屬兵種「紫晶聖僧」登場——帝國時代於紫晶研究所生產（❤️80 ⚔️0 純治療、每4秒治療4格內1名友軍+8、上限5名），萌芽無法生產；聖僧跟隨軍隊後方治療、不計入出兵人數。');
 logEvent('🛡️ v4.4：重裝盾兵換裝（矮壯大盾＋王國紋章＋揮砍姿勢，數值不變）；一般人物不再顯示名字，面板改顯示職業，只保留領主名字。');
  logEvent('🔨 v3.5：選村民點受損建築修復（主城不可修）；村莊時代可建治癒塔，野外有 '+S.springs.length+' 座治癒泉（小地圖青綠標記，靠近回血）。');
@@ -3401,7 +3409,7 @@ function updateUnit(u,dt){
    if(!n||n.amt<=0){u.state=u.carryAmt>0?'toDrop':'idle';
      if(u.state==='toDrop'){const b=dropoff(u);if(b)moveTo(u,b.x+b.w/2,b.y+b.h/2);}return;}
    u.anim+=dt*4;u.workT+=dt;
-   const gain=Math.max(0,Math.min(5.5*dt*(0.7+u.stamina/200),n.amt,15-u.carryAmt)); // 搬運上限 15
+   const gain=Math.max(0,Math.min(5.5*dt*(0.7+u.stamina/200)*(GATHER_EFF[n.type]||1),n.amt,15-u.carryAmt)); // v4.8 石90%/鐵85%，敵我共用；搬運上限 15
    n.amt-=gain;n.hitAt=performance.now();u.carry=NODE_RES[n.type];u.carryAmt+=gain; // v3.1 砍伐/採礦搖晃動畫
    if(n.amt<=0&&!n.depleted){n.amt=0;n.depleted=true;occAdd(n.tx,n.ty,-1);}
    if(Math.random()<dt*3)spawnParticle({x:n.x+rnd(-.3,.3),y:n.y-.6,vx:rnd(-.4,.4),vy:-rnd(.5,1),t:0,life:.6,color:n.type==='tree'?'#7fb069':'#d9c27a',r:2.5});
@@ -3485,7 +3493,7 @@ function updateUnit(u,dt){
  }
  if(u.state==='researching'){u.anim+=dt*2;
    if(u.owner==='player'){S.res.research+=dt*.55;S.rateAcc.research=(S.rateAcc.research||0)+dt*.55;}
-   else{const k=kingdomOf(u.owner);if(k)k.techPts+=dt*.55*(u.owner==='purple'?1.7:1);}}
+   else{const k=kingdomOf(u.owner);if(k)k.res.research=(k.res.research||0)+dt*.55;}} // v4.8 敵國研究員同速率產研究點入國庫（無被動/個性倍率）
  /* ----- 自我保護與行為模式 ----- */
  if(u.type==='villager'){
    const hpFrac=u.hp/u.maxhp;
@@ -4094,13 +4102,48 @@ function kingdomThink(k){
  // 職業分配（閒置村民）
  const vills=kingdomUnits(k,'villager');
  const unbuilt=mineB.find(b=>b.built<1&&b.hp>0);
- const ratios=pers==='red'?{wood:.23,food:.2,farm:.18,stone:.14,iron:.16,fisher:.09}
-   :pers==='purple'?{research:.22,wood:.18,food:.18,farm:.13,stone:.13,iron:.07,fisher:.09} /* v4.0 紫晶也派鐵礦工採大型礦區 */
-   :{farm:.26,food:.22,wood:.18,stone:.11,iron:.1,fisher:.13};
+ /* v4.8 時代升級儲蓄：需求建築齊備後先存升級費，暫停非必要建造/練兵，
+    避免新成本下資源被建築與軍隊吃光、文明永遠升不上去（同成本、非免費資源） */
+ const nextEraCost=k.era<3?ERAS[k.era+1].cost:null;
+ const savingForEra=!!(nextEraCost&&!k.eraUpgrading&&eraReqOk(k.id,k.era+1)&&!canAfford(nextEraCost,k.res));
+ const ratios=pers==='red'?{wood:.19,food:.17,farm:.15,stone:.19,iron:.15,fisher:.08,research:.06}
+   :pers==='purple'?{research:.2,wood:.16,food:.16,farm:.12,stone:.18,iron:.12,fisher:.08} /* v4.0 紫晶也派鐵礦工採大型礦區；v4.8 研究配比僅為人力分配，產出速率與玩家相同；V2.8.2 石材為固定成本瓶頸，三國提高採石人力 */
+   :{farm:.21,food:.18,wood:.15,stone:.17,iron:.12,fisher:.1,research:.06};
+ if(!mineB.some(b=>b.type==='institute'&&b.built>=1&&b.hp>0))delete ratios.research; // 無研究所不派研究員空等
+ if(savingForEra){ // 存升級費期間人力往缺口資源傾斜（新村民/完工建築工優先補缺口）
+   const jobOf={food:'food',wood:'wood',stone:'stone',iron:'iron',research:'research'};
+   for(const[rk,rv]of Object.entries(nextEraCost)){
+     if((k.res[rk]||0)>=rv)continue;const j=jobOf[rk];
+     if(j&&ratios[j]!==undefined)ratios[j]=Math.max(ratios[j],.3);
+     if(rk==='food')ratios.farm=Math.max(ratios.farm||0,.25);}}
+ if(savingForEra){ // V2.8.2 存升級費時調動現有勞力補缺口（石材為主要瓶頸；同採集效率、非免費資源）
+   const jobOf={food:'food',wood:'wood',stone:'stone',iron:'iron',research:'research'};
+   const deficitJobs=Object.entries(nextEraCost).filter(([rk,rv])=>(k.res[rk]||0)<rv)
+     .map(([rk])=>jobOf[rk]).filter(j=>j&&ratios[j]!==undefined);
+   for(const j of deficitJobs){
+     const desired=Math.max(3,Math.ceil(vills.length*.35));
+     let have=vills.filter(u=>u.job===j).length;
+     for(const u of vills){if(have>=desired)break;
+       if(u.job===j||u.job==='build'||deficitJobs.includes(u.job))continue;
+       if(['repair','toRepair','flee','attack'].includes(u.state))continue;
+       if(u.job==='research'&&deficitJobs.includes('research'))continue;
+       u.job=j;u.state='idle';u.target=null;have++;}}}
+ { // V2.8.2 勞力再平衡：過剩職業調往缺額職業，避免某資源長期無人採集卡住發展（同採集規則）
+   const counts={};for(const u of vills)counts[u.job]=(counts[u.job]||0)+1;
+   let moves=2;
+   for(const[j,r]of Object.entries(ratios)){if(moves<=0)break;
+     const desired=Math.round(r*vills.length);
+     while((counts[j]||0)<desired&&moves>0){
+       const donor=vills.find(u=>u.job!==j&&u.job!=='build'&&ratios[u.job]!==undefined
+         &&(counts[u.job]||0)>Math.round(ratios[u.job]*vills.length)+1
+         &&!['repair','toRepair','flee','attack'].includes(u.state));
+       if(!donor)break;
+       counts[donor.job]--;donor.job=j;donor.state='idle';donor.target=null;counts[j]=(counts[j]||0)+1;moves--;}}}
  const jobCounts={};for(const u of vills)jobCounts[u.job]=(jobCounts[u.job]||0)+1;
  let builderAssigned=(jobCounts.build||0)>0;
  for(const u of vills){
-   if(u.job!=='idle'||u.state!=='idle')continue;
+   if(u.state!=='idle')continue;
+   if(u.job!=='idle'&&!(u.job==='build'&&!unbuilt))continue; // v4.8 完工建築工轉回採集，不閒置等下一棟
    if(unbuilt&&!builderAssigned){u.job='build';jobCounts.build=1;builderAssigned=true;continue;}
    let best='wood',bestDef=-1;
    for(const[j,r]of Object.entries(ratios)){
@@ -4139,21 +4182,29 @@ function kingdomThink(k){
    const has=t=>typeCounts[t]||0;
    let want=null;
    if(kingdomUnits(k).length>=kingdomPopCap(k)-2)want='house';
+   else if(has('farm')<1)want='farm'; // v4.8 村莊時代需求：農田+民宅（付費建造，同玩家）
+   else if(has('house')<1)want='house';
    else if(has('farm')<(pers==='yellow'?3:2))want='farm';
    else if(has('warehouse')<1)want='warehouse';
-   else if(has('barracks')<1)want='barracks'; // 兵營被拆必須重建才能再訓練軍隊
-   else if(pers==='purple'&&has('institute')<1)want='institute';
-   else if(k.era>=1&&has('archery')<1)want='archery';
+   else if(has('barracks')<1)want='barracks'; // 兵營被拆必須重建才能再訓練軍隊；亦為城堡時代需求
+   /* V2.8.2 紫國不再優先蓋研究所(400/300/鐵150過重,會卡住城堡需求建築),改與他國同順序,存升級費時自動補蓋 */
+   else if(k.era>=1&&has('archery')<1)want='archery'; // 帝國時代需求
+   else if(k.era>=1&&has('market')<1)want='market'; // v4.8 三國皆建市集：城堡時代需求+同速率產金（舊版僅金穗建、敵國金幣無收入）
    else if(has('tower')<1)want='tower';
    else if(k.era>=1&&has('healtower')<1)want='healtower'; // v3.5 第二時代起主城集結區建治癒塔（同成本同規則）
    else if(k.era>=1&&has('fishhut')<1)want='fishhut'; // 第一座：主城旁漁塘，生產漁船自動捕魚
    else if(k.era>=1&&has('fishhut')<2)want='fishhut'; // 第二座：海岸出海，捕深海大魚（選址見下方 coastal）
    else if(has('tower')<(pers==='yellow'?3:pers==='red'?2:1))want='tower';
    else if(k.era>=2&&has('dock')<1)want='dock';
-   else if(pers==='yellow'&&has('market')<1&&k.era>=1)want='market';
-   else if(has('institute')<1)want='institute';
+   else if(has('institute')<1)want='institute'; // 帝國時代需求
+   else if(k.era>=2&&has('market')<2)want='market'; // 城堡時代後第二座市集攢帝國時代金幣（同成本同產金率）
    else if(has('house')<4)want='house';
    else if(has('wall')<(pers==='yellow'?10:5)&&k.era>=1)want='wall'; // 敵國也築牆防禦（遵守碰撞）
+   if(savingForEra){ // 存升級費期間只解瓶頸：缺研究點蓋研究所、缺金幣增建市集(上限3)、人口滿蓋民宅
+     if(nextEraCost.research&&(k.res.research||0)<nextEraCost.research&&has('institute')<1)want='institute';
+     else if(nextEraCost.gold&&(k.res.gold||0)<nextEraCost.gold&&k.era>=1&&has('market')>=1&&has('market')<3)want='market';
+     else if(kingdomUnits(k).length>=kingdomPopCap(k)-1)want='house';
+     else want=null;}
    if(want&&!unbuilt&&canAfford(buildCost(want,k.id),k.res)){
      const shoreB=want==='fishhut'||want==='dock';
      const placeWant=(bx,by)=>{pay(buildCost(want,k.id),k.res);
@@ -4202,11 +4253,12 @@ function kingdomThink(k){
    if(hut&&myBoats<boatTarget&&hut.queue.length<1&&canAfford(TRAIN.boat.cost,k.res)){
      pay(TRAIN.boat.cost,k.res);
      hut.queue.push({type:'boat',t:TRAIN.boat.time,total:TRAIN.boat.time});
-   } else if(vills.length<villTarget&&th.queue.length<2&&kingdomUnits(k).length<kingdomPopCap(k)&&
+   } else if(vills.length<villTarget&&th.queue.length<2&& // 存升級費期間仍補村民至目標（人力回本快）
+      kingdomUnits(k).length<kingdomPopCap(k)&&
       canAfford(TRAIN.villager.cost,k.res)){
      pay(TRAIN.villager.cost,k.res);
      th.queue.push({type:'villager',t:TRAIN.villager.time,total:TRAIN.villager.time});
-   } else if(army<armyTarget&&barracks&&barracks.queue.length<2){
+   } else if(!savingForEra&&army<armyTarget&&barracks&&barracks.queue.length<2){ // 存升級費期間暫停練兵（進攻頻率不提高，軍隊備齊才出兵照舊）
      let type=(archery&&army%4===3)?'archer':(k.era>=1&&army%4===2)?'shield':'spearman'; // v4.6 敵國AI改產矛槍兵
      /* v4.5 赤焰帝國時代：以槍騎兵取代一個矛槍兵名額（總軍隊目標與進攻頻率不變）；
         須真實付 🍞180 ⛏️120 且人口未滿，付不起/人口滿改練矛槍兵，不卡軍隊成形 */
@@ -4220,20 +4272,19 @@ function kingdomThink(k){
        home.queue.push({type,t:TRAIN[type].time,total:TRAIN[type].time});}
    }
  }
- // 科技與時代（紫晶較快）
- k.techPts+=(pers==='purple'?.95:.45)*
-   (mineB.some(b=>b.type==='institute'&&b.built>=1)?1.8:1);
- if(k.era===0&&k.techPts>25&&canAfford(ERAS[1].cost,k.res)){
-   pay(ERAS[1].cost,k.res);k.era=1;
-   if(isExplored(th.x,th.y))logEvent('🏛️ '+KINGDOMS[k.id].n+' 進入村莊時代');}
- else if(k.era===1&&k.techPts>95&&canAfford({food:500,stone:300,gold:150},k.res)){
-   pay({food:500,stone:300,gold:150},k.res);k.era=2;
-   if(isExplored(th.x,th.y))logEvent('🏛️ '+KINGDOMS[k.id].n+' 進入城堡時代');}
- else if(k.era===2&&k.techPts>230&&canAfford({food:800,stone:500,gold:300},k.res)){ /* v4.5 敵國可發展至帝國時代（赤焰槍騎兵解鎖前提；成本同玩家ERAS[3]扣研究點） */
-   pay({food:800,stone:500,gold:300},k.res);k.era=3;
-   logEvent('👑 '+KINGDOMS[k.id].n+' 進入帝國時代'+(k.id==='red'?'，赤焰槍騎兵已可在其兵營訓練，小心重裝騎兵！':k.id==='purple'?'，紫晶聖僧已可在其研究所培養（純治療輔助，跟隨軍隊後方）':''));
-   if(k.id==='red')toast('👑 赤焰王國進入帝國時代！其兵營將訓練赤焰槍騎兵（❤️200 ⚔️18 重裝騎兵）');
-   if(k.id==='purple')toast('👑 紫晶王國進入帝國時代！其研究所將培養紫晶聖僧（🔮 純治療：每4秒治療1名友軍+8、上限5名）');}
+ /* v4.8 文明升級敵我完全同條件：同 ERAS 成本（含研究點，須研究員真實產出）、
+    同需求建築（eraReqOk）、同 25 秒升級時間；不再有被動科技點/免研究點/跳過需求。
+    kingdomThink 每秒一次，eraUpgrading 以秒遞減 */
+ if(k.eraUpgrading>0){k.eraUpgrading-=1;
+   if(k.eraUpgrading<=0){k.eraUpgrading=0;k.era++;
+     if(k.era===1){if(isExplored(th.x,th.y))logEvent('🏛️ '+KINGDOMS[k.id].n+' 進入村莊時代');}
+     else if(k.era===2){if(isExplored(th.x,th.y))logEvent('🏛️ '+KINGDOMS[k.id].n+' 進入城堡時代');}
+     else if(k.era===3){
+       logEvent('👑 '+KINGDOMS[k.id].n+' 進入帝國時代'+(k.id==='red'?'，赤焰槍騎兵已可在其兵營訓練，小心重裝騎兵！':k.id==='purple'?'，紫晶聖僧已可在其研究所培養（純治療輔助，跟隨軍隊後方）':''));
+       if(k.id==='red')toast('👑 赤焰王國進入帝國時代！其兵營將訓練赤焰槍騎兵（❤️200 ⚔️18 重裝騎兵）');
+       if(k.id==='purple')toast('👑 紫晶王國進入帝國時代！其研究所將培養紫晶聖僧（🔮 純治療：每4秒治療1名友軍+8、上限5名）');}}}
+ else if(k.era<3&&eraReqOk(k.id,k.era+1)&&canAfford(ERAS[k.era+1].cost,k.res)){
+   pay(ERAS[k.era+1].cost,k.res);k.eraUpgrading=25;}
 }
 function launchWave(k){ // 只在 60 秒預警結束後出發；士兵皆為先前真實訓練的單位
  const army=availableArmy(k),send=requiredSend(k);
@@ -4274,7 +4325,7 @@ function pickWeather(){
  S.temp=Math.round(base+rnd(-4,4)+(S.weather==='heat'?8:S.weather==='snow'?-6:S.weather==='blizzard'?-11:S.weather==='rain'?-3:0));
  logEvent(SEASON_ICON[S.season]+' 天氣轉為 '+WEATHERS[S.weather].i+' '+WEATHERS[S.weather].n+'（'+S.temp+'°C）');
 }
-let simCache={t:-9,wells:0,markets:0};
+let simCache={t:-9,wells:0,markets:0,enemyMarkets:{}};
 function simulate(dt){
  processPathQueue(); // 分批尋路：每幀預算內處理排隊請求
  camTile=screenToTile(W/2,H/2);
@@ -4296,12 +4347,16 @@ function simulate(dt){
  }
  S.weatherT-=dt;if(S.weatherT<=0)pickWeather();
  // rain moisture / wells / market
- if(S.playT<simCache.t||S.playT-simCache.t>1){simCache.t=S.playT;simCache.wells=0;simCache.markets=0;
-   for(const b of ownerBuildings('player')){if(b.built<1||b.hp<=0)continue;
-     if(b.type==='well')simCache.wells++;else if(b.type==='market')simCache.markets++;}}
+ if(S.playT<simCache.t||S.playT-simCache.t>1){simCache.t=S.playT;simCache.wells=0;simCache.markets=0;simCache.enemyMarkets={};
+   for(const b of S.buildings){if(b.built<1||b.hp<=0)continue;
+     if(b.type==='market'){if(b.owner==='player')simCache.markets++;
+       else simCache.enemyMarkets[b.owner]=(simCache.enemyMarkets[b.owner]||0)+1;}
+     else if(b.type==='well'&&b.owner==='player')simCache.wells++;}}
  const wells=simCache.wells,markets=simCache.markets;
  S.res.water=clamp(S.res.water+(wells*.55+(S.weather==='rain'||S.weather==='storm'?.8:0)-(S.weather==='heat'?.5:0))*dt,0,9999);
  if(markets){S.res.gold+=markets*dt*.22;S.rateAcc.gold=(S.rateAcc.gold||0)+markets*dt*.22;}
+ for(const k of S.kingdoms){const em=simCache.enemyMarkets[k.id]||0; // v4.8 敵國市集同速率產金（每座 .22/秒）
+   if(em&&k.alive)k.res.gold=(k.res.gold||0)+em*dt*.22;}
  // farms grow
  for(const f of S.buildings){
    if(f.type!=='farm'||f.built<1)continue;
@@ -4354,7 +4409,7 @@ function simulate(dt){
          src:{atk:16,owner:b.owner,name:'箭塔',building:b},owner:b.owner,t:0,dur:.4});}
        else b.cool=.25;}} // 無敵人時 0.25 秒後再掃，不逐幀查詢
  }
- if(S.eraUpgrading>0){S.eraUpgrading-=dt;if(S.eraUpgrading<=0){
+ if(S.eraUpgrading>0){S.eraUpgrading-=dt;if(S.eraUpgrading<=0){S.eraUpgrading=0; // v4.8 升級完成歸零(原負小數會擋住後續升級判斷)
    const thUp=S.buildings.find(b=>b.owner==='player'&&b.type==='townhall');
    const thFrac=thUp&&thUp.maxhp?clamp(thUp.hp/thUp.maxhp,0,1):1;S.era++;
    if(thUp)thUp.hp=Math.max(1,Math.round(thUp.maxhp*thFrac)); // v3.5 文明升級保留主城血量百分比，不回滿
@@ -4661,7 +4716,7 @@ const TRAIN={villager:{n:'村民',i:'🧑‍🌾',cost:{food:50},time:9,pop:1},
  flamearcher:{n:'烈弓手',i:'🔥',cost:{food:80,wood:40,gold:30},time:16,pop:1,era:2,tech:'flame'},
  saber:{n:'劍齒虎獵人',i:'🐯',cost:{food:120,iron:20,gold:40},time:20,pop:2,era:2,tech:'beast'},
  flamelancer:{n:'赤焰槍騎兵',i:'🏇',cost:{food:180,iron:120},time:35,pop:2,era:3,kingdom:'red'},
- monk:{n:'紫晶聖僧',i:'🔮',cost:{food:150,iron:80},time:35,pop:2,era:3,kingdom:'purple',cap:5,building:'institute'}, // v4.7 紫晶專屬：帝國時代於研究所生產，玩家面板標示鎖定、train()亦擋下 // v4.5 赤焰王國專屬：玩家面板不顯示、train()亦擋下
+ monk:{n:'紫晶聖僧',i:'🔮',cost:{food:150,iron:80},time:35,pop:2,era:3,kingdom:'purple',cap:5,building:'institute'}, // v4.7 紫晶專屬：帝國時代於研究所生產，玩家面板不顯示(v4.8)、train()亦擋下 // v4.5 赤焰王國專屬：玩家面板不顯示、train()亦擋下
  boat:{n:'簡易漁船',i:'⛵',cost:{wood:60,food:20},time:12,pop:0}};
 function trainLockReason(type){const d=TRAIN[type];
  if(d.kingdom)return KINGDOMS[d.kingdom].n+'專屬兵種，萌芽王國無法生產';
@@ -4699,8 +4754,7 @@ function cancelTrain(b,idx){
  toast('↩️ 已取消第 '+(idx+1)+' 位'+d.n+'，退回 '+costText(d.cost));beep(420,.1);queueSig='';refreshUI();
 }
 /* ---------- 研究所軍事科技：研究佇列（資源+時間，完成永久生效） ---------- */
-function wallBuildCostOf(b){const t=WALL_TIERS[b.tier||1];const c={...t.cost};
- if(b.type==='gate'){c.wood=(c.wood||0)+10;c.stone=(c.stone||0)+5;}return c;}
+function wallBuildCostOf(b){return b.type==='gate'?{wood:150,stone:200}:{stone:40};} // V2.8.2 固定成本，修復/拆除返還依此
 function startResearch(id,fromReplay){
  const d=TECHS[id];if(!d||!S)return false;
  if(S.tech[id]){if(!fromReplay)toast('✅ '+d.n+' 已研究完成，不可重複研究');return false;}
@@ -4907,7 +4961,7 @@ function openGoldInfo(){
  $('goldBody').innerHTML=
   '<div class="goldNow">目前持有 '+GOLD_HTML+' '+fmt(S.res.gold)+' 金幣'+(markets?'・市集 '+markets+' 座，自動產金約 +'+Math.round(markets*.22*60)+'／分鐘':'・尚未建造市集')+'</div>'+
   '<ul>'+
-  '<li><b>🏪 蓋市集（最穩定）</b>：升級到村莊時代後可建（🪵100＋'+GOLD_HTML+'20），每座市集自動產金約 <b>13／分鐘</b>，蓋越多賺越快。</li>'+
+  '<li><b>🏪 蓋市集（最穩定）</b>：升級到村莊時代後可建（🪵300 🪨150），每座市集自動產金約 <b>13／分鐘</b>，蓋越多賺越快。</li>'+
   '<li><b>💱 市集賣資源</b>：點市集可把木材／食物／石材各 50 賣成 <b>'+GOLD_HTML+'35</b>，資源太多時換金最快。</li>'+
   '<li><b>🏆 引導任務獎勵</b>：完成收割 +40、升級村莊時代 +80、累計擊殺 5 名敵人 +60、升級城堡時代 +150。</li>'+
   '<li><b>🕳️ 洞穴探索</b>：擊敗洞穴怪物有機會掉金幣，通關寶箱再給 60～360（洞穴越深越多）。</li>'+
@@ -5238,7 +5292,7 @@ function renderActions(){
        box.appendChild(actBtn('👑','領主之地',S.era<1?'🔒村莊時代解鎖':v2().lord.cls?LORD_CLASSES[v2().lord.cls].n+' Lv.'+v2().lord.level+'・裝備/背包':'免費選擇職業召喚',()=>openLordPanel(),false,'領主管理：職業切換、等級經驗、六格裝備欄、24格寶物背包、唯一主動技能','buildBtn'));
        box.appendChild(actBtn('🕳️','洞穴定位',v2().caves.filter(c=>c.state==='open').length+' 座未探索',()=>locateCave(),false,'快速定位已發現的神秘洞穴'));
        box.appendChild(actBtn('🧑‍🌾','訓練村民','🍞50',()=>train(b,'villager')));
-       if(S.era<3){const nx=ERAS[S.era+1];const reqOk=S.era===0?S.buildings.some(x=>x.owner==='player'&&x.type==='house'&&x.built>=1)&&S.buildings.some(x=>x.owner==='player'&&x.type==='farm'&&x.built>=1):S.era===1?S.buildings.some(x=>x.owner==='player'&&x.type==='barracks'&&x.built>=1)&&S.buildings.some(x=>x.owner==='player'&&x.type==='market'&&x.built>=1):S.buildings.some(x=>x.owner==='player'&&x.type==='institute'&&x.built>=1)&&S.buildings.some(x=>x.owner==='player'&&x.type==='archery'&&x.built>=1);
+       if(S.era<3){const nx=ERAS[S.era+1];const reqOk=eraReqOk('player',S.era+1); // v4.8 與敵國共用同一需求判定
          box.appendChild(actBtn('🏛️','升級'+nx.n,costTextHTML(nx.cost)+' 需'+nx.req,()=>{
            if(S.eraUpgrading>0)return toast('⏳ 時代升級進行中');
            if(!reqOk)return toast('❌ 需要先建造：'+nx.req);
@@ -5268,9 +5322,7 @@ function renderActions(){
                if(lock)return toast('🔒 '+d.n+'：'+lock);
                startResearch(id);},
              false,d.desc+'｜費用 '+costText(d.cost)+'・研究 '+d.time+' 秒'+(d.pre?'・前置 '+TECHS[d.pre].n:'')));}}
-       box.appendChild(actBtn('<img class="unitThumb" src="'+IMG_DATA.monk2+'" alt="">','紫晶聖僧（紫晶專屬）','🔒帝國時代・紫晶研究所生產・上限5名',
-         ()=>toast('🔮 紫晶聖僧為紫晶王國專屬：帝國時代由紫晶 AI 在研究所生產（🍞150 ⛏️80／35秒／人口2／上限5），萌芽無法生產；純治療每4秒+8、距離4格、無攻擊力'),
-         false,'紫晶聖僧：❤️80 ⚔️0 🛡️1 速度矛槍兵90% 人口2；自動治療4格內血量%最低友軍+8/4秒（同目標4秒限一次、受擊暫停2秒、與治癒塔/泉不疊加）'));
+       /* v4.8 玩家研究所面板不顯示紫晶聖僧卡（紫晶專屬，僅紫晶 AI 生產；赤焰槍騎兵同理不在玩家兵營面板顯示） */
        if(S.researching)box.appendChild(actBtn('↩️','取消研究','退回資源',()=>cancelResearch(true),false,'取消目前研究並全額退回','cancelBtn'));
      }
      if(b.type==='barracks'){
@@ -6292,7 +6344,7 @@ $('railResearch').onclick=()=>{if(!S)return;closeMainPanels();
   S.sel=[];S.selBuilding=inst;S.selAnimal=null;S.selBoat=null;selEnemyUnit=null;
   openDrawer();refreshUI();toast('🔬 研究所科技：選一項研究（同時只能研究一項）');}
  else{openDrawer();openBuildMenu(selectedVillagers());
-  toast('🔬 尚未建造研究所，先在建造選單蓋研究所（🪵100 🪨40）');}
+  toast('🔬 尚未建造研究所，先在建造選單蓋研究所（🪵400 🪨300 ⛏️150）');}
  beep(660,.07);};
 $('railEquip').onclick=()=>{if(S)openLordPanel();};
 $('railCave').onclick=()=>{if(S){closeMainPanels();locateCave();}};
@@ -9102,6 +9154,10 @@ function normalizeLoaded(){
    if(!isFinite(k.waveT)||k.waveT>3600)k.waveT=diffCfg().first+Math.max(0,ENEMY_IDS.indexOf(k.id))*60;
    if(!isFinite(k.nextInterval))k.nextInterval=sampleInterval(k);
    if(!isFinite(k.restT))k.restT=0;if(!isFinite(k.warnT))k.warnT=0;
+   if(!k.res)k.res={food:0,wood:0,stone:0,gold:0,iron:0,water:0,research:0};
+   if(k.res.research===undefined)k.res.research=0; // v4.8 舊存檔敵國研究點從0累積（不把舊被動techPts換成免費研究點）
+   if(k.res.water===undefined)k.res.water=0;
+   if(!isFinite(k.eraUpgrading)||k.eraUpgrading<0)k.eraUpgrading=0;
  }
  for(const b of S.buildings){const fdef=b.type==='townhall'?{w:2,h:2}:BUILD[b.type];
    if(fdef&&!(b.w&&b.h&&b.w*b.h===fdef.w*fdef.h&&(b.w===fdef.w||b.w===fdef.h)))
@@ -11131,7 +11187,7 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'4.7',get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'4.8',get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
@@ -11179,6 +11235,7 @@ window.MengyaGame={version:'4.7',get S(){return S;},get MAP(){return MAP;},
  /* v4.0 礦脈與森林 */
  oreTargets,treeTarget,oreFieldCounts,topUpMapResOnce,oreInfo,
 /* v4.6 矛槍兵 */ TRAIN,unitImg,spearTinted,
+ /* v4.8 經濟平衡 */ GATHER_EFF,ERAS,ERA_REQ,eraReqOk,
  /* v4.7 紫晶聖僧 */ MONK,updateMonk,monkPickTarget,castMonkHeal,monkTargetOK,
  /* V3.2 村莊生命感 */
  envFx:{get on(){return ENVFX.on;},toggle:envFxToggle,counts:()=>({smoke:ENVFX.smoke.length,sparks:ENVFX.sparks.length,leaves:ENVFX.leaves.length,flies:ENVFX.flies.length,birds:ENVFX.birds.length,snow:ENVFX.snow.length}),sample:()=>ENVFX.smoke.slice(0,24).map(p=>({bid:p.bid,t:+p.t.toFixed(2),life:+p.life.toFixed(2),r:+p.r.toFixed(1),h:+p.h.toFixed(1),a0:+p.a0.toFixed(2)}))}};
