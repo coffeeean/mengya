@@ -42,7 +42,6 @@ body.compactUI #wallAlert{top:200px;font-size:13.5px;padding:7px 10px}
 body.minimalUI #wallAlert{top:calc(var(--topH,92px) + 84px)}
 body.landscapePhone #wallAlert{top:calc(136px + env(safe-area-inset-top,0px));width:min(460px,calc(var(--effW,100vw)*0.52));font-size:13px;padding:6px 10px}
 body.landscapePhone.minimalUI #wallAlert{top:calc(136px + env(safe-area-inset-top,0px))}
-#mmTerrRow{display:flex}#mmTerrRow button{flex:1;padding:2px 4px;white-space:nowrap}
 #diffRow button{min-width:0}
 .kName{font-weight:900}
 #bottom{position:fixed;left:6px;right:6px;bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;padding:7px 9px;display:flex;gap:10px;align-items:stretch}
@@ -89,13 +88,13 @@ body.landscapePhone.minimalUI #wallAlert{top:calc(136px + env(safe-area-inset-to
 #demolishYes{background:linear-gradient(180deg,#e2543e,#b3261e);border-color:#7c1a12;color:#fff;box-shadow:0 2px 0 #7c1a12}
 .hint{display:block;margin-top:4px;padding:4px 6px;background:#fff6e0;border:1px dashed #c9a86a;border-radius:7px;color:#6b4a1f;font-weight:700;line-height:1.35}
 #minimapWrap{position:fixed;right:6px;bottom:calc(var(--bottomH,84px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;padding:5px;text-align:center}
-#minimap{display:block;width:132px;height:132px;border-radius:8px;cursor:pointer;margin:0 auto}
+#minimap{display:block;width:132px;height:132px;border-radius:8px;cursor:pointer;margin:0 auto;background:#465e74;border:2px solid #8a6238;box-shadow:inset 0 0 0 1px #fff6e0;box-sizing:border-box;touch-action:none}
 #zoomRow{display:flex;gap:4px;align-items:center;justify-content:center;margin-top:4px}
 #zoomRow button{min-width:34px;min-height:34px;padding:2px 0;font-size:17px;line-height:1;margin-top:0}
 #zoomLabel{font-size:11.5px;font-weight:800;color:#6b4a1f;min-width:40px;text-align:center}
 #panelToggle,#mmToggle{display:none}
 #mmBtnRow{display:flex;gap:4px}#mmBtnRow button{flex:1;padding:2px 4px;white-space:nowrap}
-#mmLegend{max-width:152px;margin:4px auto 0;font-size:10.5px;line-height:1.6;font-weight:800;color:#6b4a1f}
+#mmLegend{max-width:140px;margin:3px auto 0;font-size:10px;line-height:1.45;font-weight:800;color:#6b4a1f}
 #mmLegend .lgDot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #fff6e0;box-shadow:0 0 0 1px #8a6238;vertical-align:-1px;margin:0 2px 0 5px}
 #mmLegend .lgDot:first-child{margin-left:0}
 #mmLegend .lgSq{border-radius:2px}
@@ -109,7 +108,6 @@ body.landscapePhone.minimalUI #wallAlert{top:calc(136px + env(safe-area-inset-to
 .modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .modes button{flex:1;min-width:130px;padding:10px 6px}
 .modes small{display:block;font-weight:600;color:#7a5a2e;margin-top:2px}
-#seedInput{font-family:inherit;font-size:15px;font-weight:700;text-align:center;color:#4a3319;background:#fff6e0;border:2px solid #c9a86a;border-radius:9px;padding:8px 10px;width:min(260px,80%);margin:4px auto 2px;display:block}
 .big{font-size:19px;padding:13px 34px;border-radius:14px;background:linear-gradient(180deg,#ffd98a,#eda93c);border-color:#a86f14;margin:6px 3px}
 #coverHelpBtn{margin:2px auto 0;padding:7px 22px;font-size:14px}
 .help{display:none;text-align:left;font-size:13px;line-height:1.65;background:#fff6e0;border:1px solid #c9a86a;border-radius:10px;padding:10px 14px;margin-top:12px}
@@ -162,9 +160,9 @@ body.compactUI .act small{font-size:9px;white-space:normal;line-height:1.15;lett
 body.compactUI #minimap{width:72px;height:72px}
 body.compactUI #minimapWrap{padding:4px}
 body.compactUI #mmToggle{display:block;position:absolute;top:-14px;right:-8px;min-width:44px;min-height:44px;padding:0;font-size:15px;border-radius:50%;z-index:3}
-body.compactUI #minimapWrap.collapsed #minimap,body.compactUI #minimapWrap.collapsed #zoomRow,body.compactUI #minimapWrap.collapsed #mmBtnRow,body.compactUI #minimapWrap.collapsed #mmTerrRow,body.compactUI #minimapWrap.collapsed #mmLegend{display:none}
+body.compactUI #minimapWrap.collapsed #minimap,body.compactUI #minimapWrap.collapsed #zoomRow,body.compactUI #minimapWrap.collapsed #mmBtnRow,body.compactUI #minimapWrap.collapsed #mmLegend{display:none}
 body.compactUI #zoomRow button{min-width:44px;min-height:44px}
-body.compactUI #mmBtnRow button,body.compactUI #mmTerrRow button{font-size:11.5px;min-height:44px}
+body.compactUI #mmBtnRow button{font-size:11px;min-height:44px;padding:2px 2px}
 body.compactUI #warWarn{top:122px;font-size:13.5px;padding:7px 10px}
 body.compactUI #bottom{max-height:calc(var(--effH,100dvh)*0.46);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.compactUI #selInfo{font-size:11px;line-height:1.35;max-height:46px;overflow:hidden;padding-right:58px}
@@ -368,7 +366,7 @@ body.landscapePhone #idleBtn{left:calc(6px + env(safe-area-inset-left,0px));top:
 body.landscapePhone #autoBtn{left:calc(6px + env(safe-area-inset-left,0px));top:calc(170px + env(safe-area-inset-top,0px));bottom:auto;min-height:48px;font-size:11.5px;max-width:150px}
 body.landscapePhone #minimapWrap{left:calc(6px + env(safe-area-inset-left,0px));right:auto;bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:4px}
 body.landscapePhone #minimap{width:84px;height:84px}
-body.landscapePhone #mmLegend,body.landscapePhone #mmTerrRow,body.landscapePhone #mmBtnRow{display:none} /* 主城定位在右下快捷列 */
+body.landscapePhone #mmLegend,body.landscapePhone #mmBtnRow{display:none} /* 主城定位在右下快捷列 */
 body.landscapePhone #zoomRow button{min-width:48px;min-height:48px}
 body.landscapePhone #mmBtnRow button{min-height:48px;font-size:11.5px}
 body.landscapePhone #mmToggle{display:block;position:absolute;top:-14px;right:-8px;min-width:48px;min-height:48px;padding:0;font-size:15px;border-radius:50%;z-index:3}
@@ -485,17 +483,19 @@ body.immersive #immersiveBtn{background:linear-gradient(180deg,#ffd98a,#f2b84b);
 body.minimalUI #minimapWrap{left:calc(6px + env(safe-area-inset-left,0px));right:auto;padding:3px;z-index:16}
 body.portraitPhone.minimalUI #minimapWrap{bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.landscapePhone.minimalUI #minimapWrap{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.minimalUI #minimap{width:68px;height:68px}
-body.landscapePhone.minimalUI #minimap{width:64px;height:64px}
-body.minimalUI #zoomRow,body.minimalUI #mmBtnRow,body.minimalUI #mmTerrRow,body.minimalUI #mmLegend{display:none}
-body.minimalUI #minimapWrap.mmExpanded #minimap{width:124px;height:124px}
-body.minimalUI #minimapWrap.mmExpanded #zoomRow{display:flex}
-body.minimalUI #minimapWrap.mmExpanded #mmBtnRow,body.minimalUI #minimapWrap.mmExpanded #mmTerrRow{display:flex}
-body.minimalUI #minimapWrap.mmExpanded #mmLegend{display:block}
+body.minimalUI #minimap{width:64px;height:64px}
+body.landscapePhone.minimalUI #minimap{width:60px;height:60px}
+body.minimalUI #zoomRow,body.minimalUI #mmBtnRow,body.minimalUI #mmLegend{display:none}
+body.minimalUI #minimapWrap.mmExpanded{padding:4px}
+body.minimalUI #minimapWrap.mmExpanded #minimap{width:116px;height:116px}
+body.minimalUI #minimapWrap.mmExpanded #zoomRow{display:flex;margin-top:4px}
+body.minimalUI #minimapWrap.mmExpanded #mmBtnRow{display:flex}
+body.minimalUI #minimapWrap.mmExpanded #mmLegend{display:block;max-width:118px}
 body.minimalUI #mmToggle{display:flex;align-items:center;justify-content:center;position:absolute;top:0;right:0;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;font-size:17px;border-radius:50%;z-index:3;background:radial-gradient(circle at center,#fff3d6f2 0 17px,#f0d9a4f2 17px 18px,transparent 19px);border:none;box-shadow:none}
 body.minimalUI #minimapWrap.collapsed #minimap{display:none}
-body.minimalUI #zoomRow button,body.minimalUI #mmBtnRow button,body.minimalUI #mmTerrRow button{min-width:48px;min-height:48px}
-body.minimalUI #mmBtnRow,body.minimalUI #mmTerrRow{gap:8px;margin-top:4px}
+body.minimalUI #zoomRow button{flex:1;min-width:44px;min-height:44px;font-size:18px}
+body.minimalUI #mmBtnRow button{flex:1;min-width:0;min-height:44px;font-size:10px;letter-spacing:-.5px;padding:2px 1px;white-space:nowrap}
+body.minimalUI #mmBtnRow{gap:4px;margin-top:4px}
 /* 情境列 / 收納抽屜（共用 #bottom）：無選取無選單時完全隱藏 */
 body.minimalUI #bottom{display:none!important}
 body.minimalUI #bottom.uiShow{display:flex!important;flex-direction:column;gap:6px;padding:8px 10px;z-index:28}
@@ -568,9 +568,8 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <button id="mmToggle" aria-label="收合小地圖" title="收合/展開小地圖">－</button>
  <canvas id="minimap" width="264" height="264"></canvas>
  <div id="zoomRow"><button id="zoomOut" aria-label="鏡頭拉遠，戰略遠景">－</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="鏡頭拉近，村莊近景">＋</button></div>
- <div id="mmBtnRow"><button id="homeBtn" title="鏡頭回主城">🏠 主城</button><button id="pondBtn" title="把鏡頭移到主城旁漁塘岸邊">🎣 漁塘</button></div>
- <div id="mmTerrRow"><button id="terrBtn" title="顯示/隱藏四國領地色塊與邊界（地圖與小地圖）" aria-pressed="true">🗺️ 領地：開</button></div>
- <div id="mmLegend" title="敵人顏色圖例：已探索區域才顯示；例外是正在攻擊你城牆的敵人，會以紅色脈動點示警（迷霧中也顯示）"><span class="lgDot" style="background:#1db954"></span>你<span class="lgDot" style="background:#e0342b"></span>赤焰<span class="lgDot" style="background:#9b30d9"></span>紫晶<span class="lgDot" style="background:#f2b705"></span>金穗<br>圓點=單位・方點=建築<br>♜=主城・紅脈動點=打牆敵軍（迷霧中也顯示）</div>
+ <div id="mmBtnRow"><button id="homeBtn" title="鏡頭回主城">🏠主城</button><button id="pondBtn" title="把鏡頭移到主城旁漁塘岸邊">🎣漁塘</button><button id="terrBtn" title="顯示/隱藏四國領地色塊與邊界（地圖與小地圖）" aria-pressed="true">領地開</button></div>
+ <div id="mmLegend" title="敵人顏色圖例：已探索區域才顯示；例外是正在攻擊你城牆的敵人，會以紅色脈動點示警（迷霧中也顯示）。白框=目前主地圖視野，放大主地圖白框變小、縮小變大；點小地圖跳鏡頭。"><span class="lgDot" style="background:#1db954"></span>你<span class="lgDot" style="background:#e0342b"></span>赤<span class="lgDot" style="background:#9b30d9"></span>紫<span class="lgDot" style="background:#f2b705"></span>金<br>圓點單位・方點建築<br>♜主城・白框視野</div>
 </div>
 
 <div id="bottom" class="panel">
@@ -634,7 +633,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <h3>👑 萌芽大陸・四國局勢</h3>
  <div id="peaceLine"></div>
  <div id="kingdomList"></div>
- <div class="musicNote"><span class="kName" style="color:#0f7a3d">🟢 萌芽王國（你・綠）</span>／<span class="kName" style="color:#96281b">🔴 赤焰王國・侵略型</span>／<span class="kName" style="color:#5e2a75">🟣 紫晶王國・科技發展型</span>／<span class="kName" style="color:#8f6b08">🟡 金穗王國・經濟防禦型</span>。地圖與小地圖的半透明色塊是各國領地（依主城與建築影響範圍擴張），小地圖右下可開關領地顯示。敵人辨識：主地圖敵軍頭頂王國色小旗＋腳下光圈＋血條同色邊框；小地圖圓點=單位、方點=建築、♜=主城，入侵中敵軍閃爍，已探索區才顯示、未探索迷霧不洩漏。三個敵國都會自行採集、建造兵營、訓練軍隊與發展科技，不會憑空生兵。開局 20 分鐘和平保護，且你還在開拓時代時敵國不會主動進攻（取較晚者）；你主動宣戰或攻擊該國，會解除對該國的保護。每次進攻提前 60 秒預警，同一時間最多一國入侵，戰敗後敵軍必須休整重募。摧毀三個敵國主城即可統一大陸。</div>
+ <div class="musicNote"><span class="kName" style="color:#0f7a3d">🟢 萌芽王國（你・綠）</span>／<span class="kName" style="color:#96281b">🔴 赤焰王國・侵略型</span>／<span class="kName" style="color:#5e2a75">🟣 紫晶王國・科技發展型</span>／<span class="kName" style="color:#8f6b08">🟡 金穗王國・經濟防禦型</span>。地圖與小地圖的半透明色塊是各國領地（依主城與建築影響範圍擴張），小地圖右下可開關領地顯示。敵人辨識：主地圖敵軍頭頂王國色小旗＋腳下光圈＋血條同色邊框；小地圖圓點=單位、方點=建築、♜=主城，入侵中敵軍閃爍，已探索區才顯示、未探索迷霧不洩漏。三個敵國都會自行採集、建造兵營、訓練軍隊與發展科技，不會憑空生兵。開局 20 分鐘和平保護，且你還在開拓時代時敵國不會主動進攻（取較晚者）；你主動宣戰或攻擊該國，會解除對該國的保護。每次進攻提前 60 秒預警並顯示同盟國名：開拓／村莊時代單國進攻，城堡時代（第三時代）兩國同盟同時出兵，帝國時代（最後時代）三國同盟同時出兵，戰敗後敵軍必須休整重募。摧毀三個敵國主城即可統一大陸。</div>
  <button id="kingdomClose" style="display:block;margin:0 auto">關閉</button>
 </div>
 
@@ -653,7 +652,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v2.8 治癒師神聖之光強化版</div>
+  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v3.0 小地圖修整版</div>
   <div id="visitorCount" style="display:none" aria-live="polite"></div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
@@ -664,8 +663,6 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
    <button data-map="384">384×384<small>中型・水域約25%・探索久</small></button>
    <button data-map="512">512×512<small>大型・水域約30%・手機較吃效能</small></button>
   </div>
-  <div style="font-weight:800;color:#6b4a1f;margin-top:10px">🌱 地圖種子（同種子同地圖，留空隨機）</div>
-  <input id="seedInput" inputmode="numeric" placeholder="例如 20261227（留空隨機）" aria-label="地圖種子">
   <div style="font-weight:800;color:#6b4a1f;margin-top:10px">🎮 遊戲模式</div>
   <div class="modes" id="modeRow">
    <button data-mode="free">🌾 自由經營<small>敵軍兵力較弱，安心經營</small></button>
@@ -675,25 +672,26 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
   <div style="font-weight:800;color:#6b4a1f;margin-top:10px">⚔️ 敵國難度（與遊戲模式分開選，存檔會記住）</div>
   <div class="modes" id="diffRow">
    <button data-diff="peaceful">🕊️ 和平經營<small>敵國不主動進攻，安心發展文明</small></button>
-   <button data-diff="casual">🌿 休閒<small>每國 12–16 分鐘一波・兵力較弱・全域冷卻 7 分鐘</small></button>
-   <button data-diff="normal" class="on">⚔️ 普通<small>每國 8–12 分鐘一波・全域冷卻 5 分鐘・同時最多一國</small></button>
-   <button data-diff="hard">🔥 困難<small>每國 5–8 分鐘一波・兵力較強・仍全域冷卻 5 分鐘、同時一國</small></button>
+   <button data-diff="normal" class="on">⚔️ 普通<small>每國 8–12 分鐘一波・城堡時代兩國同盟・帝國時代三國同盟</small></button>
+   <button data-diff="hard">🔥 困難<small>每國 5–8 分鐘一波・兵力較強・城堡時代兩國同盟・帝國時代三國同盟</small></button>
   </div>
-  <div style="font-size:12.5px;color:#7a5a2e;font-weight:700">🕊️ 開局和平保護 20 分鐘；你還在開拓時代時敵國也不會主動進攻。每次進攻提前 60 秒預警。</div>
+  <div style="font-size:12.5px;color:#7a5a2e;font-weight:700">🕊️ 開局和平保護 20 分鐘；開拓／村莊時代單國進攻，城堡時代（第三時代）起敵方兩國同盟同時出兵，帝國時代（最後時代）三國同盟一起攻打。每次進攻提前 60 秒預警並顯示同盟國名。</div>
   <button class="big" id="startBtn">▶ 開始新王國</button>
   <button class="big" id="continueBtn" style="display:none">↻ 繼續上次存檔</button>
   <div><button id="coverHelpBtn" aria-expanded="false" aria-controls="coverHelp">❓ 說明</button></div>
   <div class="help" id="coverHelp">
    <b>操作</b>：點選村民／士兵（拖曳框選，手機單指拖曳移動地圖、雙指縮放，或點右下小地圖旁的＋/－按鈕拉遠戰略指揮、拉近觀察村莊，電腦也可用滾輪或＋/－鍵）→ 再點樹木、果樹、礦石、農田或空地即可下令採集／移動／攻擊。<b>雙擊／雙點一個人物</b>，會一次多選附近站在一起的同職業村民或同兵種士兵，選好後點地圖即可一起下令移動／工作／狩獵／攻擊；單擊維持單選、拖曳框選照舊。想蓋建築不必先取消選取：點村民或主城等建築面板裡的綠色「🏗️ 建造」，選好建築再點地圖空地放置，被選取的村民會自動去施工；不想選了就按紅色「✖️ 取消選取」，會回到建造選單。電腦可用右鍵下令、滾輪縮放、WASD 移動鏡頭、Ctrl+數字編隊、數字鍵選隊。<br>
-   <b>循環</b>：採集搬回主城才入帳 → 蓋民宅／農田／兵營 → 訓練軍隊 → 升級時代（主城外觀隨開拓→村莊→城堡時代更換，敵國主城亦依其時代換圖）→ 抵禦並反攻三個敵方王國。開局 20 分鐘是和平保護期（右側「👑 王國」看倒數與四國局勢，也可主動宣戰解除對該國保護）；和平期結束且進入村莊時代後敵國才會主動進攻，取較晚者，你還在開拓時代時絕不主動來犯。敵國必須先採集、蓋兵營、訓練軍隊才出兵，不會憑空生兵；普通難度每國 8–12 分鐘一波、三國共用 5 分鐘全域冷卻、同一時間最多一國入侵，戰敗後要休整重募才能再來。每次進攻提前 60 秒在畫面上方預警（標示敵國名稱、勢力顏色與已偵察到的方向）。難度可在封面另選和平經營（敵國不主動進攻）／休閒（12–16 分鐘一波、兵力較弱）／普通／困難（5–8 分鐘一波、兵力較強，仍守全域冷卻與同時一國），與自由經營／王國征服／極限生存模式並存。訓練時點主城／兵營／射箭場可看到訓練佇列第幾位與進度，點佇列中的單位可取消退資源。點自己的建築（主城除外）可用紅色「🔨 拆除」拆掉重蓋：完成建築返還 50% 費用、施工中返還 100%，訓練佇列全額退回，人口上限與搬運點即時重算，已完成科技保留，地基清空可重建或通行。冬季要囤木材取暖，農作物有季節適性。<br>
-   <b>地圖與探索</b>：地圖 128～512 格可選（預設 256），開局可輸入地圖種子、同種子生成同地圖（建造選單會顯示目前種子），有森林、草原、山脈、河流、湖泊、瀑布與礦區；未探索區域被戰爭迷霧覆蓋，村民與建築的視野會逐步揭開，小地圖同步顯示探索範圍，點小地圖可移動鏡頭。<b>四國領地</b>：🟢 萌芽（綠）／🔴 赤焰（紅）／🟣 紫晶（紫）／🟡 金穗（黃），地圖上有約 15% 透明的領地色塊與邊界線（不遮地形建築），依主城與建築影響範圍生成、隨擴張更新；小地圖同步顯示領地與已探索的主城位置（♜ 標記），右下「🗺️ 領地」可開關顯示。<b>敵人顏色怎麼看</b>：🟢綠=你、🔴紅=赤焰、🟣紫=紫晶、🟡黃=金穗；主地圖敵軍頭頂有王國色小旗、腳下有同色光圈、血條有同色邊框，敵建築地基同色描邊；小地圖圓點=單位、方點=建築、♜=主城，入侵中的敵軍圓點會脈動閃爍。敵軍只在已探索區域顯示（已探索但不在視野內為半透明），未探索迷霧不會洩漏敵人位置——唯一例外是正在攻擊你城牆／城門的敵人，會在小地圖以紅色脈動點示警。點敵軍可查看他是哪一國（只能看、不能下令），選取面板會以王國色顯示國名。小地圖下方也有顏色圖例。128／256／384／512 地圖皆支援。512×512 大地圖中後期若幀率下降，遊戲會自動降低畫質（解析度/粒子/小地圖更新頻率）保持流暢並提示，玩法數值不變；天氣不再出現濃霧遮擋視野。<br>
+   <b>循環</b>：採集搬回主城才入帳 → 蓋民宅／農田／兵營 → 訓練軍隊 → 升級時代（主城外觀隨開拓→村莊→城堡時代更換，敵國主城亦依其時代換圖）→ 抵禦並反攻三個敵方王國。開局 20 分鐘是和平保護期（右側「👑 王國」看倒數與四國局勢，也可主動宣戰解除對該國保護）；和平期結束且進入村莊時代後敵國才會主動進攻，取較晚者，你還在開拓時代時絕不主動來犯。敵國必須先採集、蓋兵營、訓練軍隊才出兵，不會憑空生兵；普通難度每國 8–12 分鐘一波、三國共用 5 分鐘全域冷卻，戰敗後要休整重募才能再來。開拓／村莊時代同一時間最多一國入侵；進入城堡時代（第三時代）起敵方結成同盟、兩國同時出兵，帝國時代（最後時代）三國同時出兵（存活敵國不足時以存活國數為準；同盟須各國軍隊皆備齊才出發，不憑空生兵；盟友久未備齊逾 5 分鐘則以已備齊者先出兵，避免戰局永久停滯）。每次進攻提前 60 秒在畫面上方預警（標示同盟各國名稱、勢力顏色與已偵察到的方向）。難度可在封面另選和平經營（敵國不主動進攻）／普通／困難（5–8 分鐘一波、兵力較強，同樣守全域冷卻與同盟規則），與自由經營／王國征服／極限生存模式並存。訓練時點主城／兵營／射箭場可看到訓練佇列第幾位與進度，點佇列中的單位可取消退資源。點自己的建築（主城除外）可用紅色「🔨 拆除」拆掉重蓋：完成建築返還 50% 費用、施工中返還 100%，訓練佇列全額退回，人口上限與搬運點即時重算，已完成科技保留，地基清空可重建或通行。冬季要囤木材取暖，農作物有季節適性。<br>
+   <b>地圖與探索</b>：地圖 128～512 格可選（預設 256），地圖每次開局隨機生成，有森林、草原、山脈、河流、湖泊、瀑布與礦區；未探索區域被戰爭迷霧覆蓋（小地圖上是暗藍灰、地形輪廓隱約可見，已探索區顯示草原綠／森林深綠／水藍地形色），村民與建築的視野會逐步揭開，小地圖同步顯示探索範圍；小地圖白色框是目前主地圖視野，放大主地圖白框變小、縮小變大、移動鏡頭白框跟著走，點或拖曳小地圖可立即跳鏡頭。<b>四國領地</b>：🟢 萌芽（綠）／🔴 赤焰（紅）／🟣 紫晶（紫）／🟡 金穗（黃），地圖上有約 15% 透明的領地色塊與邊界線（不遮地形建築），依主城與建築影響範圍生成、隨擴張更新；小地圖同步顯示領地與已探索的主城位置（♜ 標記），右下「🗺️ 領地」可開關顯示。<b>敵人顏色怎麼看</b>：🟢綠=你、🔴紅=赤焰、🟣紫=紫晶、🟡黃=金穗；主地圖敵軍頭頂有王國色小旗、腳下有同色光圈、血條有同色邊框，敵建築地基同色描邊；小地圖圓點=單位、方點=建築、♜=主城，入侵中的敵軍圓點會脈動閃爍。敵軍只在已探索區域顯示（已探索但不在視野內為半透明），未探索迷霧不會洩漏敵人位置——唯一例外是正在攻擊你城牆／城門的敵人，會在小地圖以紅色脈動點示警。點敵軍可查看他是哪一國（只能看、不能下令），選取面板會以王國色顯示國名。小地圖下方也有顏色圖例。128／256／384／512 地圖皆支援。512×512 大地圖中後期若幀率下降，遊戲會自動降低畫質（解析度/粒子/小地圖更新頻率）保持流暢並提示，玩法數值不變；天氣不再出現濃霧遮擋視野。<br>
    <b>野生動物與狩獵</b>：野兔、野鹿、山豬、野狼、野熊依棲息地分布（草原／森林／森林深處／山區），會覓食、逃跑、反擊、群獵與冬眠，氣候季節會影響行為。選村民後點動物、或點村民面板「🏹 狩獵」再點動物即可狩獵；動物死後變成屍體資源，村民採集食物（單次上限 15）搬回倉庫才入帳。野熊不會主動追人，只在領域內警告、被攻擊才反擊，追擊距離有限、離開領域就返回；主城周邊大範圍不會生成猛獸。非戰鬥村民遇到熊／野狼／山豬會提早加速逃回主城，生命低於 55% 也會撤退休養。在研究所研究「狩獵術」可解鎖獵人職業（遠程狩獵，狩獵熊仍要小心牠 300 生命）。村民面板可切換行為模式：主動攻擊／防禦反擊／低血量撤退（預設）／禁止戰鬥。<br>
    <b>視野</b>：人物走到建築或樹木後方時，遮住他的建築／樹木會自動變半透明，人物也會以透視輪廓顯示，不會被完全擋住找不到；站在建築前方的人物則正常顯示在建築前面。建築已縮小比例並同步地基、碰撞與點擊判定，村民可在建築之間自然穿梭，不會卡住或穿牆。<br>
    <b>軍事與防禦</b>：村莊時代可建尖木防禦牆與城門，城堡時代（規格王國時代）建石基強化木牆並可升級石磚城牆，帝國時代雙層強化石牆；建造選單選城牆後有<b>單格／直線（起點→終點）／矩形封閉</b>三種模式：單指點選位置（自動吸附格子）、單指拖曳移動地圖、雙指縮放，拖曳與縮放不會誤建；預覽綠=可建、紅=占用/資源不足、黃=等待確認，即時顯示格數/資源/施工時間，<b>按「確認建造」才扣資源</b>，可用上下左右微調與旋轉方向。城牆節點連線自動連接：單格只顯示堡柱、相鄰兩格之間生成牆段、持續建造中間節點變連續牆體，自動辨識直線/90度轉角/T字/十字並與箭塔銜接，拆除或摧毀後相鄰牆段即時更新；文明升級後點城牆可一鍵「全部強化城牆」，不必拆除重建。城門可手動開關（點城門面板「開啟城門／關閉城門」，建成與舊存檔預設關閉，門頂有🔓/🔒標示與開關動畫）：開啟時所有人可通行（敵軍也能進來，要小心），關閉時己方也不可穿越，敵軍必須破壞城門（獨立血量、可修繕）才能進入，敵軍 AI 會攻擊關閉的城門開缺口；點城牆可升級、修繕、拆除，被摧毀立即形成缺口。研究所新增<b>弓術/護甲/特殊兵種</b>科技（消耗資源與研究時間）：強化弓弦、精準射擊、高級箭術、火焰箭術解鎖<b>烈弓手</b>（火焰箭燃燒3/秒持續4秒、對木造建築+30%，射箭場訓練）；強化木盾、鐵製盾牌、強化護甲、城防工藝讓<b>盾兵</b>（村莊時代兵營訓練，高防低攻）與城牆更硬；野獸馴化（特殊兵種）解鎖<b>劍齒虎獵人</b>（人口2，猛虎突襲150%冷卻12秒、視野12、對野生動物+30%，兵營訓練）。<br>
    <b>海洋與漁業</b>：地圖外圍是不規則海岸與海洋、中央有大型湖泊（128/256 水域約 20%、384 約 25%、512 約 30%），四國主城旁約 11 格各有漁塘，開局畫面就看得到藍色水面與魚群（小地圖🐟標記、右下「🎣 漁塘」可把鏡頭移到岸邊）；更新前的舊存檔保留原地形，海洋與漁塘只出現在新王國的地圖。村民、士兵與陸地動物不能進入淺水/深水，尋路會自動繞過湖海；一般建築不能蓋在水上。選村民點水面魚群會自動到最近岸邊釣魚（6 秒得 5 食物、攜帶 20 後搬回倉庫/主城），也可指派「🎣 漁夫」職業或用自動分配。村莊時代解鎖漁夫小屋（須蓋在海岸/湖岸邊）與簡易漁船，城堡時代解鎖漁業碼頭（規格的城鎮時代對應本作城堡時代）；漁船只能在水域移動，會自動找魚群捕魚再回小屋/碼頭卸貨。捕魚效率：夏 +10%、秋 +20%、冬 -30%，暴風雨降低漁船作業。運輸船/戰艦/海戰為後續階段，尚未開放。<br>
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
-   <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖種子生成（同種子同地圖）；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
+   <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許劍士（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
+   <b>V3.0 小地圖修整</b>：小地圖不再是整片黑色框——已探索區顯示地形顏色（草原綠、森林深綠、水藍、山灰），未探索區改暗藍灰半透明迷霧、地形輪廓隱約可見（敵軍與敵國領地仍不揭露，打牆敵軍紅點照舊）。白色視野框加粗加深色描邊並保證最小可見尺寸：按＋放大主地圖白框跟著縮小、按－縮小白框變大、移動鏡頭白框即時跟著走，縮放當下立即更新。點（或拖曳）小地圖立即跳鏡頭到該處。手機小地圖面板精簡：預設小圖 64px，點 🗺️ 展開後地圖 116px＋縮放列＋主城／漁塘／領地同一列＋兩行圖例，不再占半個螢幕；主城 ♜、領主金圈、單位圓點、建築方點都放大更清楚。<br>
+   <b>V2.9 敵方三國同盟</b>：封面移除地圖種子輸入與顯示（地圖改隨機生成）與休閒難度（舊存檔休閒自動轉普通）。敵方同盟：開拓／村莊時代維持單國進攻與和平保護；城堡時代（第三時代）起進攻改為兩國同時出兵，帝國時代（最後時代）三國同時出兵，60 秒預警顯示同盟各國國名與方向，各國仍須真實訓練備齊軍隊、守全域冷卻與戰敗休整，存活敵國不足時以存活國數出兵。<br>
    <b>V2.8 治癒師強化</b>：神聖之光回復量由最大生命 12% 提升至 30%（自身與周圍友軍皆適用，裝備治療加成照舊疊加），冷卻 18 秒縮短至 12 秒，治療範圍 4 格擴大至 5 格（野外與洞穴皆適用，自動施放判定與範圍預覽同步）；攻擊最多 2 名敵人各 10 點與普通攻擊維持原樣，不復活、不治療建築。<br>
    <b>V2.7 城牆警示定位＋城門開關</b>：修正「警示敵軍打牆卻看不到敵人」——舊版在敵軍只是鎖定城牆（還沒打到、甚至在遠處或迷霧中）就跳警示；現在只在真敵方單位實際造成傷害時才警示（野獸、自己人、環境傷害、已死亡攻擊者的殘留箭矢／燃燒都不誤報），警示會顯示敵國名稱、主城方向與距離，點警示橫幅或小地圖紅點可跳鏡頭到被攻擊的牆段並短暫標記攻擊者，攻擊者在迷霧中也會在小地圖顯示脈動紅點。城門改為手動開關：點城門面板切換，開啟所有人可通行、關閉己方也不可穿越，敵軍須破壞城門才能進入並會主動攻擊關閉的城門；城門有獨立血量可修繕，開關有動畫與🔓/🔒狀態標示，建成與舊存檔預設關閉。<br>
    <b>V2.6 士兵反擊迎擊</b>：劍士、弓箭手、盾兵、烈弓手、劍齒虎獵人與領主被攻擊會自動鎖定攻擊者反擊（包含野狼、山豬、野熊、遠程敵軍與箭塔）；待命與防守時視野內有敵人會主動迎擊，防守不追太遠、戰後自動回防區；移動或攻擊移動途中被打會先還手、擊退後繼續原指令。撤退指令與撤退／禁止戰鬥行為模式不反擊。<br>
@@ -1012,12 +1010,10 @@ function kNameHTML(id){const d=KINGDOMS[id];return '<span class="kName" style="c
 const DIFFICULTY={
  peaceful:{n:'和平經營',icon:'🕊️',interval:null,global:Infinity,first:Infinity,sendMult:0,rest:600,
    desc:'敵國不主動進攻，安心發展文明'},
- casual:{n:'休閒',icon:'🌿',interval:[720,960],global:420,first:300,sendMult:.6,rest:360,
-   desc:'每國 12–16 分鐘一波、兵力較弱、全域冷卻 7 分鐘'},
  normal:{n:'普通',icon:'⚔️',interval:[480,720],global:300,first:180,sendMult:1,rest:300,
-   desc:'每國 8–12 分鐘一波、全域冷卻 5 分鐘、同時最多一國入侵'},
+   desc:'每國 8–12 分鐘一波、全域冷卻 5 分鐘；城堡時代兩國同盟、帝國時代三國同盟同時進攻'},
  hard:{n:'困難',icon:'🔥',interval:[300,480],global:300,first:90,sendMult:1.4,rest:180,
-   desc:'每國 5–8 分鐘一波、兵力較強，仍守全域冷卻 5 分鐘與同時一國'}};
+   desc:'每國 5–8 分鐘一波、兵力較強，守全域冷卻 5 分鐘；城堡時代兩國同盟、帝國時代三國同盟同時進攻'}};
 let chosenDifficulty='normal';
 function diffCfg(){return DIFFICULTY[S&&S.difficulty]||DIFFICULTY.normal;}
 const WARN_SECONDS=60; // 戰爭預警：進攻前 60 秒顯示警告
@@ -1076,7 +1072,7 @@ const PEACE_SECONDS=1200; // 開局 20 分鐘和平保護（正常速度）；�
 let S=null; // game state
 /* ============ 多人架構預留（未連線，單機運作不變） ============
    ID：玩家/王國/建築/單位/軍隊（編隊 armyId）/動物/資源點皆有獨立 ID，ownerUid 標示所屬王國。
-   種子：地圖由種子生成（parseSeed/mulberry32），同種子同地圖；開局可輸入、遊戲內顯示。
+   種子：地圖開局隨機生成（內部以隨機種子生成地形，封面不輸入、遊戲內不顯示）。
    時間：統一 tick 時間戳（TICK_RATE），時間/季節/氣候切換皆以 tick 對齊（weatherTick）。
    模組：Economy（資源）/Combat（戰鬥數值）獨立管理入口，內部邏輯與單機共用。
    指令層：玩家操作先進 CommandBus（附 tick+playerId，可記錄/重播），與畫面分離。
@@ -1172,7 +1168,8 @@ function updateZoomLabel(){const el=document.getElementById('zoomLabel');if(el)e
 function zoomAt(sx,sy,factor){ // 以游標/雙指中心/畫面中心為錨點縮放，錨點下的世界位置不漂移
  const nz=clamp(cam.zoom*factor,ZOOM_MIN,ZOOM_MAX);if(nz===cam.zoom)return;
  const wx=(sx-W/2)/cam.zoom+cam.tx,wy=(sy-H/2)/cam.zoom+cam.ty;
- cam.zoom=nz;cam.tx=wx-(sx-W/2)/nz;cam.ty=wy-(sy-H/2)/nz;cam.x=cam.tx;cam.y=cam.ty;updateZoomLabel();}
+ cam.zoom=nz;cam.tx=wx-(sx-W/2)/nz;cam.ty=wy-(sy-H/2)/nz;cam.x=cam.tx;cam.y=cam.ty;updateZoomLabel();
+ if(typeof S!=='undefined'&&S&&S.tiles)drawMinimap();} // v3.0 按＋/－、滾輪、雙指縮放當下就更新小地圖白框大小
 let placing=null, buildMenu=false, buildCrew=[], huntMode=false, selEnemyUnit=null, mouse={x:0,y:0,down:false,dragging:false,sx:0,sy:0,box:null,pan:null};
 let wallDrag=null; // 舊拖曳建牆已移除（保留變數相容舊存檔/匯出）
 let bp=null; // 建造計畫 {type,mode:'single|line|rect',rot,anchor,cursor,tiles,stage:'pick|confirm',info,infoT}：確認前不扣資源、不生成建築
@@ -1459,15 +1456,15 @@ function drawTerritory(tx0,ty0,tx1,ty1){ // 主地圖：15% 透明色塊 + 邊�
  }
 }
 function syncTerritoryBtn(){const b=document.getElementById('terrBtn');if(!b||!S)return;
- b.textContent=S.showTerritory?'🗺️ 領地：開':'🗺️ 領地：關';
+ b.textContent=S.showTerritory?'領地開':'領地關';
  b.setAttribute('aria-pressed',String(!!S.showTerritory));}
 function buildMinimapBase(){ // 地形離屏快取：ImageData 一次寫入（512 圖不再 26 萬次 fillRect）
  if(!mmBase){mmBase=document.createElement('canvas');mmBase.width=mmBase.height=512;}
  if(!mmFog){mmFog=document.createElement('canvas');mmFog.width=mmFog.height=512;}
  const g=mmBase.getContext('2d'),img=g.createImageData(512,512),d=img.data;
- const cols={water:hexRGB('#4a90c4'),shallow:hexRGB('#7fd4d8'),deep:hexRGB('#2e6ea8'),waterfall:hexRGB('#4a90c4'),ford:hexRGB('#a8d4ea'),
-   mountain:hexRGB('#8d9299'),sand:hexRGB('#e3d29b'),soil:hexRGB('#ab8c5c'),
-   forest:hexRGB('#4e7d3a'),pass:hexRGB('#b8b0a0'),grass:hexRGB(SEASON_TINT[S.season][0])};
+ const cols={water:hexRGB('#3d8fd1'),shallow:hexRGB('#7fd4d8'),deep:hexRGB('#2565a8'),waterfall:hexRGB('#4a90c4'),ford:hexRGB('#a8d4ea'),
+   mountain:hexRGB('#9aa0a6'),sand:hexRGB('#e8d69e'),soil:hexRGB('#b08d5a'),
+   forest:hexRGB('#2f6b2a'),pass:hexRGB('#c2bba8'),grass:hexRGB(SEASON_TINT[S.season][0])};
  for(let py=0;py<512;py++){const ty=Math.min(MAP-1,py*MAP>>9),row=S.tiles[ty];
    for(let px=0;px<512;px++){const tx=Math.min(MAP-1,px*MAP>>9);
      const c=cols[row[tx].t]||cols.grass,k=(py*512+px)*4;
@@ -1479,7 +1476,7 @@ function redrawMinimapFog(){const g=mmFog.getContext('2d');
  for(let py=0;py<512;py++){const ty=Math.min(MAP-1,py*MAP>>9);
    for(let px=0;px<512;px++){const tx=Math.min(MAP-1,px*MAP>>9);
      if(fogExplored[ty*MAP+tx])continue;
-     const k=(py*512+px)*4;d[k]=8;d[k+1]=14;d[k+2]=22;d[k+3]=230;}}
+     const k=(py*512+px)*4;d[k]=54;d[k+1]=72;d[k+2]=90;d[k+3]=168;}} // v3.0 暗藍灰迷霧：地形輪廓隱約可見，不再整片純黑
  g.putImageData(img,0,0);}
 let fogVisibleList=[];
 function initFog(explored){fogExplored=explored||new Uint8Array(MAP*MAP);
@@ -1912,7 +1909,7 @@ function newGame(mode,mapSize,seed,difficulty){
    c.x+=(pc.x-c.x)*.36;c.y+=(pc.y-c.y)*.36;}
  cam.x=cam.tx=c.x;cam.y=cam.ty=c.y;
  cam.zoom=isLandscapePhone()?.9:effW<760?.8:1;updateZoomLabel(); // 橫向略拉遠+寬畫布，可視範圍更大
- logEvent('🌱 王國建立！地圖 '+MAP+'×'+MAP+'・種子 '+seedVal+'・水域約 '+Math.round((WATER_TARGET[MAP]||.22)*100)+'%，先派村民採集木材與食物。');
+ logEvent('🌱 王國建立！地圖 '+MAP+'×'+MAP+'（隨機生成）・水域約 '+Math.round((WATER_TARGET[MAP]||.22)*100)+'%，先派村民採集木材與食物。');
  logEvent('🕊️ 和平保護 20 分鐘・難度 '+DIFFICULTY[diffKey].icon+DIFFICULTY[diffKey].n+'：'+DIFFICULTY[diffKey].desc+'。紅/紫/黃三國在遠方發展，先安心建設文明。');
  logEvent('🎣 '+(pondHintText()||'外圍海洋與中央大湖有魚群：選村民點魚群即可到岸邊釣魚。'));
  refreshUI();updateLordHud();
@@ -2432,7 +2429,7 @@ function declareWar(id,reason){
  if(S.difficulty==='peaceful'){
    toast('⚔️ 已向'+KINGDOMS[id].icon+KINGDOMS[id].n+'宣戰！和平經營難度下敵國不會主動反攻，但會守衛家園');
  }else{
-   // 宣戰解除對該國的和平/時代保護，但仍守 60 秒預警、全域冷卻、同時一國與軍隊重募規則
+   // 宣戰解除對該國的和平/時代保護，但仍守 60 秒預警、全域冷卻、同盟集結與軍隊重募規則
    if(k.atkState==='develop')k.waveT=Math.min(k.waveT,cfg.first);
    toast('⚔️ 已向'+KINGDOMS[id].icon+KINGDOMS[id].n+'宣戰！保護對該國解除，敵軍備齊後可能反攻（提前 60 秒預警）');
  }
@@ -3233,9 +3230,12 @@ function kingdomUnits(k,type){return S.units.filter(u=>u.owner===k.id&&u.hp>0&&(
 function kingdomPopCap(k){return 15+S.buildings.filter(b=>b.owner===k.id&&b.type==='house'&&b.built>=1).length*5;}
 /* ---------- 敵軍進攻排程（平衡核心） ----------
    規則：和平保護 20 分鐘 + 玩家開拓時代不主動進攻（宣戰只解除對該國保護）；
-   每國間隔依難度（普通 8–12 分鐘）、三國共用全域冷卻、同時最多一國預警/入侵；
-   進攻前 60 秒預警；軍隊必須由兵營/射箭場真實訓練（扣資源排佇列），戰敗後休整重募。 */
-function attackGatesOpen(k){ // 是否已可開始倒數/預警（不含全域冷卻、同時一國、軍隊是否備齊）
+   每國間隔依難度（普通 8–12 分鐘）、三國共用全域冷卻；
+   敵方同盟（v2.9）：開拓/村莊時代單國預警/入侵，城堡時代（第三時代）兩國同時出兵，
+   帝國時代（最後時代）三國同時出兵（以存活敵國數為上限）；同盟須各國軍隊皆備齊才預警，
+   久候逾 5 分鐘盟友仍未備齊才以備齊者出兵避免停滯。進攻前 60 秒預警並顯示同盟國名；
+   軍隊必須由兵營/射箭場真實訓練（扣資源排佇列），戰敗後休整重募。 */
+function attackGatesOpen(k){ // 是否已可開始倒數/預警（不含全域冷卻、同盟集結、軍隊是否備齊）
  return !!(k&&k.alive&&S.difficulty!=='peaceful'&&(k.declared||(S.peaceT<=0&&S.era>=1)));}
 function canKingdomAttack(k){return attackGatesOpen(k);}
 function requiredSend(k){ // 本波應出兵數（依王國個性/波次/模式/難度），軍隊不足就不出兵、不憑空生成
@@ -3250,6 +3250,12 @@ function sampleInterval(k){const iv=diffCfg().interval;if(!iv)return Infinity;
  const frac=k.id==='red'?Math.random()*.55:k.id==='purple'?.25+Math.random()*.55:.45+Math.random()*.55;
  return Math.round(iv[0]+(iv[1]-iv[0])*frac);}
 function otherWarnOrInvade(k){return S.kingdoms.some(o=>o!==k&&o.alive&&(o.atkState==='warn'||o.atkState==='invade'));}
+function allianceSize(){ // 敵方同盟同時出兵國數：開拓/村莊 1、城堡（第三時代）2、帝國（最後時代）3，上限為存活敵國數
+ const alive=S.kingdoms.filter(k=>k.alive).length;
+ const want=S.era>=3?3:S.era>=2?2:1;
+ return Math.max(1,Math.min(want,alive||1));}
+function warGroup(){return S.kingdoms.filter(k=>k.alive&&(k.atkState==='warn'||k.atkState==='invade'));}
+function allianceNames(list){return list.map(k=>KINGDOMS[k.id].icon+KINGDOMS[k.id].n).join('＋');}
 function attackDirectionText(k){ // 已偵察到敵國主城才給精確方向，否則明示未明
  const eth=S.buildings.find(b=>b.owner===k.id&&b.type==='townhall');
  const pth=S.buildings.find(b=>b.owner==='player'&&b.type==='townhall');
@@ -3260,29 +3266,41 @@ function attackDirectionText(k){ // 已偵察到敵國主城才給精確方向�
  const dir=dirs[Math.round(((deg+360)%360)/45)%8];
  return '斥候回報：將從'+dir+'方向進攻';}
 function hideWarBanner(){const w=document.getElementById('warWarn');if(w)w.style.display='none';}
-function showWarBanner(k,phase,secs){
+function showWarBanner(k,phase,secs){ // 顯示目前全部預警/入侵中的同盟國（參數保留相容舊呼叫）
  const w=document.getElementById('warWarn');if(!w)return;
- const d=KINGDOMS[k.id];
- w.style.display='block';w.style.borderColor=d.color;
- w.style.boxShadow='0 6px 20px '+d.color+'66';
- w.innerHTML=(phase==='warn'
-   ?'⚠️ 戰爭預警：<span class="kDot" style="background:'+d.color+'"></span>'+kNameHTML(k.id)
-     +' 將在 <b>'+Math.max(0,Math.ceil(secs))+' 秒</b>後進攻！'
-     +'<small>'+(k.warnDir||attackDirectionText(k))+'・備好士兵與箭塔，村民先撤回主城附近</small>'
-   :'⚔️ <span class="kDot" style="background:'+d.color+'"></span>'+kNameHTML(k.id)+' 進攻中！守住主城'
-     +'<small>'+(k.warnDir||'')+'・箭塔與士兵會自動迎戰；擊退後敵軍須休整重募，不會立刻再來</small>');}
-function startWarning(k){
- k.atkState='warn';k.warnT=WARN_SECONDS;k.warnDir=attackDirectionText(k);
- showWarBanner(k,'warn',k.warnT);
- toast('⚠️ 戰爭預警：'+KINGDOMS[k.id].icon+KINGDOMS[k.id].n+' 60 秒後進攻！'+k.warnDir);
- logEvent('⚠️ '+KINGDOMS[k.id].n+'進攻預警（60 秒）');beep(330,.35,'sawtooth');refreshUI();}
+ const group=warGroup();
+ if(!group.length){w.style.display='none';return;}
+ const warn=group.filter(g=>g.atkState==='warn');
+ const names=group.map(g=>'<span class="kDot" style="background:'+KINGDOMS[g.id].color+'"></span>'+kNameHTML(g.id)).join('＋');
+ const dirs=group.map(g=>g.warnDir?KINGDOMS[g.id].icon+KINGDOMS[g.id].n+'：'+g.warnDir:'').filter(Boolean).join('；');
+ const border=group.length>1?'#c0392b':KINGDOMS[group[0].id].color;
+ w.style.display='block';w.style.borderColor=border;
+ w.style.boxShadow='0 6px 20px '+border+'66';
+ if(warn.length){
+   const secsLeft=Math.max(0,Math.ceil(Math.min.apply(null,warn.map(g=>g.warnT))));
+   w.innerHTML='⚠️ '+(group.length>1?'敵方同盟戰爭預警（'+group.length+' 國同時進攻）':'戰爭預警')+'：'+names
+     +' 將在 <b>'+secsLeft+' 秒</b>後進攻！'
+     +'<small>'+dirs+'・備好士兵與箭塔，村民先撤回主城附近</small>';
+ }else{
+   w.innerHTML='⚔️ '+names+(group.length>1?' 同盟進攻中':' 進攻中')+'！守住主城'
+     +'<small>'+dirs+'・箭塔與士兵會自動迎戰；擊退後敵軍須休整重募，不會立刻再來</small>';
+ }
+}
+function startWarning(list){ // 單國或同盟多國同時進入 60 秒預警
+ const group=Array.isArray(list)?list:[list];
+ group.forEach(k=>{k.atkState='warn';k.warnT=WARN_SECONDS;k.warnDir=attackDirectionText(k);});
+ showWarBanner(group[0],'warn',WARN_SECONDS);
+ toast('⚠️ '+(group.length>1?'敵方同盟戰爭預警：':'戰爭預警：')+allianceNames(group)
+   +' 60 秒後'+(group.length>1?'同時':'')+'進攻！'
+   +group.map(k=>KINGDOMS[k.id].n+' '+k.warnDir).join('；'));
+ logEvent('⚠️ '+allianceNames(group)+'進攻預警（60 秒）');beep(330,.35,'sawtooth');refreshUI();}
 function endInvasion(k,retreated){
  const cfg=diffCfg();
  k.atkState='develop';k.invadeT=0;k.restT=cfg.rest;
  // 下一波預警時間 = max(戰敗休整, 上波出發+間隔-60秒預警)，保證間隔與休整都不被壓縮
  const byInterval=k.launchT+(k.nextInterval||sampleInterval(k))-WARN_SECONDS-S.playT;
  k.waveT=Math.max(cfg.rest,byInterval);
- hideWarBanner();
+ showWarBanner(k,'invade',0); // 同盟他國仍在進攻時橫幅保留並只列剩餘國，全部結束才隱藏
  if(k.alive){toast(retreated?'🏳️ '+KINGDOMS[k.id].n+'久攻不下撤退休整，重新招募軍隊中'
    :'🎉 擊退'+KINGDOMS[k.id].icon+KINGDOMS[k.id].n+'！敵軍休整重募中，短時間不會再來');
   logEvent((retreated?'🏳️ ':'🎉 擊退')+KINGDOMS[k.id].n+'，敵軍休整重募');beep(660,.2);}
@@ -3290,7 +3308,7 @@ function endInvasion(k,retreated){
 function updateAttackScheduler(dt){
  if(S.globalCdT>0)S.globalCdT-=dt;
  for(const k of S.kingdoms){
-  if(!k.alive){if(k.atkState==='warn'||k.atkState==='invade'){k.atkState='develop';hideWarBanner();}continue;}
+  if(!k.alive){if(k.atkState==='warn'||k.atkState==='invade'){k.atkState='develop';showWarBanner(k,'invade',0);}continue;}
   if(k.restT>0)k.restT-=dt;
   if(k.atkState==='warn'){
     k.warnT-=dt;showWarBanner(k,'warn',k.warnT);
@@ -3308,11 +3326,14 @@ function updateAttackScheduler(dt){
       k.trainT=Math.min(k.trainT,0); // 軍隊未備齊：優先訓練，不憑空生兵、不提前預警
   }
  }
- // 同時最多一國預警/入侵 + 全域冷卻：名額釋出時由久候最久且軍隊備齊的敵國優先
+ // 敵方同盟 + 全域冷卻：上一波結束且冷卻完畢後，湊齊同盟國數（城堡 2 國／帝國 3 國）
+ // 且各國軍隊皆備齊才同時預警；久候最久者優先。盟友久未備齊逾 5 分鐘才以備齊者出兵，避免停滯
  if(S.globalCdT<=0&&!S.kingdoms.some(k=>k.alive&&(k.atkState==='warn'||k.atkState==='invade'))){
-   const cand=S.kingdoms.filter(k=>k.alive&&k.atkState==='develop'&&k.waveT<=0&&
-     attackGatesOpen(k)&&armyReady(k)).sort((a,b)=>a.waveT-b.waveT)[0];
-   if(cand)startWarning(cand);
+   const size=allianceSize();
+   const ready=S.kingdoms.filter(k=>k.alive&&k.atkState==='develop'&&k.waveT<=0&&
+     attackGatesOpen(k)&&armyReady(k)).sort((a,b)=>a.waveT-b.waveT);
+   if(ready.length>=size)startWarning(ready.slice(0,size));
+   else if(ready.length&&ready[0].waveT<-300)startWarning(ready);
  }
 }
 function kingdomThink(k){
@@ -3410,7 +3431,7 @@ function launchWave(k){ // 只在 60 秒預警結束後出發；士兵皆為先�
  const army=availableArmy(k),send=requiredSend(k);
  if(!k.alive||S.difficulty==='peaceful'||army.length<send||!hasMilitaryBuilding(k)){
    // 預警期間軍隊被打散/兵營被拆：取消本波，先休整重募，不憑空補兵
-   k.atkState='develop';k.waveT=Math.max(120,diffCfg().rest/2);k.restT=k.waveT;hideWarBanner();
+   k.atkState='develop';k.waveT=Math.max(120,diffCfg().rest/2);k.restT=k.waveT;showWarBanner(k,'warn',0);
    toast('🕊️ '+KINGDOMS[k.id].n+'軍隊未備齊，進攻取消，先休整重募');
    logEvent('🕊️ '+KINGDOMS[k.id].n+'進攻取消（軍隊未備齊）');refreshUI();return;}
  const th=S.buildings.find(b=>b.owner==='player'&&b.type==='townhall');
@@ -3420,7 +3441,10 @@ function launchWave(k){ // 只在 60 秒預警結束後出發；士兵皆為先�
  k.atkState='invade';k.invadeT=0;k.launchT=S.playT;k.nextInterval=sampleInterval(k);
  S.globalCdT=diffCfg().global;S.lastLaunchT=S.playT; // 全域冷卻：其他敵國冷卻結束前不得預警/進攻
  showWarBanner(k,'invade',0);
- toast('⚔️ '+KINGDOMS[k.id].icon+KINGDOMS[k.id].n+' 第 '+k.wave+' 波進攻！（'+send+' 名士兵）');
+ if(!S.kingdoms.some(o=>o!==k&&o.alive&&o.atkState==='warn')){ // 同盟最後一國出發才跳提示，避免逐國覆蓋
+   const grp=warGroup();
+   const total=S.units.filter(u=>u.hp>0&&u.order==='attack'&&grp.some(g=>g.id===u.owner)).length;
+   toast('⚔️ '+allianceNames(grp)+(grp.length>1?' 同盟同時進攻':' 第 '+k.wave+' 波進攻')+'！（共 '+total+' 名士兵）');}
  logEvent('⚔️ '+KINGDOMS[k.id].n+' 第 '+k.wave+' 波來襲');beep(220,.35,'sawtooth');refreshUI();
 }
 /* ---------- simulation ---------- */
@@ -3524,10 +3548,11 @@ function simulate(dt){
      if(S.difficulty==='peaceful')toast('🏛️ 村莊時代！主城外觀已升級。和平經營難度：敵國不會主動進攻，安心發展文明！');
      else if(S.peaceT>0)toast('🏛️ 村莊時代！主城外觀已升級。和平保護還剩 '+fmtTime(S.peaceT)+'，保護結束後敵國才會進攻，先訓練士兵、蓋箭塔！');
      else toast('🏛️ 村莊時代！主城外觀已升級，敵國備齊軍隊後將進攻（第一波預警約 '+Math.round(cfg.first/60)+' 分鐘後、提前 60 秒警告），快訓練士兵、蓋箭塔！');
-   }else if(S.era===3)toast('👑 帝國時代！主城外觀升級，新建城牆為雙層強化石牆（舊牆可在面板升級）');
-   else toast('🏛️ 文明進化：'+ERAS[S.era].n+'！主城外觀已升級，新建築已解鎖（城堡時代規格王國時代：烈弓手/劍齒虎獵人科技已可研究）');
+   }else if(S.era===3)toast('👑 帝國時代！主城外觀升級，新建城牆為雙層強化石牆（舊牆可在面板升級）'+(S.difficulty!=='peaceful'?'⚠️ 敵方三國同盟：之後進攻將三國同時出兵，守好城牆與箭塔！':''));
+   else if(S.era===2)toast('🏛️ 城堡時代（第三時代）！主城外觀已升級，烈弓手/劍齒虎獵人科技已可研究'+(S.difficulty!=='peaceful'?'⚠️ 敵方同盟成立：之後進攻改為兩國同時出兵！':''));
+   else toast('🏛️ 文明進化：'+ERAS[S.era].n+'！主城外觀已升級，新建築已解鎖');
    logEvent('🏛️ 進入'+ERAS[S.era].n);beep(520,.3);v2OnEraUp();checkQuest();refreshUI();}}
- // 和平保護倒數（20 分鐘）+ 三敵國 AI + 進攻排程（預警/全域冷卻/同時一國/休整重募）
+ // 和平保護倒數（20 分鐘）+ 三敵國 AI + 進攻排程（預警/全域冷卻/同盟集結/休整重募）
  S.playT+=dt;
  if(S.peaceT>0){S.peaceT-=dt;
    if(S.peaceT<=60&&!S.peaceWarned){S.peaceWarned=true;
@@ -4042,16 +4067,18 @@ function kingdomAttackStatus(k){
  if(k.restT>0)return '🏳️ 休整重募中（剩 '+fmtTime(k.restT)+'）';
  if(!attackGatesOpen(k))return S.peaceT>0&&!k.declared?'🕊️ 和平保護中':'🕊️ 你在開拓時代，不主動進攻';
  if(!armyReady(k))return '🪖 招募軍隊中（可用 '+availableArmy(k).length+'／需 '+requiredSend(k)+'，兵營訓練中）';
- if(otherWarnOrInvade(k))return '⏳ 他國進攻中，同時最多一國入侵';
+ if(otherWarnOrInvade(k))return '⏳ 他國進攻中，等待下一波同盟集結';
+ if(k.waveT<=0&&allianceSize()>1)return '🤝 同盟集結中（等盟友軍隊備齊，'+allianceSize()+' 國同時進攻）';
  if(S.globalCdT>0)return '⏳ 全域冷卻中（剩 '+fmtTime(S.globalCdT)+'）';
  return '⚔️ 約 '+fmtTime(Math.max(0,k.waveT))+' 後進攻預警';
 }
 function enemyStatusText(){
  const alive=S.kingdoms.filter(k=>k.alive);
  if(!alive.length)return '👑 三個敵國已被擊敗，萌芽大陸統一！';
- const war=alive.find(k=>k.atkState==='warn'||k.atkState==='invade');
- if(war)return (war.atkState==='warn'?'⚠️ ':'⚔️ ')+KINGDOMS[war.id].icon+KINGDOMS[war.id].n+
-   (war.atkState==='warn'?'將在 '+Math.max(0,Math.ceil(war.warnT))+' 秒後進攻！':'進攻中，守住主城！');
+ const war=warGroup();
+ if(war.length){const w0=war[0];
+   return (w0.atkState==='warn'?'⚠️ ':'⚔️ ')+allianceNames(war)+
+   (war.length>1?' 同盟':'')+(w0.atkState==='warn'?'將在 '+Math.max(0,Math.ceil(Math.min.apply(null,war.map(g=>g.warnT))))+' 秒後同時進攻！':'進攻中，守住主城！');}
  if(S.difficulty==='peaceful')return '🕊️ 和平經營難度：敵國不主動進攻，安心發展文明（👑王國面板查看四國）';
  if(S.peaceT>0)return '🕊️ 和平保護剩 '+fmtTime(S.peaceT)+'（20 分鐘保護；主動宣戰可解除對該國保護，👑王國面板查看）';
  if(S.era<1)return '🕊️ 和平保護已結束，但你還在開拓時代，敵國不會主動進攻';
@@ -4568,7 +4595,7 @@ function renderActions(){
     box.appendChild(cancelB);
     return;
   }
- info.innerHTML='<b>🏰 萌芽王國・建造選單</b>（地圖 '+MAP+'×'+MAP+'・種子 '+(S.seed!==undefined?S.seed:'—')+'）<br>點村民下令，或直接選擇建造<br><small>'+enemyStatusText()+'</small>'
+ info.innerHTML='<b>🏰 萌芽王國・建造選單</b>（地圖 '+MAP+'×'+MAP+'）<br>點村民下令，或直接選擇建造<br><small>'+enemyStatusText()+'</small>'
   +'<br><small>'+kNameHTML('player')+'・'+diffCfg().icon+'難度 '+diffCfg().n+'　'+S.kingdoms.map(k=>kNameHTML(k.id)+(k.alive?'・'+ERAS[k.era].n:'・已擊敗')).join('　')+'</small>'
   +'<span class="hint">💡 新手先選「民宅／農田」，再點地圖空地放置，村民會自動施工。選村民點動物可狩獵；雙擊／雙點人物可多選附近站在一起的同職業村民或同兵種。</span>';
  appendBuildingChoices(box);
@@ -4586,7 +4613,7 @@ function renderKingdoms(){
    :S.peaceT>0
    ?'🕊️ 和平保護剩 <b>'+fmtTime(S.peaceT)+'</b>（共 20 分鐘）：敵國不會主動進攻（宣戰或攻擊該國會解除對該國保護）'
    :(S.era<1?'🕊️ 和平保護已結束，但你還在開拓時代，敵國不會主動進攻'
-     :'⚔️ 和平保護已結束，敵國備齊軍隊後進攻（提前 60 秒預警、同時最多一國）'))
+     :'⚔️ 和平保護已結束，敵國備齊軍隊後進攻（提前 60 秒預警；'+(S.era>=3?'帝國時代三國同盟同時進攻':S.era>=2?'城堡時代兩國同盟同時進攻':'開拓/村莊單國進攻，城堡時代起兩國同盟、帝國時代三國同盟')+'）'))
    +'<br><small>難度 '+cfg.icon+'<b>'+cfg.n+'</b>：'+cfg.desc+'；戰敗後休整重募 '+Math.round(cfg.rest/60)+' 分鐘</small>';
  const rows=[{id:'player',era:S.era,alive:true,declared:false}].concat(S.kingdoms);
  $('kingdomList').innerHTML=rows.map(k=>{
@@ -5318,6 +5345,9 @@ addEventListener('keydown',e=>{
  }
 });
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let mmDrag=false;
+function mmJump(e){const lp=elLocalPos(mm,e);const tx=clamp(lp.x/lp.w,0,1)*MAP,ty=clamp(lp.y/lp.h,0,1)*MAP;
+ const p=iso(tx,ty);cam.tx=p.x;cam.ty=p.y;cam.x=p.x;cam.y=p.y;drawMinimap();}
 mm.addEventListener('pointerdown',e=>{
  const lp=elLocalPos(mm,e);const tx=lp.x/lp.w*MAP,ty=lp.y/lp.h*MAP;
  /* v2.7：點小地圖紅色脈動點（打牆敵軍/被攻擊牆段）跳鏡頭定位 */
@@ -5327,10 +5357,14 @@ mm.addEventListener('pointerdown',e=>{
  const info=pondInfo();
  /* 點到🐟漁塘標記附近：鏡頭直接移至釣魚岸邊 */
  if(info&&info.fish&&Math.hypot(tx-info.fish.x,ty-info.fish.y)<=Math.max(7,MAP*.045)){
-   const dst=info.shore||info.fish;const p=iso(dst.x,dst.y);cam.tx=p.x;cam.ty=p.y;
+   const dst=info.shore||info.fish;const p=iso(dst.x,dst.y);cam.tx=p.x;cam.ty=p.y;cam.x=p.x;cam.y=p.y;drawMinimap();
    toast('🎣 漁塘岸邊：選村民點水面魚群即可釣魚');return;}
- const p=iso(tx,ty);cam.tx=p.x;cam.ty=p.y;
+ mmDrag=true;try{mm.setPointerCapture(e.pointerId);}catch(_){}
+ mmJump(e); // v3.0 點小地圖立即跳鏡頭，白框同步移動
 });
+mm.addEventListener('pointermove',e=>{if(mmDrag)mmJump(e);});
+mm.addEventListener('pointerup',()=>{mmDrag=false;});
+mm.addEventListener('pointercancel',()=>{mmDrag=false;});
 /* 面板切換：直向三段（精簡→收合→展開）；橫向抽屜收合/展開（panelState 定義於方向判定區） */
 $('panelToggle').onclick=()=>{
  if(isMinimalUI()){ // V2.5 ✖️：收起抽屜，或解除目前選取
@@ -6824,9 +6858,13 @@ function drawWeather(time){
 }
 function drawMinimap(){
  const s=264/MAP;mmx.clearRect(0,0,264,264);
- if(mmBase)mmx.drawImage(mmBase,0,0,264,264);
+ mmx.fillStyle='#465e74';mmx.fillRect(0,0,264,264); // v3.0 底色暗藍灰，永遠不是純黑框
+ if(mmBase)mmx.drawImage(mmBase,0,0,264,264); // 已探索：草原綠/森林深綠/水藍地形色
  if(S.showTerritory&&mmTerr)mmx.drawImage(mmTerr,0,0,264,264); // 四國領地（迷霧之下，未探索不揭露）
- if(mmFog)mmx.drawImage(mmFog,0,0,264,264);
+ if(mmFog)mmx.drawImage(mmFog,0,0,264,264); // 未探索：暗藍灰半透明，地形輪廓隱約可見
+ mmx.strokeStyle='rgba(255,246,224,.13)';mmx.lineWidth=1;mmx.beginPath(); // 淡格線：暗區也看得出地圖範圍
+ for(let i=1;i<8;i++){mmx.moveTo(i*33,0);mmx.lineTo(i*33,264);mmx.moveTo(0,i*33);mmx.lineTo(264,i*33);}
+ mmx.stroke();
  S.nodes.forEach(n=>{if(n.amt>0&&isExplored(n.x,n.y)){
    mmx.fillStyle=n.type==='tree'?'#2e6b28':n.type==='fruit'?'#e84a4a':'#ddd';
    mmx.fillRect(n.tx*s,n.ty*s,2.2,2.2);}});
@@ -6852,7 +6890,7 @@ function drawMinimap(){
    mmx.fillStyle=KINGDOMS[bt.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.5;
    mmx.beginPath();mmx.arc(bt.x*s,bt.y*s,3.4,0,7);mmx.fill();mmx.stroke();mmx.globalAlpha=1;}});
  S.buildings.forEach(b=>{if(b.type!=='townhall'&&(b.owner==='player'||isExplored(b.x+b.w/2,b.y+b.h/2))){
-   const sz=Math.max(5.5,Math.max(b.w,b.h)*s*1.7),mx=(b.x+b.w/2)*s,my=(b.y+b.h/2)*s; // 方點=建築（放大到手機也看得見）
+   const sz=Math.max(6.5,Math.max(b.w,b.h)*s*1.7),mx=(b.x+b.w/2)*s,my=(b.y+b.h/2)*s; // 方點=建築（放大到手機也看得見）
    mmx.fillStyle=KINGDOMS[b.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.3;
    mmx.beginPath();mmx.rect(mx-sz/2,my-sz/2,sz,sz);mmx.fill();mmx.stroke();}});
  (S.v2?S.v2.caves:[]).forEach(c=>{if(isExplored(c.x,c.y)){ // 洞穴小地圖標記
@@ -6868,8 +6906,10 @@ function drawMinimap(){
      mmx.beginPath();mmx.arc(mx,my,6.5+Math.sin(performance.now()/200+u.id)*2,0,7);mmx.stroke();
      mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.1;
      mmx.beginPath();mmx.arc(mx,my,9+Math.sin(performance.now()/200+u.id)*2.4,0,7);mmx.stroke();}
-   mmx.fillStyle=KINGDOMS[u.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.4;
-   mmx.beginPath();mmx.arc(mx,my,u.type==='villager'?3.4:4.4,0,7);mmx.fill();mmx.stroke();
+   mmx.fillStyle=KINGDOMS[u.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.5;
+   mmx.beginPath();mmx.arc(mx,my,u.isLord?5.6:u.type==='villager'?3.8:4.8,0,7);mmx.fill();mmx.stroke();
+   if(u.isLord){mmx.strokeStyle='#ffd23c';mmx.lineWidth=2.2; // 領主金圈，一眼找到
+     mmx.beginPath();mmx.arc(mx,my,8.2,0,7);mmx.stroke();}
    mmx.globalAlpha=1;}});
  // v2.7 打牆敵軍：迷霧中也顯示紅色脈動點（攻擊者）+ 白框（被攻擊牆段），點紅點定位
  for(const a of activeWallAlerts()){
@@ -6893,14 +6933,24 @@ function drawMinimap(){
    if(warK&&(b.owner==='player'||b.owner===warK.id)){
      mmx.strokeStyle=KINGDOMS[warK.id].color;mmx.lineWidth=2.4;
      mmx.beginPath();mmx.arc(mx,my,9+Math.sin(performance.now()/240)*2.6,0,7);mmx.stroke();}
-   mmx.fillStyle=KINGDOMS[b.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.6;
-   mmx.beginPath();mmx.rect(mx-6.5,my-6.5,13,13);mmx.fill();mmx.stroke();
-   mmx.fillStyle='#fff';mmx.font='bold 10px sans-serif';mmx.textAlign='center';mmx.textBaseline='middle';
+   mmx.fillStyle=KINGDOMS[b.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.8;
+   mmx.beginPath();mmx.rect(mx-7.5,my-7.5,15,15);mmx.fill();mmx.stroke();
+   mmx.fillStyle='#fff';mmx.font='bold 11px sans-serif';mmx.textAlign='center';mmx.textBaseline='middle';
    mmx.fillText('♜',mx,my+.5);});
  const c1=screenToTile(0,0),c2=screenToTile(W,0),c3=screenToTile(0,H),c4=screenToTile(W,H);
- const vx=Math.min(c1.x,c2.x,c3.x,c4.x),vy=Math.min(c1.y,c2.y,c3.y,c4.y);
- const vw=Math.max(c1.x,c2.x,c3.x,c4.x)-vx,vh=Math.max(c1.y,c2.y,c3.y,c4.y)-vy;
- mmx.strokeStyle='#fff';mmx.lineWidth=2;mmx.strokeRect(vx*s,vy*s,vw*s,vh*s);
+ let vx=Math.min(c1.x,c2.x,c3.x,c4.x),vy=Math.min(c1.y,c2.y,c3.y,c4.y);
+ let vw=Math.max(c1.x,c2.x,c3.x,c4.x)-vx,vh=Math.max(c1.y,c2.y,c3.y,c4.y)-vy;
+ /* v3.0 白框=主地圖視野：放大主地圖（62%→240%）白框跟著縮小、縮小主地圖白框變大、移動鏡頭白框跟著走。
+    高倍率時真實視野在小地圖上只剩幾 px，保證最小 24px（中心不變）才看得出變化；框夾在小地圖內不溢出。 */
+ const MINV=24/s; // 內部 264px 座標下至少 24px
+ if(vw<MINV){vx-=(MINV-vw)/2;vw=MINV;}
+ if(vh<MINV){vy-=(MINV-vh)/2;vh=MINV;}
+ vx=clamp(vx,0,Math.max(0,MAP-vw));vy=clamp(vy,0,Math.max(0,MAP-vh));
+ const rx=vx*s,ry=vy*s,rw=Math.min(264,vw*s),rh=Math.min(264,vh*s);
+ mmx.fillStyle='rgba(255,255,255,.10)';mmx.fillRect(rx,ry,rw,rh);
+ mmx.strokeStyle='rgba(20,28,38,.85)';mmx.lineWidth=5;mmx.strokeRect(rx,ry,rw,rh); // 深色描邊：亮/暗地形上都看得見
+ mmx.strokeStyle='#fff';mmx.lineWidth=2.6;mmx.strokeRect(rx,ry,rw,rh);
+ mmx.strokeStyle='rgba(20,28,38,.9)';mmx.lineWidth=1.4;mmx.strokeRect(1,1,262,262); // 小地圖外框
 }
 
 /* ---------- save / load / end（V2：地圖/動物/王國/迷霧/生命狀態） ---------- */
@@ -8624,11 +8674,10 @@ document.querySelectorAll('#mapRow button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#mapRow button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
  chosenMapSize=+b.dataset.map;beep(660,.08);
  toast('🗺️ 地圖尺寸 '+chosenMapSize+'×'+chosenMapSize+(chosenMapSize>=512?'（超大型，手機可能較吃效能）':''));});
-$('startBtn').onclick=()=>{const sv=$('seedInput').value.trim();
- newGame(chosenMode,chosenMapSize,sv===''?undefined:sv,chosenDifficulty);started=true;$('overlay').style.display='none';syncTerritoryBtn();
- $('seedInput').value=S.seed;
+$('startBtn').onclick=()=>{
+ newGame(chosenMode,chosenMapSize,undefined,chosenDifficulty);started=true;$('overlay').style.display='none';syncTerritoryBtn();
  musicState.override=-1;startMusic();syncMusicSeason();
- toast('🌱 地圖種子 '+S.seed+'（同種子同地圖）・'+(isMinimalUI()?'點村民再點樹木採集，或點下方「建造」蓋民宅':'點村民採集或點下方「民宅」建造')+'！和平保護 20 分鐘・難度 '+diffCfg().n+'');beep(740,.15);refreshUI();};
+ toast('🌱 新王國建立（地圖隨機生成）・'+(isMinimalUI()?'點村民再點樹木採集，或點下方「建造」蓋民宅':'點村民採集或點下方「民宅」建造')+'！和平保護 20 分鐘・難度 '+diffCfg().n+'');beep(740,.15);refreshUI();};
 $('continueBtn').onclick=()=>{
  if(started&&S&&!S.over){$('overlay').style.display='none';return;}
  if(loadGame()){started=true;$('overlay').style.display='none';toast('📂 已載入存檔，繼續發展王國');}
@@ -8636,7 +8685,7 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'2.8',get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'2.9',get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
@@ -8645,7 +8694,7 @@ window.MengyaGame={version:'2.8',get S(){return S;},get MAP(){return MAP;},
  waterStats,fishEff,commandFish,pondInfo,pondHintText,spawnBoat,boatReturnHome,updateBoats,nearestShore,nearestFish,isWaterType,isBoatWater,tileTypeAt,NAVAL_RESERVED,train,
  get menuCollapsed(){return menuCollapsed;},setMenuCollapsed,
  DIFFICULTY,diffCfg,attackGatesOpen,requiredSend,availableArmy,armyReady,sampleInterval,
- updateAttackScheduler,kingdomAttackStatus,enemyStatusText,attackDirectionText,
+ updateAttackScheduler,kingdomAttackStatus,enemyStatusText,attackDirectionText,allianceSize,warGroup,startWarning,
  rebuildTerritory,get terrGrid(){return terrGrid;},addUnit,kingdomOf,PEACE_SECONDS,WARN_SECONDS,commandMove,commandAttack,soldierCounterCheck,engageTarget,resumeAfterFight,isSoldier,wallAttackAlert,activeWallAlerts,locateWallAlert,clearWallAlerts,toggleGate,
  get chosenDifficulty(){return chosenDifficulty;},
  TECHS,WALL_TIERS,UNIT_STATS,UNIT_NAME,startResearch,cancelResearch,upgradeWall,repairWall,
