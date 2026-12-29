@@ -682,7 +682,7 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v3.9 治癒泉修正版</div>
+  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v4.0 礦脈森林版</div>
   <div id="visitorCount" style="display:none" aria-live="polite"></div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
@@ -719,7 +719,8 @@ body.minimalUI #caveHud{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),va
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
    <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許劍士（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
-   <b>V3.6 暗影深淵</b>：暗影巫師唯一技能由「黑暗契約」改為「暗影深淵」，取消最多攻擊 2 名敵人的限制。手動施法先點技能，再點地圖指定區域（紫色虛線為 5 格施法距離、預覽圈為 3 格傷害半徑，提示條顯示範圍內敵人數，可按取消／Esc／右鍵取消）；自動施法會瞄準可命中最多敵人的敵群中心，敵國暗影巫師同規則。指定區域出現紫黑色魔法陣、暗影漩渦、地面裂痕與黑暗能量爆發（約 1.2 秒消散），範圍內所有敵方單位只受一次魔法傷害：基礎傷害 15、冷卻 20 秒，沿用領主等級與裝備攻擊加成及既有防禦公式；不傷友軍與建築，不附加暈眩、吸血或持續傷害。其他三位領主技能與戰鬥平衡不變。<br>
+   <b>V4.0 礦脈與森林</b>：地圖資源重新分布——石礦生成量 +25%、鐵礦 +35%、樹木 +30%（單座礦容量與採集速度不變）。礦產改為一般分散礦點＋大型自然礦區：大型石礦區集中 8～12 座石礦配少量鐵礦、大型鐵礦區集中 8～12 座鐵礦配少量石礦、稀有混合礦區石鐵俱豐且優先在中立地帶；礦區數依地圖尺寸（256 圖石/鐵礦區各 2～3 處＋混合 1 處、384 圖各 4～6 處＋混合 2～3 處、128 圖各 1 處＋混合 1 處、512 圖各 5～7 處＋混合 2～3 處，皆納入總量預算不額外堆疊）。每國主城附近 18 格內保證至少石礦 3 座＋鐵礦 3 座；大型礦區優先落在王國外圍、山區與中立區，排列自然不整齊，周圍有岩石、碎石與裸露泥地（石礦區灰白、鐵礦區深灰帶紅褐礦脈），礦點間保留採集與行走空間，不堵道路、渡口、洞穴入口與治癒泉。森林成簇自然分布並保留主城周邊空地與道路暢通。各尺寸生成量約：128 圖石 68／鐵 32／樹 478、256 圖石 194／鐵 92／樹 1365、384 圖石 436／鐵 207／樹 3071、512 圖石 465／鐵 220／樹 3276。敵國村民同樣會前往大型礦區採集，附近礦耗盡自動改找其他礦脈，敵我共享同一批礦產與採集規則、進攻頻率不變。舊存檔讀取時一次性補齊礦產與樹木差額並標記，之後讀檔不再重複增加。<br>
+    <b>V3.6 暗影深淵</b>：暗影巫師唯一技能由「黑暗契約」改為「暗影深淵」，取消最多攻擊 2 名敵人的限制。手動施法先點技能，再點地圖指定區域（紫色虛線為 5 格施法距離、預覽圈為 3 格傷害半徑，提示條顯示範圍內敵人數，可按取消／Esc／右鍵取消）；自動施法會瞄準可命中最多敵人的敵群中心，敵國暗影巫師同規則。指定區域出現紫黑色魔法陣、暗影漩渦、地面裂痕與黑暗能量爆發（約 1.2 秒消散），範圍內所有敵方單位只受一次魔法傷害：基礎傷害 15、冷卻 20 秒，沿用領主等級與裝備攻擊加成及既有防禦公式；不傷友軍與建築，不附加暈眩、吸血或持續傷害。其他三位領主技能與戰鬥平衡不變。<br>
    <b>V3.5 村民修復＋治癒塔／治癒泉</b>：選村民點受損的己方建築即可修復（自動尋路到建築旁、最多 3 人同時修、效率 100%/70%/40%、每秒回最大生命 1%、費用為原建造成本 40% 依恢復比例扣除、資源不足自動停止、建築受攻擊後 5 秒內不能修、修滿自動停、可隨時取消；已摧毀的建築不能修，必須重建）。<b>主城（主堡）永遠不可修復</b>：不顯示修復按鈕，村民、治癒塔、治癒泉、領主技能都不能恢復主城血量，文明升級也保留原本血量百分比。敵國村民同樣會修城牆／城門／箭塔與生產建築（同速度同成本、主城同樣禁修）。現有建築無「鐵匠鋪」（標示）：研究所即研究室、市集即市場、漁業碼頭即漁港，其餘民宅／兵營／射箭場／箭塔／城牆／城門／漁夫小屋／治癒塔與一般建築皆可修復。村莊時代（第二時代）建造選單新增<b>治癒塔</b>（🪵80 🪨60）：自動恢復 6 格內己方村民／士兵／領主，每秒 1.5% 最大生命、多單位同時、不耗資源；戰鬥中或受擊 5 秒內暫停、多塔不疊加、被摧毀即停止、無攻擊不復活、不修建築。野外新增<b>治癒泉</b>（瀑布水池藍水晶，避開各國主城安全區，數量依地圖大小 2～8 座，小地圖青綠標記）：敵我單位靠近 4.5 格每秒回 1%，與治癒塔不疊加取最高；敵國第二時代也會在主城集結區建治癒塔，傷兵安全時自動返回治療。<br>
    <b>V3.4 移除和平經營</b>：敵國難度只剩普通／困難，封面不再提供和平經營；舊存檔若為和平經營，讀取時自動轉為普通難度，敵國進攻排程依普通難度重新計時（仍守開局 20 分鐘和平保護、村莊時代門檻、60 秒預警與同盟規則）。<br>
    <b>V3.3 海洋漁業</b>：普通魚群增至舊版 1.8 倍（128 圖 22 群／256 圖 32 群／384 圖 47 群／512 圖 65 群，含四國漁塘魚群），隨機成簇分布、位置帶自然偏移，耗盡後原地緩慢再生。外海深水區新增深海大型魚類鮪魚與旗魚（約普通魚群數 18%：4／6／8／12 群），體型 1.5～2 倍、有游動與較大水面波紋，小地圖以較大亮青點標示；漁船捕撈大魚 12 秒得 20 食物（普通魚 8 秒得 10，收益 2 倍、時間 1.5 倍），村民岸邊釣不到深海大魚。漁船自動選魚只選同一連通水域（漁塘船不會鎖定到不了的海洋魚群），並每隔一趟優先捕深海大魚；卸貨只回同一水域的漁夫小屋／碼頭。敵對王國村莊時代起蓋漁夫小屋生產漁船（先主城旁漁塘、之後海岸第二座出海），敵方漁船自動捕魚（含大魚）回小屋卸貨入其國庫，帆旗與光圈為其王國色；進攻頻率與其他機制不變。舊存檔讀取時魚群自動補增至新數量（含深海大魚，原地形無外海深水時只補普通魚群）。<br><b>V3.2 村莊生命感</b>：已完工民宅煙囪冒出淡灰白炊煙（獨立透明粒子、每棟頻率大小速度隨機、隨風向飄移，冬季較濃、夏季較淡；施工中與被摧毀不冒煙），市集與漁夫小屋煙囪同樣冒煙；主城旗幟依各時代旗桿位置隨風飄動，兵營軍旗與布幔、研究所布幔、市集布棚輕微擺動，漁夫小屋水面波紋擴散（漁船浮動照舊），民宅夜晚窗戶透出暖黃燈光。樹冠與草叢、農作物隨風搖晃（陣風時更明顯），秋季偶爾飄落樹葉、冬季偶爾飄雪、晴天偶有蝴蝶與飛鳥掠過，河水流紋與海岸浪花照舊緩慢流動。本作沒有鐵匠鋪，火星特效套用在兵營火盆與研究所火炬（明火建築）。所有環境動畫各自隨機相位、只在可視範圍播放，每座煙囪最多 3~5 個煙霧粒子、地圖縮小時自動減量，不阻擋觸控與選取，不影響戰鬥、資源、尋路與存檔；「王國管理→遊戲設定→🌿 環境特效」可整體開關。<br><b>V3.1 自然生態</b>：森林（大/中/小橡樹、松樹、枯木、樹樁）、果樹（蘋果/李子/野莓，開花→結果→成熟→採集後→冬季休眠）、石礦與橙晶鐵礦全面換上立體 Sprite（每種 3 種外觀變化）；草地/泥土/沙灘/雪地改完整地形貼圖無縫拼接、相鄰地形波浪過渡不再棋盤格，建造模式才顯示格線；河流湖泊海洋依相鄰地形自動連接直線/轉角/交會，岸邊沙灘入水、海浪泡沫沿岸、河水流紋、蘆葦碎石與魚群；四季樹冠（春新芽開花、夏茂密、秋橘黃落葉、冬積雪冰河）同步變化，深海永不結冰。王國管理→遊戲設定可切換低/中/高/自動畫質。座標、資源、碰撞、尋路與存檔不變。<br>
@@ -1801,52 +1802,287 @@ function genTerrain(spots){
  // 保證玩家↔三敵國存在陸地路線（繞湖海，必要時淺灘/山口）
  for(const id of ENEMY_IDS)carveRoute(spots.player,spots[id]);
 }
+/* ============================================================
+   v4.0 礦脈與森林：石礦 +25%、鐵礦 +35%、樹木 +30%
+   以 v3.9 生成量為基準（scale=clamp((MAP/256)^2,.35,2.4)，
+   石 155・鐵 68・樹 1050 ×scale）；單座容量/採集速度不變。
+   礦產＝每國初始保證(主城18格內石3+鐵3)＋大型自然礦區
+   (石/鐵礦區主礦8~12配少量副礦、混合礦區石鐵俱豐優先中立)
+   ＋一般分散礦點補滿預算；礦區數依尺寸且納入預算不堆疊。
+   128:石1鐵1混1 / 256:石2~3鐵2~3混1 / 384:石4~6鐵4~6混2~3 /
+   512:石5~7鐵5~7混2~3（512礦量預算為256的2.4倍，依預算比例）。
+   礦點間距>=2.2格保留採集/行走空間；不落在水域/沙灘/山地/
+   渡口/山口及其鄰格（不堵道路橋梁）、漁塘、治癒泉、洞穴入口；
+   須鄰接與王國連通的陸地（村民走得到）。舊存檔一次性補差額
+   並以 oreV 標記防重複。敵我村民共用 nearestNode 全圖找礦，
+   附近耗盡自動改找其他礦脈（含大型礦區），規則相同。
+   ============================================================ */
+const ORE_V=4;
+function oreScale(){return clamp((MAP/256)*(MAP/256),.35,2.4);}
+function oreTargets(){const sc=oreScale();return{
+ stone:Math.round(155*1.25*sc),iron:Math.round(68*1.35*sc),
+ oldStone:Math.round(155*sc),oldIron:Math.round(68*sc)};}
+function treeTarget(){return Math.round(1050*1.3*oreScale());}
+function oreFieldCounts(){
+ if(MAP<=128)return{stone:1,iron:1,mixed:1};
+ if(MAP<=256)return{stone:ri(2,3),iron:ri(2,3),mixed:1};
+ if(MAP<=384)return{stone:ri(4,6),iron:ri(4,6),mixed:ri(2,3)};
+ return{stone:ri(5,7),iron:ri(5,7),mixed:ri(2,3)};}
+function oreTopUpFieldCounts(){ /* 舊存檔只補差額，礦區數依差額預算縮放 */
+ if(MAP<=128)return{stone:0,iron:0,mixed:1};
+ if(MAP<=256)return{stone:1,iron:1,mixed:1};
+ if(MAP<=384)return{stone:2,iron:2,mixed:1};
+ return{stone:3,iron:3,mixed:1};}
+function landComponent(spots){ /* 與王國主城連通的陸地（地形層，忽略建築/牆） */
+ const comp=new Uint8Array(MAP*MAP),q=[];
+ const pass=(x,y)=>{if(x<0||y<0||x>=MAP||y>=MAP)return false;
+  const t=S.tiles[y][x].t;
+  return t!=='water'&&t!=='shallow'&&t!=='deep'&&t!=='mountain'&&t!=='waterfall';};
+ for(const sp of spots){let seed=null;
+  for(let r=0;r<=6&&!seed;r++)for(let dy=-r;dy<=r&&!seed;dy++)for(let dx=-r;dx<=r;dx++)
+   if(pass(sp.x+dx,sp.y+dy)){seed=[sp.x+dx,sp.y+dy];break;}
+  if(seed&&!comp[seed[1]*MAP+seed[0]]){comp[seed[1]*MAP+seed[0]]=1;q.push(seed);}}
+ for(let i=0;i<q.length;i++){const[x,y]=q[i];
+  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
+   if(pass(nx,ny)&&!comp[ny*MAP+nx]){comp[ny*MAP+nx]=1;q.push([nx,ny]);}}}
+ return comp;}
+function makeResPlacer(spots){
+ const occupied=new Set(),oreSet=new Set();
+ const counts={tree:0,fruit:0,stone:0,iron:0};
+ for(const n of S.nodes){occupied.add(n.tx+','+n.ty);
+  if(counts[n.type]!==undefined)counts[n.type]++;
+  if(n.type==='stone'||n.type==='iron')oreSet.add(n.tx+','+n.ty);}
+ for(const b of S.buildings||[])for(let dy=0;dy<b.h;dy++)for(let dx=0;dx<b.w;dx++)
+  occupied.add((b.x+dx)+','+(b.y+dy));
+ for(const u of S.units||[])if(u.hp>0)occupied.add(Math.floor(u.x)+','+Math.floor(u.y));
+ const comp=landComponent(spots);
+ const springs=S.springs||[],caves=(S.v2&&S.v2.caves)||[];
+ function nearRoute(x,y){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   const t=S.tiles[y+dy]&&S.tiles[y+dy][x+dx];
+   if(t&&(t.t==='ford'||t.t==='pass'))return true;}return false;}
+ function standSpace(x,y){let n=0,compAdj=false;
+  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+   const nx=x+dx,ny=y+dy;
+   if(nx<1||ny<1||nx>=MAP-1||ny>=MAP-1)continue;
+   const t=S.tiles[ny][nx].t;
+   if(t==='water'||t==='shallow'||t==='deep'||t==='mountain'||t==='waterfall')continue;
+   if(occupied.has(nx+','+ny))continue;
+   n++;if(comp[ny*MAP+nx])compAdj=true;}
+  return{n,compAdj};}
+ function isFree(x,y,opts){opts=opts||{};x=Math.round(x);y=Math.round(y);
+  if(x<2||y<2||x>=MAP-2||y>=MAP-2)return false;
+  const t=S.tiles[y][x].t;
+  if(t==='water'||t==='shallow'||t==='deep'||t==='sand'||t==='ford'||t==='pass'||
+     t==='mountain'||t==='waterfall')return false;
+  if(occupied.has(x+','+y)||nearRoute(x,y))return false;
+  if(pondSpots.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+2.3))return false;
+  if(springs.some(s2=>Math.hypot(s2.x-(x+.5),s2.y-(y+.5))<3.2))return false;
+  if(caves.some(c=>c.state==='open'&&Math.hypot(c.x-(x+.5),c.y-(y+.5))<3.6))return false;
+  const minSpot=opts.minSpot!==undefined?opts.minSpot:9;
+  if(spots.some(sp=>Math.hypot(sp.x-x,sp.y-y)<minSpot))return false;
+  if(opts.oreSpacing){const R=Math.ceil(opts.oreSpacing);
+   for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){
+    if(!dx&&!dy)continue;
+    if(Math.hypot(dx,dy)<opts.oreSpacing&&oreSet.has((x+dx)+','+(y+dy)))return false;}}
+  if(opts.avoidFields&&(S.oreFields||[]).some(f=>Math.hypot(f.x-x,f.y-y)<f.r*1.15))
+   return false;
+  const ss=standSpace(x,y);
+  if(!ss.compAdj)return false;
+  if(ss.n<(opts.minStand!==undefined?opts.minStand:2))return false;
+  return true;}
+ function add(type,x,y,amt,meta){x=Math.round(x);y=Math.round(y);
+  const node={id:S.uid++,type,x:x+.5,y:y+.5,tx:x,ty:y,amt,max:amt,seed:rngFn()*10};
+  if(type==='stone'||type==='iron'){node.oreScale=rnd(.85,1.18);
+   if(meta)Object.assign(node,meta);oreSet.add(x+','+y);}
+  S.nodes.push(node);occupied.add(x+','+y);counts[type]++;
+  return node;}
+ function nearMountain(x,y,r){r=r||2;let n=0;
+  for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+   const t=S.tiles[y+dy]&&S.tiles[y+dy][x+dx];if(t&&t.t==='mountain')n++;}
+  return n;}
+ return{occupied,counts,comp,isFree,add,nearMountain};}
+function generateOres(placer,spots,opts){
+ const targets=opts.targets,added={stone:0,iron:0},created=[];
+ if(!S.oreFields)S.oreFields=[];
+ const amtOf=t=>t==='stone'?300:240;
+ /* 一、初始公平性：每國主城 18 格內至少石3＋鐵3（存活礦） */
+ for(const sp of spots)for(const type of['stone','iron']){
+  const have=()=>S.nodes.filter(n=>n.type===type&&n.amt>0&&
+   Math.hypot(n.x-(sp.x+.5),n.y-(sp.y+.5))<=18).length;
+  for(const relax of[0,1]){
+   let guard=0;
+   while(have()<3&&guard++<700){
+    const a=rnd(0,6.283),d=relax?rnd(9.5,19.5):rnd(10.5,17);
+    const x=Math.round(sp.x+Math.cos(a)*d),y=Math.round(sp.y+Math.sin(a)*d);
+    if(Math.hypot(x-sp.x,y-sp.y)>19.5)continue;
+    if(!placer.isFree(x,y,{minSpot:9,oreSpacing:relax?1.5:2.2,
+        minStand:relax?1:2}))continue;
+    placer.add(type,x,y,amtOf(type),{vein:'home'});added[type]++;}}}
+ /* 二、大型自然礦區（納入預算：先規劃各區礦數，超支等比縮減） */
+ const fc=opts.fieldCounts,plan=[];
+ for(let i=0;i<fc.mixed;i++)plan.push({kind:'mixed',
+  stone:MAP<=128?ri(4,6):ri(6,9),iron:MAP<=128?ri(4,6):ri(6,9)});
+ const pairN=Math.max(fc.stone,fc.iron);
+ for(let i=0;i<pairN;i++){
+  if(i<fc.stone)plan.push({kind:'stone',stone:ri(8,12),iron:ri(2,3)});
+  if(i<fc.iron)plan.push({kind:'iron',iron:ri(8,12),stone:ri(2,3)});}
+ const reserveFrac=opts.topUp?.04:.13;
+ for(const type of['stone','iron']){
+  const reserve=Math.max(3,Math.round(targets[type]*reserveFrac));
+  let avail=targets[type]-placer.counts[type]-reserve;
+  let planned=plan.reduce((a,f)=>a+(f[type]||0),0);
+  if(planned>avail&&planned>0){
+   const k=Math.max(0,avail)/planned;
+   for(const f of plan)f[type]=Math.max(f.kind===type?4:f.kind==='mixed'?3:1,
+     Math.floor((f[type]||0)*k));
+   planned=plan.reduce((a,f)=>a+(f[type]||0),0);
+   let guard=0;
+   while(planned>avail&&guard++<400){ /* 仍超支：先砍副礦/混合，再砍主礦 */
+    let cut=null;
+    for(const f of plan)if(f[type]>1&&f.kind!==type){cut=f;break;}
+    if(!cut)for(const f of plan)if(f[type]>4){cut=f;break;}
+    if(!cut)break;cut[type]--;planned--;}}}
+ const minSpotBase=clamp(MAP*.13,20,52),sepBase=clamp(MAP*.105,15,38);
+ const centers=(S.oreFields||[]).map(f=>({x:f.x,y:f.y}));
+ function pickCenter(kind){
+  for(const relax of[1,.82,.64,.45]){
+   let best=null,bs=-1e18;
+   const landMin=relax===1?.52:relax===.82?.45:relax===.64?.38:.3;
+   for(let a=0;a<700;a++){
+    const x=ri(9,MAP-10),y=ri(9,MAP-10);
+    let minSpot=1e9;
+    for(const sp of spots)minSpot=Math.min(minSpot,Math.hypot(sp.x-x,sp.y-y));
+    if(minSpot<minSpotBase*relax)continue;
+    if(centers.some(c=>Math.hypot(c.x-x,c.y-y)<sepBase*(relax<1?.8:1)))continue;
+    let land=0,tot=0,mount=0,occ=0,compNear=false;
+    for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++){
+     const tx=x+dx,ty=y+dy;
+     if(tx<1||ty<1||tx>=MAP-1||ty>=MAP-1)continue;tot++;
+     const t=S.tiles[ty][tx].t;
+     if(t==='mountain')mount++;
+     else if(t!=='water'&&t!=='shallow'&&t!=='deep'&&t!=='sand'&&
+             t!=='ford'&&t!=='pass'&&t!=='waterfall')land++;
+     if(placer.occupied.has(tx+','+ty))occ++;
+     if(Math.abs(dx)<=3&&Math.abs(dy)<=3&&placer.comp[ty*MAP+tx])compNear=true;}
+    if(!compNear||land/Math.max(1,tot)<landMin)continue;
+    let score=mount*1.7+(land/Math.max(1,tot))*24+
+     Math.min(minSpot,MAP*.34)*.12+rngFn()*16-occ*1.1; /* 避開既有樹木/建築密集處，礦區要有空地 */
+    if(kind==='mixed') /* 中立優先：離各國都遠、偏地圖中央 */
+     score+=minSpot*.14-Math.hypot(x-MAP/2,y-MAP/2)*.05;
+    if(score>bs){bs=score;best={x,y};}}
+   if(best)return best;}
+  return null;}
+ for(const f of plan){
+  if((f.stone||0)+(f.iron||0)<=0)continue;
+  if(placer.counts.stone>=targets.stone&&placer.counts.iron>=targets.iron)break;
+  const c=pickCenter(f.kind);if(!c)continue;
+  const field={id:S.uid++,kind:f.kind,x:c.x+.5,y:c.y+.5,
+   r:f.kind==='mixed'?rnd(6.2,7.4):rnd(5.6,6.8),seed:rngFn()*10,stone:0,iron:0};
+  S.oreFields.push(field);created.push(field);centers.push({x:field.x,y:field.y});
+  const axis=rnd(0,3.142),squash=rnd(.62,.92),ca=Math.cos(axis),sa=Math.sin(axis);
+  const types=[];
+  for(let i=0;i<(f.stone||0);i++)types.push('stone');
+  for(let i=0;i<(f.iron||0);i++)types.push('iron');
+  for(let i=types.length-1;i>0;i--){const j=ri(0,i);
+   [types[i],types[j]]=[types[j],types[i]];}
+  for(const type of types){
+   if(placer.counts[type]>=targets[type])continue;
+   for(let attempt=0;attempt<1000;attempt++){
+    const ang=rnd(0,6.283),rr=Math.sqrt(rngFn())*field.r*(attempt>700?1.5:attempt>350?1.3:1);
+    const ox=Math.cos(ang)*rr,oy=Math.sin(ang)*rr*squash;
+    const x=Math.round(c.x+ox*ca-oy*sa),y=Math.round(c.y+ox*sa+oy*ca);
+    if(!placer.isFree(x,y,{minSpot:12,oreSpacing:attempt>520?1.5:2.2,
+        minStand:attempt>520?1:2}))continue;
+    placer.add(type,x,y,amtOf(type),{vein:f.kind,fieldId:field.id});
+    field[type]++;added[type]++;break;}}}
+ /* 三、一般分散礦點補滿預算（偏山區、少量小簇、不進礦區內部） */
+ for(const type of['stone','iron']){
+  let attempts=0;const maxAttempts=targets[type]*260+4000;
+  while(placer.counts[type]<targets[type]&&attempts++<maxAttempts){
+   const late=attempts>maxAttempts*.72;
+   const cx=ri(3,MAP-4),cy=ri(3,MAP-4);
+   if(!late&&!placer.nearMountain(cx,cy,2)&&rngFn()<(type==='stone'?.55:.7))continue;
+   const cluster=rngFn()<.3?ri(2,3):1;
+   for(let i=0;i<cluster&&placer.counts[type]<targets[type];i++){
+    const x=i===0?cx:Math.round(cx+rnd(-3.6,3.6));
+    const y=i===0?cy:Math.round(cy+rnd(-3.6,3.6));
+    if(!placer.isFree(x,y,{minSpot:9,oreSpacing:late?1.5:2.2,
+        minStand:late?1:2,avoidFields:true}))continue;
+    placer.add(type,x,y,amtOf(type),{vein:'wild'});added[type]++;}}}
+ return{added,fields:created};}
+function generateTrees(placer,spots,target){ /* v4.0 森林 +30%：成簇自然分布 */
+ let added=0,attempts=0;
+ while(placer.counts.tree<target&&attempts++<target*4){
+  const cx=ri(3,MAP-4),cy=ri(3,MAP-4);
+  if(spots.some(sp=>Math.hypot(sp.x-cx,sp.y-cy)<11))continue;
+  if((S.oreFields||[]).some(f=>Math.hypot(f.x-cx,f.y-cy)<f.r+2))continue;
+  if(S.tiles[cy][cx].t!=='forest'&&rngFn()<.62)continue;
+  const axis=rnd(0,3.142),ca=Math.cos(axis),sa=Math.sin(axis),n=ri(7,15);
+  for(let i=0;i<n&&placer.counts.tree<target;i++){
+   const ox=(rnd(-1,1)+rnd(-1,1))*2.7,oy=(rnd(-1,1)+rnd(-1,1))*2.1;
+   const x=Math.round(cx+ox*ca-oy*sa),y=Math.round(cy+ox*sa+oy*ca);
+   if(!placer.isFree(x,y,{minSpot:9,minStand:2,avoidFields:true}))continue;
+   placer.add('tree',x,y,ri(120,200));added++;}}
+ attempts=0; /* 保底補滿（放寬森林偏好與站位） */
+ while(placer.counts.tree<target&&attempts++<target*40){
+  const x=ri(3,MAP-4),y=ri(3,MAP-4);
+  if(!placer.isFree(x,y,{minSpot:9,minStand:1,avoidFields:true}))continue;
+  placer.add('tree',x,y,ri(120,200));added++;}
+ return added;}
+function topUpMapResOnce(){ /* 舊存檔一次性補礦+補樹，oreV 標記防重複 */
+ if(!S||(S.oreV||0)>=ORE_V)return null;
+ const ths=(S.buildings||[]).filter(b=>b.type==='townhall'&&b.hp>0)
+  .map(b=>({x:b.x+1,y:b.y+1}));
+ const spots=ths.length?ths:Object.values(kingdomSpotsCache||kingdomSpots());
+ if(!S.oreFields)S.oreFields=[];
+ const placer=makeResPlacer(spots),before={...placer.counts};
+ const ore=generateOres(placer,spots,{targets:oreTargets(),
+  fieldCounts:oreTopUpFieldCounts(),topUp:true});
+ generateTrees(placer,spots,treeTarget());
+ S.oreV=ORE_V;
+ const res={stone:placer.counts.stone-before.stone,
+  iron:placer.counts.iron-before.iron,tree:placer.counts.tree-before.tree,
+  fields:ore.fields.length};
+ S.lastResTopUp=res;return res;}
+function oreInfo(){
+ const counts={tree:0,fruit:0,stone:0,iron:0};
+ for(const n of S.nodes)if(counts[n.type]!==undefined)counts[n.type]++;
+ const spots=Object.values(kingdomSpotsCache||{});
+ return{version:ORE_V,oreV:S.oreV||0,targets:oreTargets(),treeTarget:treeTarget(),
+  counts,fields:(S.oreFields||[]).map(f=>({...f})),
+  home:spots.map(sp=>({x:sp.x,y:sp.y,
+   stone:S.nodes.filter(n=>n.type==='stone'&&n.amt>0&&
+    Math.hypot(n.x-(sp.x+.5),n.y-(sp.y+.5))<=18).length,
+   iron:S.nodes.filter(n=>n.type==='iron'&&n.amt>0&&
+    Math.hypot(n.x-(sp.x+.5),n.y-(sp.y+.5))<=18).length}))};}
 function placeNodes(spots){
- const occupied=new Set(),spotList=Object.values(spots);
- const scale=clamp((MAP/256)*(MAP/256),.35,2.4);
- function freeTile(x,y,minD){if(x<2||y<2||x>=MAP-2||y>=MAP-2)return false;
-   const t=S.tiles[y][x].t;
-   if(t==='water'||t==='shallow'||t==='deep'||t==='sand'||t==='ford'||t==='mountain'||t==='waterfall')return false;
-   if(occupied.has(x+','+y))return false;
-   if(pondSpots.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+2.3))return false; // 漁塘與釣魚岸不放資源點
-   return spotList.every(sp=>Math.hypot(sp.x-x,sp.y-y)>=(minD||9));}
- function addNodeAt(type,x,y,amt,minD){x=Math.round(x);y=Math.round(y);
-   if(!freeTile(x,y,minD))return false;occupied.add(x+','+y);
-   S.nodes.push({id:S.uid++,type,x:x+.5,y:y+.5,tx:x,ty:y,amt,max:amt,seed:rngFn()*10});return true;}
- const count=type=>S.nodes.filter(n=>n.type===type).length;
- // 每個王國周邊保證資源：樹林、果樹、石礦、鐵礦（中立探索區另有大量資源）
+ S.oreFields=[];
+ const spotList=Object.values(spots);
+ const placer=makeResPlacer(spotList);
+ const scale=oreScale();
+ // v4.0 礦脈先行：初始保證＋大型礦區＋分散礦點（石+25%/鐵+35%）
+ generateOres(placer,spotList,{targets:oreTargets(),fieldCounts:oreFieldCounts()});
+ // 每個王國周邊保證資源：樹林、果樹（避開礦區內部，保留採集空間）
  for(const sp of spotList){
    for(const[ox,oy]of[[-14,-10],[14,-12],[-13,12],[13,11]])
-     for(let i=0;i<12;i++)addNodeAt('tree',sp.x+ox+ri(-4,4),sp.y+oy+ri(-3,3),ri(120,200));
-   for(let i=0;i<3;i++){const a=rnd(0,6.28),d=rnd(11,15);
-     addNodeAt('fruit',sp.x+Math.cos(a)*d,sp.y+Math.sin(a)*d,160);}
-   for(let i=0;i<2;i++){const a=rnd(0,6.28),d=rnd(12,16);
-     addNodeAt('stone',sp.x+Math.cos(a)*d,sp.y+Math.sin(a)*d,300);}
-   const a=rnd(0,6.28);addNodeAt('iron',sp.x+Math.cos(a)*16,sp.y+Math.sin(a)*16,240);
+     for(let i=0;i<12;i++){
+       const x=sp.x+ox+ri(-4,4),y=sp.y+oy+ri(-3,3);
+       if(placer.isFree(x,y,{minSpot:9,minStand:1,avoidFields:true}))
+         placer.add('tree',x,y,ri(120,200));}
+   let placedFruit=0,guard=0;
+   while(placedFruit<3&&guard++<60){
+     const a=rnd(0,6.28),d=rnd(11,15);
+     const x=Math.round(sp.x+Math.cos(a)*d),y=Math.round(sp.y+Math.sin(a)*d);
+     if(placer.isFree(x,y,{minSpot:9,minStand:1,avoidFields:true})){
+       placer.add('fruit',x,y,160);placedFruit++;}}
  }
- // 森林：樹木叢集（優先森林地形）
- const treeTarget=Math.round(1050*scale);let attempts=0;
- while(count('tree')<treeTarget&&attempts++<treeTarget*3){
-   const cx=ri(3,MAP-4),cy=ri(3,MAP-4);
-   if(S.tiles[cy][cx].t!=='forest'&&rngFn()<.65)continue;
-   const n=ri(8,16);
-   for(let i=0;i<n;i++)addNodeAt('tree',cx+ri(-4,4),cy+ri(-3,3),ri(120,200));}
- const fruitTarget=Math.round(85*scale);attempts=0;
- while(count('fruit')<fruitTarget&&attempts++<fruitTarget*30)
-   addNodeAt('fruit',ri(3,MAP-4),ri(3,MAP-4),160);
- // 礦區：石礦/鐵礦集中山區周邊
- function nearMountain(x,y){for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
-   const t=S.tiles[y+dy]&&S.tiles[y+dy][x+dx];if(t&&t.t==='mountain')return true;}return false;}
- const stoneTarget=Math.round(155*scale);attempts=0;
- while(count('stone')<stoneTarget&&attempts++<stoneTarget*40){
+ // v4.0 森林 +30%：成簇分布，避開礦區/主城空地/道路
+ generateTrees(placer,spotList,treeTarget());
+ const fruitTarget=Math.round(85*scale);let attempts=0;
+ while(placer.counts.fruit<fruitTarget&&attempts++<fruitTarget*60){
    const x=ri(3,MAP-4),y=ri(3,MAP-4);
-   if(!nearMountain(x,y)&&rngFn()<.6)continue;
-   addNodeAt('stone',x,y,300);}
- const ironTarget=Math.round(68*scale);attempts=0;
- while(count('iron')<ironTarget&&attempts++<ironTarget*60){
-   const x=ri(3,MAP-4),y=ri(3,MAP-4);
-   if(!nearMountain(x,y)&&rngFn()<.75)continue;
-   addNodeAt('iron',x,y,240);}
+   if(placer.isFree(x,y,{minSpot:9,minStand:1,avoidFields:true}))
+     placer.add('fruit',x,y,160);}
 }
 function setupKingdoms(spots){
  const p=spots.player;
@@ -1942,7 +2178,7 @@ function newGame(mode,mapSize,seed,difficulty){
     waveT:DIFFICULTY[diffKey].first+i*60,
     atkState:'develop',warnT:0,restT:0,invadeT:0,launchT:-1e9,nextInterval:0,warnDir:'',
     alive:true,declared:false,buildT:18+i*9,trainT:6+i*4,aiT:i*.37})),
-  animals:[],carcasses:[],fish:[],boats:[],springs:[],selBoat:null,tech:{hunter:false},researching:null,peaceT:PEACE_SECONDS,playT:0,peaceWarned:false,ecoT:5,
+  animals:[],carcasses:[],fish:[],boats:[],springs:[],oreV:ORE_V,oreFields:[],selBoat:null,tech:{hunter:false},researching:null,peaceT:PEACE_SECONDS,playT:0,peaceWarned:false,ecoT:5,
   eventT:75,disaster:null,over:null,uid:1,popCapBase:15,nameIdx:0,eraUpgrading:0,v2:defaultV2()};
  habitatPools=null;collapsing.length=0;encTilesCache=null;encTilesKey='';
  rngFn=mulberry32(seedVal); // 種子生成：地形/資源點/初始單位/野生動物分布皆由種子決定
@@ -2365,7 +2601,7 @@ function placeSprings(spots){ // 野外治癒泉：避開各國主城安全區�
   if(isWaterType(t)||t==='mountain'||t==='waterfall'||t==='ford')continue;
   if(ths.some(s2=>Math.hypot(x-s2.x,y-s2.y)<MAP*.14))continue;
   if(S.springs.some(s2=>Math.hypot(x-s2.x,y-s2.y)<MAP*.15))continue;
-  if(S.nodes.some(n=>Math.abs(n.x-x)<1.7&&Math.abs(n.y-y)<1.7))continue;
+  if(S.nodes.some(n=>Math.hypot(n.x-x,n.y-y)<3.2))continue; // v4.0 礦點/樹木不阻塞治癒泉
   if(S.buildings.some(b=>Math.abs(b.x+b.w/2-x)<2.2&&Math.abs(b.y+b.h/2-y)<2.2))continue;
   S.springs.push({id:S.uid++,x,y});}
  return S.springs;}
@@ -3703,7 +3939,7 @@ function kingdomThink(k){
  const vills=kingdomUnits(k,'villager');
  const unbuilt=mineB.find(b=>b.built<1&&b.hp>0);
  const ratios=pers==='red'?{wood:.23,food:.2,farm:.18,stone:.14,iron:.16,fisher:.09}
-   :pers==='purple'?{research:.27,wood:.18,food:.18,farm:.13,stone:.13,fisher:.11}
+   :pers==='purple'?{research:.22,wood:.18,food:.18,farm:.13,stone:.13,iron:.07,fisher:.09} /* v4.0 紫晶也派鐵礦工採大型礦區 */
    :{farm:.26,food:.22,wood:.18,stone:.11,iron:.1,fisher:.13};
  const jobCounts={};for(const u of vills)jobCounts[u.job]=(jobCounts[u.job]||0)+1;
  let builderAssigned=(jobCounts.build||0)>0;
@@ -6462,6 +6698,29 @@ function drawTile(x,y,tile,time){
    ctx.drawImage(rock,sx-6*z-rw/2,sy+9*z-rh,rw,rh);}
   return;
  }
+ /* v4.0 礦區地表：裸露泥地＋碎石（石礦區灰白、鐵礦區紅褐礦屑），不畫在道路/沙灘 */
+ if(S.oreFields&&S.oreFields.length&&cls!=='sand'&&tile.t!=='pass'){
+  for(const f of S.oreFields){
+   const fd=Math.hypot(x+.5-f.x,y+.5-f.y);if(fd>f.r+1.2)continue;
+   const edge=clamp(1-(fd-f.r*.55)/(f.r*.65),0,1),hh=natHash(x,y,71);
+   if(edge<=0||hh>edge*.92)continue;
+   const col=f.kind==='iron'?'rgba(122,78,58,':f.kind==='mixed'?
+     'rgba(128,96,72,':'rgba(150,142,126,';
+   ctx.fillStyle=col+(.16+.3*edge)+')';
+   ctx.beginPath();
+   ctx.ellipse(sx+(hh-.5)*w*.3,sy+(natHash(x,y,72)-.5)*h*.3,
+     w*(.34+.2*hh),h*(.34+.2*hh),hh*3,0,7);ctx.fill();
+   if(detail>0&&hh<.55){const peb=natPebbleSpr(season),
+     pw=(24+hh*16)*z,ph=pw*peb.height/peb.width;
+     ctx.globalAlpha=.75;
+     ctx.drawImage(peb,sx+(hh-.5)*w*.44-pw/2,sy+4*z-ph,pw,ph);
+     ctx.globalAlpha=1;}
+   if(f.kind!=='stone'&&detail>0&&hh>.45){
+     ctx.fillStyle='rgba(168,84,52,.55)';
+     ctx.beginPath();
+     ctx.ellipse(sx+(natHash(x,y,73)-.5)*w*.5,sy+(natHash(x,y,74)-.5)*h*.36,
+       4.5*z,2*z,hh*2,0,7);ctx.fill();}
+   break;}}
  /* 裝飾層：高草/野花/碎石/灌木/蘑菇/蘆葦（確定性分布、視野外不繪製） */
  if(detail>0&&z>.62){
   const h1=natHash(x,y,11),h2=natHash(x,y,12),h3=natHash(x,y,13);
@@ -7383,7 +7642,7 @@ function drawNode(n,time){
   if(n.amt<=0&&n.type!=='fruit')return;
   const col=n.type==='tree'||n.type==='fruit'
    ?(season===3?'#b8d0c8':season===2?'#c98a3a':h1<.24?'#2f6b34':'#3e7d34')
-   :n.type==='iron'?'#8a6a5e':'#9aa0a6';
+   :n.type==='iron'?'#96604c':'#a8adb2'; /* v4.0 鐵礦紅褐/石礦灰白 */
   ctx.fillStyle='rgba(40,60,30,.2)';
   ctx.beginPath();ctx.ellipse(p.x,p.y,13*z,5*z,0,0,7);ctx.fill();
   ctx.fillStyle=col;
@@ -7448,9 +7707,14 @@ function drawNode(n,time){
   }
   const scale=.68+.32*frac;
   const isIron=n.type==='iron';
-  const hgt=(isIron?50:44)*z*scale*(0.9+h2*.25);
+  const hgt=(isIron?50:44)*z*scale*(0.9+h2*.25)*(n.oreScale||1); /* v4.0 大小隨機 */
   ctx.fillStyle='rgba(40,50,36,.26)';
   ctx.beginPath();ctx.ellipse(p.x+2*z,p.y+2*z,hgt*.46,hgt*.15,0,0,7);ctx.fill();
+   if(n.vein&&n.vein!=='home'){ /* v4.0 礦區內礦點基部碎石/礦屑 */
+    natDrawSpr(natPebbleSpr(season),p.x-hgt*.34,p.y+4*z,hgt*.3,0);
+    natDrawSpr(natPebbleSpr(season),p.x+hgt*.38,p.y+4*z,hgt*.24,0);
+    if(isIron){ctx.fillStyle='rgba(168,84,52,.7)';
+     ctx.beginPath();ctx.ellipse(p.x+hgt*.2,p.y+2*z,5*z,2.2*z,.4,0,7);ctx.fill();}}
   if(!isIron){ /* 石礦：主岩+側岩簇（與裝飾碎石明顯區分） */
    natDrawSpr(natRockSpr(season,variant===1?1:2),p.x+17*z*scale,p.y+4*z,hgt*.58,0);
    natDrawSpr(natRockSpr(season,variant),p.x-4*z,p.y+4*z,hgt,hitShake*.4);
@@ -8526,7 +8790,7 @@ function decodeExplored(str){const bin=atob(str),arr=new Uint8Array(MAP*MAP);
 function saveGame(auto){
  if(!S||S.over)return;
  if(caveBattle)saveCaveProgress(caveBattle);
- try{const data={v:3,terrainV:2,fishV:3,v2:S.v2||defaultV2(),mapSize:MAP,mode:S.mode,difficulty:S.difficulty,globalCdT:S.globalCdT||0,lastLaunchT:S.lastLaunchT,showTerritory:S.showTerritory!==false,seed:S.seed,tick:Math.floor(S.tick||0),player:S.player,commandLog:(S.commandLog||[]).slice(-500),res:S.res,era:S.era,time:S.time,day:S.day,
+ try{const data={v:3,terrainV:2,fishV:3,oreV:S.oreV||0,oreFields:S.oreFields||[],v2:S.v2||defaultV2(),mapSize:MAP,mode:S.mode,difficulty:S.difficulty,globalCdT:S.globalCdT||0,lastLaunchT:S.lastLaunchT,showTerritory:S.showTerritory!==false,seed:S.seed,tick:Math.floor(S.tick||0),player:S.player,commandLog:(S.commandLog||[]).slice(-500),res:S.res,era:S.era,time:S.time,day:S.day,
    season:S.season,weather:S.weather,temp:S.temp,tiles:encodeTiles(),nodes:S.nodes,
    buildings:S.buildings.map(b=>({...b,queue:b.queue,burnSrc:null})),
    units:S.units.filter(u=>u.hp>0).map(u=>({...u,inCave:false,path:[],target:null,lastAttacker:null,resume:null,counterTarget:null,attackMove:false,retreating:false,
@@ -8594,6 +8858,7 @@ function normalizeLoaded(){
    b.combatT=0;b.deadFlag=false;b.queue=b.queue||[];
    if(b.ownerUid===undefined)b.ownerUid=KINGDOM_UID[b.owner]||0;}
  for(const n of S.nodes)n.depleted=n.amt<=0;
+ if(!S.oreFields)S.oreFields=[];
  for(const u of S.units){
    const frac=u.maxhp?clamp(u.hp/u.maxhp,0,1):1;
    u.path=[];u.target=null;u.lastAttacker=null;u.resume=null;u.counterTarget=null;u.counterT=0;u.attackMove=false;u.retreating=false;u.state='idle';u.dead=0;u.deadFlag=false;
@@ -8657,7 +8922,7 @@ function loadGame(){
  try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;
   encTilesCache=null;encTilesKey=''; // 載入舊地形後地形編碼快取失效，避免存檔寫回新地圖
   const d=JSON.parse(raw);
-  let fishTopUp=null;const convertedPeaceful=d.difficulty==='peaceful'; // v3.4 舊存檔和平經營→普通
+  let fishTopUp=null,resTopUp=null;const convertedPeaceful=d.difficulty==='peaceful'; // v3.4 舊存檔和平經營→普通
   if(d.v>=2){ // v2 舊存檔與 v3（V2.0 領主/洞穴）共用遷移路徑
     MAP=d.mapSize||256;chosenMapSize=MAP;
     newGame(d.mode||'conquest',MAP,d.seed);
@@ -8668,13 +8933,13 @@ function loadGame(){
       weather:d.weather,temp:d.temp,tiles:decodeTiles(d.tiles),nodes:d.nodes,
       buildings:d.buildings,units:d.units,animals:d.animals||[],carcasses:d.carcasses||[],
       fish:d.fish||null,boats:d.boats||[],springs:d.springs||null,
-      kingdoms:d.kingdoms,tech:d.tech||{hunter:false},researching:d.researching||null,peaceT:d.peaceT!==undefined?d.peaceT:0,
+      kingdoms:d.kingdoms,oreV:d.oreV||0,oreFields:d.oreFields||[],tech:d.tech||{hunter:false},researching:d.researching||null,peaceT:d.peaceT!==undefined?d.peaceT:0,
       playT:d.playT||0,peaceWarned:!!d.peaceWarned,quest:d.quest,stats:d.stats,
       uid:d.uid,nameIdx:d.nameIdx,events:d.events||[],seed:d.seed!==undefined?d.seed:S.seed,
       tick:d.tick||0,player:d.player||S.player,commandLog:d.commandLog||[],v2:d.v2||defaultV2()}); // 舊存檔無 v2 時補預設，不重置進度
     kingdomSpotsCache=kingdomSpots();habitatPools=null;
     if(!S.fish)spawnFishSchools();else fishTopUp=topUpFishSchools(); // 舊存檔保留原地形，魚群補增至 v3.3 新數量（含深海大魚）
-    normalizeLoaded();v2Normalize();rebuildGrids();terrSig='';rebuildTerritory(true);syncTerritoryBtn();syncDiffButtons();
+    normalizeLoaded();v2Normalize();resTopUp=topUpMapResOnce();rebuildGrids();terrSig='';rebuildTerritory(true);syncTerritoryBtn();syncDiffButtons();
     {const wk=S.kingdoms.find(k=>k.alive&&k.atkState==='warn');
      const ik=S.kingdoms.find(k=>k.alive&&k.atkState==='invade');
      if(wk)showWarBanner(wk,'warn',wk.warnT);else if(ik)showWarBanner(ik,'invade',0);else hideWarBanner();}
@@ -8689,7 +8954,7 @@ function loadGame(){
       weather:d.weather,temp:d.temp,tiles:d.tiles,nodes:d.nodes,buildings:d.buildings,
       units:d.units,quest:d.quest,stats:Object.assign({hunted:0},d.stats),
       uid:d.uid,nameIdx:d.nameIdx,events:d.events||[]});
-    S.animals=[];S.carcasses=[];S.fish=null;S.boats=[];S.tech={hunter:false};S.researching=null;
+    S.animals=[];S.carcasses=[];S.fish=null;S.boats=[];S.tech={hunter:false};S.researching=null;S.oreV=0;S.oreFields=[];
     S.peaceT=S.era>=1?0:PEACE_SECONDS;if(S.era>=1)S.playT=PEACE_SECONDS; // 舊存檔已過保護期，不因遷移重置 20 分鐘
     S.kingdoms.forEach(k=>{
       if(k.id==='red'&&d.enemy){k.wave=d.enemy.wave||0;k.waveT=Math.max(60,d.enemy.waveT||150);
@@ -8697,7 +8962,7 @@ function loadGame(){
       else if(k.id!=='red')k.alive=false;});
     kingdomSpotsCache=kingdomSpots();habitatPools=null;
     spawnFishSchools();
-    normalizeLoaded();v2Normalize();rebuildGrids();spawnAnimalsInitial();
+    normalizeLoaded();v2Normalize();resTopUp=topUpMapResOnce();rebuildGrids();spawnAnimalsInitial();
     terrSig='';rebuildTerritory(true);syncTerritoryBtn();syncDiffButtons();hideWarBanner();clearWallAlerts();
     initFog();updateFog();rebuildSpatial();
     logEvent('📂 舊存檔已遷移到 V1.1（野生動物與迷霧已加入）');
@@ -8712,6 +8977,9 @@ function loadGame(){
   if(fishTopUp&&fishTopUp.added>0){ // v3.3 舊存檔魚群補增明示
   logEvent('🐋 v3.3 海洋漁業：舊存檔魚群已補增 +'+fishTopUp.addedNormal+' 群普通魚'+(fishTopUp.addedBig?'、+'+fishTopUp.addedBig+' 群深海大魚（鮪魚/旗魚）':'（原地形無外海深水，未生成深海大魚）')+'，目前普通 '+fishTopUp.normal+' 群／大魚 '+fishTopUp.big+' 群。');
   setTimeout(()=>toast('🐋 v3.3 海洋漁業：魚群已補增（普通 '+fishTopUp.normal+' 群'+(fishTopUp.big?'＋深海大魚 '+fishTopUp.big+' 群':'')+'），海岸蓋漁夫小屋派漁船出海捕大魚'),1600);}
+ if(resTopUp&&(resTopUp.stone+resTopUp.iron+resTopUp.tree)>0){ // v4.0 舊存檔一次性補礦補樹
+   logEvent('⛏️ v4.0 礦脈森林：舊存檔已一次性補入石礦 +'+resTopUp.stone+'、鐵礦 +'+resTopUp.iron+'、樹木 +'+resTopUp.tree+(resTopUp.fields?'，新增大型礦區 '+resTopUp.fields+' 處':'')+'；已標記，之後讀檔不會重複增加。');
+   setTimeout(()=>toast('⛏️ v4.0：礦產與森林已補齊（石 +'+resTopUp.stone+'／鐵 +'+resTopUp.iron+'／樹 +'+resTopUp.tree+'），大型礦區等你探索'),1800);}
  if(!d.terrainV){ // 更新前存檔：明示保留原地形，新海洋/漁塘只套用新王國
    logEvent('📂 這是更新前的存檔：保留原地形繼續玩；海洋與主城旁漁塘的新地形只會出現在「開始新王國」的新地圖。');
    setTimeout(()=>toast('📂 更新前存檔保留原地形；要看海洋與主城旁漁塘，請「開始新王國」'),700);}
@@ -10562,7 +10830,7 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'3.9',get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'4.0',get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
@@ -10606,6 +10874,8 @@ window.MengyaGame={version:'3.9',get S(){return S;},get MAP(){return MAP;},
  get uiSheet(){return uiSheet;},get buildCat(){return buildCat;},
  set buildCat(v){buildCat=v;},get immersive(){return immersive;},
  get ctxExpanded(){return ctxExpanded;},
+ /* v4.0 礦脈與森林 */
+ oreTargets,treeTarget,oreFieldCounts,topUpMapResOnce,oreInfo,
  /* V3.2 村莊生命感 */
  envFx:{get on(){return ENVFX.on;},toggle:envFxToggle,counts:()=>({smoke:ENVFX.smoke.length,sparks:ENVFX.sparks.length,leaves:ENVFX.leaves.length,flies:ENVFX.flies.length,birds:ENVFX.birds.length,snow:ENVFX.snow.length}),sample:()=>ENVFX.smoke.slice(0,8).map(p=>({t:+p.t.toFixed(2),life:+p.life.toFixed(2),r:+p.r.toFixed(1),h:+p.h.toFixed(1),a0:+p.a0.toFixed(2)}))}};
 requestAnimationFrame(loop);
