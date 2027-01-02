@@ -29,9 +29,14 @@ button.on{background:linear-gradient(180deg,#ffd98a,#f2b84b);border-color:#a86f1
 #events{margin-top:6px;border-top:1px dashed #c9a86a;padding-top:5px;max-height:118px;overflow:hidden;color:#5d4526}
 #events div{margin:2px 0}
 #warn{display:none;margin-top:6px;background:#fbe3d5;border:1px solid #c25e3a;color:#8a2f16;border-radius:8px;padding:5px 7px;font-weight:700}
-#warWarn{display:none;position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:39;width:min(580px,calc(var(--effW,100vw)*0.94));background:#fff6e0f5;border:2.5px solid #c0392b;color:#4a2410;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14.5px;line-height:1.5;text-align:center;box-shadow:0 6px 20px rgba(40,10,0,.45);pointer-events:none}
-#warWarn .kDot{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #fff6e0;box-shadow:0 0 0 1.5px #8a6238;vertical-align:-1px;margin-right:5px}
+/* v5.7 敵軍預警/進攻通知：大通知只顯示 15 秒自動收起（或點 ✕ 立即收起），
+   收起後只留上方小圖示（預警顯示倒數、進攻顯示進攻中），點小圖示可再展開 15 秒，
+   不再整場擋住面板；大通知本體不擋地圖觸控，只有 ✕ 可點 */
+#warWarn{display:none;position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:39;width:min(580px,calc(var(--effW,100vw)*0.94));background:#fff6e0f5;border:2.5px solid #c0392b;color:#4a2410;border-radius:12px;padding:8px 56px 8px 14px;font-weight:800;font-size:14.5px;line-height:1.5;text-align:center;box-shadow:0 6px 20px rgba(40,10,0,.45);pointer-events:none}
+#warWarn .kDot,#warWarnMini .kDot{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #fff6e0;box-shadow:0 0 0 1.5px #8a6238;vertical-align:-1px;margin-right:5px}
 #warWarn small{display:block;font-weight:700;color:#7a4a1f;font-size:12.5px}
+#warWarnClose{position:absolute;top:5px;right:5px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:17px;line-height:1;pointer-events:auto;touch-action:manipulation}
+#warWarnMini{display:none;position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:39;align-items:center;gap:2px;min-width:44px;min-height:44px;padding:6px 16px;border-radius:999px;background:#fff6e0f5;border:2.5px solid #c0392b;color:#4a2410;font-weight:900;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 4px 14px rgba(40,10,0,.4);touch-action:manipulation}
 /* v2.7 城牆受擊警示：可點擊定位（真敵方單位實際造成傷害才出現） */
 #wallAlert{display:none;position:fixed;left:50%;top:140px;transform:translateX(-50%);z-index:40;width:min(580px,calc(var(--effW,100vw)*0.94));min-height:48px;background:#fde8e0f5;border:2.5px solid #c0392b;color:#6b1a0d;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14.5px;line-height:1.45;text-align:center;box-shadow:0 6px 20px rgba(120,20,0,.5);cursor:pointer;animation:wallAlertPulse 1s ease-in-out infinite alternate}
 #wallAlert small{display:block;font-weight:700;color:#8a4a2f;font-size:12.5px}
@@ -135,7 +140,13 @@ body.caveMode #skillAimBar{top:calc(118px + env(safe-area-inset-top,0px))}
 #coverHelpBtn{margin:2px auto 0;padding:7px 22px;font-size:14px}
 .help{display:none;text-align:left;font-size:13px;line-height:1.65;background:#fff6e0;border:1px solid #c9a86a;border-radius:10px;padding:10px 14px;margin-top:12px}
 .help.show{display:block}
-#idleBtn{position:fixed;left:6px;bottom:calc(var(--bottomH,84px) + 62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15}
+/* v5.8 閒置村民小圖示：只顯示人數徽章＋全選，不占大面板；點圖示逐位定位 */
+#idleBtn{position:fixed;left:6px;bottom:calc(var(--bottomH,84px) + 62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;display:none;align-items:center;gap:5px;min-height:48px;padding:4px 6px 4px 10px;border-radius:24px;font-size:15px;font-weight:900}
+#idleBtn .idleCnt{background:#c0392b;color:#fff;border:2px solid #fff6e0;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 5px;box-sizing:border-box}
+#idleAllBtn{min-height:40px;padding:2px 9px;border-radius:18px;font-size:12.5px;font-weight:900;background:linear-gradient(180deg,#8fd18f,#57a85a);border-color:#3f7d3a;color:#173d1a}
+body.minimalUI #idleBtn{left:calc(6px + env(safe-area-inset-left,0px));bottom:auto;top:calc(var(--topH,92px) + 6px)}
+body.landscapePhone.minimalUI #idleBtn{top:calc(56px + env(safe-area-inset-top,0px))}
+body.immersive #idleBtn{display:none!important}
 #autoBtn{position:fixed;left:6px;bottom:calc(var(--bottomH,84px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15}
 #menuBtns{position:fixed;right:6px;top:58px;z-index:26;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 #menuBtns button{min-height:34px;padding:4px 9px;font-size:12.5px;transition:transform .28s ease,opacity .22s ease,visibility 0s}
@@ -186,7 +197,8 @@ body.compactUI #mmToggle{display:block;position:absolute;top:-14px;right:-8px;mi
 body.compactUI #minimapWrap.collapsed #minimap,body.compactUI #minimapWrap.collapsed #zoomRow,body.compactUI #minimapWrap.collapsed #mmBtnRow,body.compactUI #minimapWrap.collapsed #mmLegend{display:none}
 body.compactUI #zoomRow button{min-width:44px;min-height:44px}
 body.compactUI #mmBtnRow button{font-size:11px;min-height:44px;padding:2px 2px}
-body.compactUI #warWarn{top:122px;font-size:13.5px;padding:7px 10px}
+body.compactUI #warWarn{top:122px;font-size:13.5px;padding:7px 56px 7px 10px}
+body.compactUI #warWarnMini{top:122px;font-size:13.5px}
 body.compactUI #bottom{max-height:calc(var(--effH,100dvh)*0.46);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.compactUI #selInfo{font-size:11px;line-height:1.35;max-height:46px;overflow:hidden;padding-right:58px}
 body.compactUI #selInfo .hint{display:none}
@@ -198,7 +210,7 @@ body.compactUI #actions{overflow-y:auto;min-height:0;align-content:start;-webkit
 body.compactUI .act{min-height:50px}
 body.compactUI #queueBox{max-height:96px;overflow-y:auto}
 body.compactUI #idleBtn,body.compactUI #autoBtn{font-size:11.5px;min-height:44px;padding:4px 10px;max-width:calc(var(--effW,100vw)*0.48)}
-body.compactUI #idleBtn{bottom:calc(var(--bottomH,84px) + 64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.compactUI:not(.minimalUI) #idleBtn{bottom:calc(var(--bottomH,84px) + 64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.compactUI #autoBtn{bottom:calc(var(--bottomH,84px) + 14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.compactUI #menuBtns button{min-height:44px}
 body.compactUI #zoomLabel{min-width:34px;font-size:10.5px}
@@ -412,7 +424,8 @@ body.landscapePhone .act small{font-size:9px;white-space:normal;line-height:1.15
 body.landscapePhone #queueBox{flex:none;min-width:0;width:100%;align-self:stretch;max-height:110px;overflow-y:auto}
 body.landscapePhone #quickBar{right:calc(6px + env(safe-area-inset-right,0px));bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-direction:row}
 body.landscapePhone #toast{top:calc(58px + env(safe-area-inset-top,0px));max-width:calc(var(--effW,100vw)*0.52)}
-body.landscapePhone #warWarn{top:calc(58px + env(safe-area-inset-top,0px));width:min(460px,calc(var(--effW,100vw)*0.5));font-size:13px;padding:6px 10px}
+body.landscapePhone #warWarn{top:calc(58px + env(safe-area-inset-top,0px));width:min(460px,calc(var(--effW,100vw)*0.5));font-size:13px;padding:6px 56px 6px 10px}
+body.landscapePhone #warWarnMini{top:calc(58px + env(safe-area-inset-top,0px));font-size:13px}
 body.landscapePhone #overlay{padding:8px}
 body.landscapePhone .card{max-width:min(780px,calc(var(--effW,100vw)*0.97));max-height:calc(var(--effH,100dvh)*0.96);padding:10px 16px 12px}
 body.landscapePhone .card h1{font-size:24px}
@@ -465,8 +478,8 @@ body.caveMode #sideRail{display:none!important}
 #mainDock,#immersiveBtn{display:none}
 #leftClose{display:none}
 body.minimalUI #menuBtns,body.minimalUI #quickBar,body.minimalUI #armyChip,
-body.minimalUI #sideRail,body.minimalUI #lordHud,body.minimalUI #idleBtn,
-body.minimalUI #autoBtn{display:none!important}
+body.minimalUI #sideRail,body.minimalUI #lordHud,
+body.minimalUI #autoBtn{display:none!important} /* v5.8 閒置小圖示手機版常駐顯示 */
 body.caveMode #mainDock,body.caveMode #immersiveBtn{display:none!important}
 /* 上方精簡資源列：直向兩列（季節/人口/時代/速度＋七資源），橫向一列 */
 body.minimalUI #topbar{top:calc(4px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px));right:calc(6px + env(safe-area-inset-right,0px));padding:3px 6px;gap:3px 4px;flex-wrap:wrap;overflow:visible;align-items:center}
@@ -482,6 +495,8 @@ body.minimalUI #toast{top:calc(var(--topH,92px) + 6px);left:calc(50% - 30px);max
 body.landscapePhone.minimalUI #toast{top:calc(56px + env(safe-area-inset-top,0px));left:36%;max-width:calc(var(--effW,100vw)*0.52)}
 body.minimalUI #warWarn{top:calc(var(--topH,92px) + 6px)}
 body.landscapePhone.minimalUI #warWarn{top:calc(56px + env(safe-area-inset-top,0px))}
+body.minimalUI #warWarnMini{top:calc(var(--topH,92px) + 6px)}
+body.landscapePhone.minimalUI #warWarnMini{top:calc(56px + env(safe-area-inset-top,0px))}
 /* 四入口 Dock：直向底部橫排、橫向右側直排，按鈕 >=54px、間距 8px */
 body.minimalUI #mainDock{position:fixed;z-index:29;display:flex;gap:8px;pointer-events:none}
 body.minimalUI #mainDock button{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15;padding:2px 2px}
@@ -585,10 +600,10 @@ button.on{background:linear-gradient(180deg,#ffe0a0,#f2b84b);border-color:var(--
 #armyCommandBar{display:none;position:fixed;z-index:30;align-items:stretch;gap:6px;padding:5px;
  pointer-events:auto;touch-action:manipulation}
 #armyCommandBar .armyCount{display:flex;flex-direction:column;align-items:center;justify-content:center;
- min-width:58px;padding:2px 6px;border-radius:10px;background:rgba(61,40,18,.88);color:#ffe9a8;
+ min-width:50px;padding:2px 4px;border-radius:10px;background:rgba(61,40,18,.88);color:#ffe9a8;
  font-size:17px;font-weight:900;line-height:1.05}
 #armyCommandBar .armyCount small{font-size:10px;color:#f7ead0;font-weight:800}
-#armyCommandBar button{flex:1;min-width:54px;min-height:52px;padding:3px 4px;display:flex;
+#armyCommandBar button{flex:1;min-width:46px;min-height:52px;padding:3px 4px;display:flex;
  flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:19px;line-height:1.08}
 #armyCommandBar button small{font-size:11px;font-weight:900;color:#7a5a2e}
 #armyCommandBar button.on{background:linear-gradient(180deg,#ffb3a3,#f07a5f);border-color:#a83a24;color:#5b1a0d}
@@ -601,11 +616,14 @@ body.landscapePhone.minimalUI #armyCommandBar{right:calc(74px + env(safe-area-in
  bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(430px,calc(var(--effW,100vw)*0.58))}
 body.caveMode #armyCommandBar,body.immersive #armyCommandBar{display:none!important}
 body:has(#lordWrap.show) #armyCommandBar,body:has(#caveWrap.show) #armyCommandBar{display:none!important}
-body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指揮列取代大面板，保留地圖 */
+body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* v5.3 多選（村民/軍隊）指揮列取代大面板，保留地圖 */
+body.minimalUI.armySelected.ctxForceShow #bottom.modeContext{display:flex!important} /* 指揮列「面板」展開進階操作 */
+body.ctxForceShow #armyCommandBar{display:none!important} /* 面板展開時指揮列讓位，✖️ 收面板回指揮列 */
 .lootDetail{margin-top:5px;padding:7px 9px;border-radius:10px;background:#fff6e0;border:1.5px solid #c9a86a;line-height:1.5}
 .lootDetail .capWarn{color:#b3261e;font-weight:900}
 .diffUp{color:#2f7d28;font-weight:900}.diffDown{color:#b3261e;font-weight:900}
 @media(prefers-reduced-motion:reduce){#armyCommandBar button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -634,7 +652,7 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
  <button id="musicBtn">🎵 音樂</button>
 </div>
 
-<button id="idleBtn" class="panel" style="display:none"></button>
+<button id="idleBtn" class="panel" type="button" aria-label="閒置村民：點一下定位下一位" title="閒置村民：點一下定位下一位"><span aria-hidden="true">💤🧑‍🌾</span><span class="idleCnt" id="idleCount">0</span><span id="idleAllBtn" role="button" aria-label="選取全部閒置村民" title="選取全部閒置村民">全選</span></button>
 <button id="autoBtn" class="panel" title="自動分配村民工作">🤖 自動分配</button>
 
 <div id="minimapWrap" class="panel">
@@ -653,12 +671,14 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
 </div>
 
 
-<div id="armyCommandBar" class="panel" role="toolbar" aria-label="軍隊快速指揮">
- <span class="armyCount"><span id="armySelCount">0</span><small>已選士兵</small></span>
- <button id="armyMoveBtn" type="button" title="移動模式：再點地面全軍陣型移動（也可直接點地面）">🏃<small>移動</small></button>
- <button id="armyAttackBtn" type="button" title="攻擊模式：再點敵人全軍攻擊，點地面攻擊移動">🎯<small>攻擊</small></button>
- <button id="armyStopBtn" type="button" title="停止目前移動與攻擊，原地待命並保留選取">🛑<small>停止</small></button>
- <button id="armyCancelBtn" type="button" title="主動取消軍隊選取">✖️<small>取消選取</small></button>
+<div id="armyCommandBar" class="panel" role="toolbar" aria-label="多選單位快速指揮">
+ <span class="armyCount"><span id="armySelCount">0</span><small id="armySelLabel">已選單位</small></span>
+ <button id="armyMoveBtn" type="button" title="移動模式：再點地面整隊移動（也可直接點地面）">🏃<small>移動</small></button>
+ <button id="armyAttackBtn" type="button" title="攻擊模式：再點敵人整隊攻擊，點地面攻擊移動">🎯<small>攻擊</small></button>
+ <button id="armyBuildBtn" type="button" title="開啟建造選單，選取的村民去施工（最多5人）" style="display:none">🏗️<small>建造</small></button>
+  <button id="armyStopBtn" type="button" title="停止目前移動與攻擊，原地待命並保留選取">🛑<small>停止</small></button>
+  <button id="armyPanelBtn" type="button" title="展開進階操作面板（選取保留，✖️ 收回指揮列）">📋<small>面板</small></button>
+ <button id="armyCancelBtn" type="button" title="主動取消選取（唯一解除多選鎖定的按鈕）">✖️<small>取消選取</small></button>
 </div>
 
 <div id="lordHud" aria-live="polite"></div>
@@ -688,7 +708,8 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
 <div id="lordWrap" role="dialog" aria-modal="true" aria-label="領主之地"><div id="lordPanel" class="panel"></div></div>
 <div id="caveWrap" role="dialog" aria-modal="true" aria-label="洞穴探索"><div id="cavePanel" class="panel"></div></div>
 <div id="caveHud" class="panel"></div>
-<div id="warWarn" role="alert" aria-live="assertive"></div>
+<div id="warWarn" role="alert" aria-live="assertive"><span id="warWarnBody"></span><button id="warWarnClose" type="button" aria-label="關閉敵軍通知，收起為小圖示" title="關閉通知（收起為小圖示）">✕</button></div>
+<button id="warWarnMini" type="button" aria-label="查看敵軍預警／進攻通知" title="查看敵軍通知"></button>
 <button id="wallAlert" type="button" aria-live="assertive" title="點此定位被攻擊的城牆與攻擊者"></button>
 <div id="toast"></div>
 <div id="skillAimBar" role="status" aria-live="polite"><span id="skillAimText">🌀 暗影深淵：點地圖指定施法區域<small>施法距離 5 格・傷害半徑 3 格</small></span><button id="skillAimCancel" type="button">取消</button></div>
@@ -742,8 +763,8 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文 明 物 語 ・ 從荒地到帝國 ・ v5.1 手機軍隊操控與洞穴裝備平衡</div>
-  <div id="visitorCount" style="display:none" aria-live="polite"></div>
+  <div class="sub">文明物語 ・ 從荒地到帝國 ・ v5.8 村民任務・修復效率修正</div>
+  <div id="visitorCount" aria-live="polite">👥 旅人人數讀取中…</div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
   <div style="font-weight:800;color:#6b4a1f;margin-top:10px">🗺️ 地圖尺寸（預設 256×256）</div>
@@ -765,11 +786,8 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
    <button data-diff="hard">🔥 困難<small>每國 5–8 分鐘一波・兵力較強・城堡時代兩國同盟・帝國時代三國同盟</small></button>
   </div>
   <div style="font-size:12.5px;color:#7a5a2e;font-weight:700">🕊️ 開局和平保護 20 分鐘；開拓／村莊時代單國進攻，城堡時代（第三時代）起敵方兩國同盟同時出兵，帝國時代（最後時代）三國同盟一起攻打。每次進攻提前 60 秒預警並顯示同盟國名。</div>
-  <button class="big" id="startBtn">▶ 開始新王國</button>
-  <button class="big" id="continueBtn" style="display:none">↻ 繼續上次存檔</button>
-  <div><button id="coverHelpBtn" aria-expanded="false" aria-controls="coverHelp">❓ 說明</button></div>
   <div class="help" id="coverHelp">
-   <b>操作</b>：點選村民／士兵（拖曳框選，手機單指拖曳移動地圖、雙指縮放，或點右下小地圖旁的＋/－按鈕拉遠戰略指揮、拉近觀察村莊，電腦也可用滾輪或＋/－鍵）→ 再點樹木、果樹、礦石、農田或空地即可下令採集／移動／攻擊。<b>雙擊／雙點一個人物</b>，會一次多選附近站在一起的同職業村民或同兵種士兵，選好後點地圖即可一起下令移動／工作／狩獵／攻擊；多選軍隊後拖曳／縮放地圖不會取消選取，點地面全軍陣型移動、點敵人全軍攻擊；單擊維持單選、拖曳框選照舊。想蓋建築不必先取消選取：點村民或主城等建築面板裡的綠色「🏗️ 建造」，選好建築再點地圖空地放置，被選取的村民會自動去施工；不想選了就按紅色「✖️ 取消選取」，會回到建造選單。電腦可用右鍵下令、滾輪縮放、WASD 移動鏡頭、Ctrl+數字編隊、數字鍵選隊。<br>
+   <b>操作</b>：點選村民／士兵（拖曳框選，手機單指拖曳移動地圖、雙指縮放，或點右下小地圖旁的＋/－按鈕拉遠戰略指揮、拉近觀察村莊，電腦也可用滾輪或＋/－鍵）→ 再點樹木、果樹、礦石、農田或空地即可下令採集／移動／攻擊。<b>雙擊／雙點一個人物</b>，會一次多選附近站在一起的同職業村民或同兵種士兵，選好後點地圖即可一起下令移動／工作／狩獵／攻擊；多選軍隊後拖曳／縮放地圖不會取消選取，點地面全軍陣型移動、點敵人全軍攻擊；單擊維持單選、拖曳框選照舊。想蓋建築不必先取消選取：點村民或主城等建築面板裡的綠色「🏗️ 建造」，選好建築再點地圖空地放置，被選取的村民會去施工（未選取的村民不會被自動召集，未選村民時放置不會自動派人，之後選村民點未完成建築即可施工）；不想選了就按紅色「✖️ 取消選取」，會回到建造選單。電腦可用右鍵下令、滾輪縮放、WASD 移動鏡頭、Ctrl+數字編隊、數字鍵選隊。<br>
    <b>循環</b>：採集搬回主城才入帳 → 蓋民宅／農田／兵營 → 訓練軍隊 → 升級時代（主堡為藍穹頂城堡，旗幟與裝飾隨開拓→村莊→城堡→帝國時代增加並標示時代，敵國主堡亦依其時代顯示裝飾）→ 抵禦並反攻三個敵方王國。開局 20 分鐘是和平保護期（右側「👑 王國」看倒數與四國局勢，也可主動宣戰解除對該國保護）；和平期結束且進入村莊時代後敵國才會主動進攻，取較晚者，你還在開拓時代時絕不主動來犯。敵國必須先採集、蓋兵營、訓練軍隊才出兵，不會憑空生兵；普通難度每國 8–12 分鐘一波、三國共用 5 分鐘全域冷卻，戰敗後要休整重募才能再來。開拓／村莊時代同一時間最多一國入侵；進入城堡時代（第三時代）起敵方結成同盟、兩國同時出兵，帝國時代（最後時代）三國同時出兵（存活敵國不足時以存活國數為準；同盟須各國軍隊皆備齊才出發，不憑空生兵；盟友久未備齊逾 5 分鐘則以已備齊者先出兵，避免戰局永久停滯）。每次進攻提前 60 秒在畫面上方預警（標示同盟各國名稱、勢力顏色與已偵察到的方向）。難度可在封面另選普通／困難（5–8 分鐘一波、兵力較強，同樣守全域冷卻與同盟規則），與自由經營／王國征服／極限生存模式並存。訓練時點主城／兵營／射箭場可看到訓練佇列第幾位與進度，點佇列中的單位可取消退資源。點自己的建築（主城除外）可用紅色「🔨 拆除」拆掉重蓋：完成建築返還 50% 費用、施工中返還 100%，訓練佇列全額退回，人口上限與搬運點即時重算，已完成科技保留，地基清空可重建或通行。冬季要囤木材取暖，農作物有季節適性。<br>
    <b>地圖與探索</b>：地圖 128～512 格可選（預設 256），地圖每次開局隨機生成，有森林、草原、山脈、河流、湖泊、瀑布與礦區；未探索區域被戰爭迷霧覆蓋（小地圖上是暗藍灰、地形輪廓隱約可見，已探索區顯示草原綠／森林深綠／水藍地形色），村民與建築的視野會逐步揭開，小地圖同步顯示探索範圍；小地圖白色框是目前主地圖視野，放大主地圖白框變小、縮小變大、移動鏡頭白框跟著走，點或拖曳小地圖可立即跳鏡頭。<b>四國領地</b>：🟢 萌芽（綠）／🔴 赤焰（紅）／🟣 紫晶（紫）／🟡 金穗（黃），地圖上有約 15% 透明的領地色塊與邊界線（不遮地形建築），依主城與建築影響範圍生成、隨擴張更新；小地圖同步顯示領地與已探索的主城位置（♜ 標記），右下「🗺️ 領地」可開關顯示。<b>敵人顏色怎麼看</b>：🟢綠=你、🔴紅=赤焰、🟣紫=紫晶、🟡黃=金穗；主地圖敵軍頭頂有王國色小旗、腳下有同色光圈、血條有同色邊框，敵建築地基同色描邊；小地圖圓點=單位、方點=建築、♜=主城，入侵中的敵軍圓點會脈動閃爍。敵軍只在已探索區域顯示（已探索但不在視野內為半透明），未探索迷霧不會洩漏敵人位置——唯一例外是正在攻擊你城牆／城門的敵人，會在小地圖以紅色脈動點示警。點敵軍可查看他是哪一國（只能看、不能下令），選取面板會以王國色顯示國名。小地圖下方也有顏色圖例。128／256／384／512 地圖皆支援。512×512 大地圖中後期若幀率下降，遊戲會自動降低畫質（解析度/粒子/小地圖更新頻率）保持流暢並提示，玩法數值不變；天氣不再出現濃霧遮擋視野。<br>
    <b>野生動物與狩獵</b>：野兔、野鹿、山豬、野狼、野熊依棲息地分布（草原／森林／森林深處／山區），會覓食、逃跑、反擊、群獵與冬眠，氣候季節會影響行為。選村民後點動物、或點村民面板「🏹 狩獵」再點動物即可狩獵；動物死後變成屍體資源，村民採集食物（單次上限 15）搬回倉庫才入帳。野熊不會主動追人，只在領域內警告、被攻擊才反擊，追擊距離有限、離開領域就返回；主城周邊大範圍不會生成猛獸。非戰鬥村民遇到熊／野狼／山豬會提早加速逃回主城，生命低於 55% 也會撤退休養。在研究所研究「狩獵術」可解鎖獵人職業（遠程狩獵，狩獵熊仍要小心牠 300 生命）。村民面板可切換行為模式：主動攻擊／防禦反擊／低血量撤退（預設）／禁止戰鬥。<br>
@@ -779,6 +797,12 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
    <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許矛槍兵（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
+   <b>V5.8 村民任務分配與建造待機修正</b>：建造與修復只派給你實際選取的村民（混合選取士兵＋村民時只有村民施工，領主與士兵不會被拉去蓋房子），不再自動召集未選取的村民、也不再自動補人；每棟建築最多 5 名村民同時施工，效率依序 100%／70%／50%／30%／20%，超過 5 人的村民繼續原本工作，建築費用只扣一次。村民去建造／修復前會記住原本工作（伐木、採石、採鐵、農耕、採集果實、捕魚等與目標位置），完工後自動回去繼續；原資源耗盡會找附近相同資源，身上還帶著資源會先搬回倉庫卸貨，原本沒工作才待機；中途下新指令以最新指令為準。點未完成建築可指派選取村民加入施工（已滿 5 人會提示），點受損建築修復同理（最多 5 人、主城仍不可修）。<b>V3.1.3 修復效率</b>：基礎修復速率依建築類型——城牆每秒回 3% 最大生命、箭塔與城門 2.5%、經濟與軍事建築 2%、治癒塔 1.5%、主堡禁止修復；最多 5 名指定村民同時修復，效率依序 100%／70%／50%／30%／20%，合計最高 270%；建築受擊後 5 秒內修復效率減半（50%，不禁修）；完整修復成本為建造成本 25%，依恢復比例扣除，資源不足時村民原地暫停、補足後自動繼續，修完恢復原工作；敵國同規則。💤 小圖示（手機在左上、電腦在左下）顯示真正閒置的村民人數（搬運、尋路、施工中的不算），點一下定位並選取一位、再點換下一位，點「全選」一次選全部閒置村民。敵國村民使用相同規則，不會因蓋一棟建築全體停工。其他數值、美術與存檔不變，舊存檔可直接繼續。<br>
+   <b>V5.7 進攻通知自動收起</b>：敵軍戰爭預警與同盟進攻的大通知不再整場擋住面板——只在預警開始與正式進攻時各展開一次、顯示 15 秒自動收起，也可點右上角 ✕ 立即收起；收起後上方只留小圖示（預警顯示倒數秒數、進攻顯示「進攻中」與敵國顏色），點小圖示可重新展開看完整通知（同樣 15 秒後自動收起）。單一敵國被擊退時只更新小圖示名單、不再跳大通知，全部擊退後小圖示自動消失。進攻頻率、兵力與其他玩法、數值、存檔不變。<br>
+   <b>V5.6 手機效能專修</b>：手機預設改低畫質（可在王國管理→遊戲設定改回中/高，手動偏好不變）；Canvas 總像素封頂（手機 62 萬、電腦 240 萬），高 DPR 不再逐幀重繪數百萬像素；低/超低畫質地磚＋領地與迷霧烘進離屏快取、每幀只平移（水紋/瀑布為靜態烘焙，中/高畫質維持動畫）；粒子/天氣/雲影/夜晚窗光/聖僧光暈減量，粒子/投射物/浮字離屏裁切；尋路預算減半分批、直線可達免 A*；小地圖更新降頻（低畫質 650ms、超低 1000ms）且隱藏時不畫；自動降畫質更果斷。實測（手機視窗 390×844 模擬、256 圖）：一般場景 36→60 FPS、拖曳地圖 36→55 FPS、180 單位＋48 建築＋下雨壓力場景 34→56 FPS（p95 幀時 66.7→16.8ms）。玩法、數值與存檔不變。<br>
+<b>V5.5 訪客計數恢復</b>：封面「👥 已有 N 位旅人造訪」恢復常駐顯示（Abacus 跨裝置累計、同一裝置同一天只計一次）；載入中或載入失敗顯示「👥 旅人人數讀取中…」並自動重試，不再整行消失。玩法、數值與存檔不變。<br>
+   <b>V5.4 取消封面模式</b>：移除封面圖與封面版面，恢復 v5.1 原本的封面選單（標題、地圖尺寸、遊戲模式、敵國難度、全螢幕橫向、訪客計數與開始／繼續／說明都在同一張選單卡片）；v5.3 村民／軍隊選取鎖定與卡頓優化完整保留，玩法、數值與存檔不變。<br>
+   <b>V5.3 選取鎖定與流暢優化</b>：村民多選（雙點同職業／框選）與軍隊使用同一套鎖定規則——拖曳移圖、雙指縮放、點小地圖跳鏡頭、按返回／✖️ 收起面板都不會取消選取；直接點地面整隊移動、點樹木礦石農田整隊採集、點敵人整隊攻擊，只有按紅色「取消選取」、重新選取其他單位或選取單位全滅才解除。多選時大面板改為精簡指揮列（人數／移動／攻擊／建造／停止／面板／取消選取），地圖與小地圖保持可點；單選按 ✖️ 只收面板保留選取，點人物可重開面板。面板只在狀態真的變化時重繪（不再每 0.6 秒重建按鈕造成閃爍、捲動跳回與點擊被吃掉），手機起始畫質與自動降畫質（解析度／粒子／天氣／小地圖更新頻率）更積極，減少卡頓跳幀，玩法數值不變。<br>
    <b>V5.1 手機軍隊操控與洞穴裝備平衡</b>：多選士兵後選取會鎖定——單指拖曳移圖、雙指縮放、點小地圖跳鏡頭、開關資訊面板都不會取消選取；直接點空白地面全軍以陣型移動（近戰前排、弓手後排、紫晶聖僧最後、騎兵依通行空間站位），點敵人全軍攻擊。手機選軍後只顯示精簡指揮列（已選人數／移動／攻擊／停止／取消選取），移動與攻擊模式為備用方案；目的地有旗幟、綠色光圈、方向箭頭與音效，不可到達顯示紅色提示並保留選取。洞穴裝備屬性全面提升並依部位分配（武器攻擊、頭盔防禦、胸甲生命＋防禦、鞋子速度、飾品／聖物依職業），基礎品質機率普通27%・精良35%・稀有23%・史詩10%・傳說5%，再依洞穴難度與文明時代限制／加權（洞穴面板顯示該洞穴實際機率）；完成探索至少一件裝備，已完成洞穴不可重複領獎。裝備總攻擊上限依品質加權（普通10%／精良25%／稀有50%／史詩80%／傳說120%），生命上限為基礎生命100%、防禦總上限15、速度上限20%，技能只繼承50%裝備攻擊加成；取得裝備時顯示基礎屬性、實際生效與穿戴差異，超上限明確標示，史詩紫光、傳說金色光柱＋專屬音效。<br>
    <b>V5.0 專業品質版</b>：不新增玩法、保留全部核心系統與 V2.8.2 經濟數值，專注穩定與效能。單檔 HTML 限制下以命名空間模組分段（CONFIG 數值來源／Services 先驗證再原子扣款、永不負數／TimeSystem 固定 1/30 秒模擬步長、速度只套用一次、切背景不補算／SaveSystem 存檔版本＋上一份有效備份＋匯出入 JSON／Perf 效能與錯誤紀錄），非多檔案拆分，已老實標示。主要資源與底部四功能改原創 SVG 圖示（金幣保留 💰 金色錢袋），介面統一深胡桃木／羊皮紙／古銅金／深森林綠／石灰色票與按鈕狀態，觸控目標 ≥44px。依最新規格移除日常建築冒煙（含先前要求的倉庫冒煙，與舊規格衝突以最新為準），建築受損煙霧與燃燒保留。畫質低／中／高／自動只影響視覺；王國管理→遊戲設定新增匯出／匯入存檔與效能資訊（FPS／幀時）。舊存檔相容（存檔格式 v3 不變、新增 saveVersion 欄位），主存檔損壞自動退回備份。尚未完成：30／60 分鐘真機長測與多裝置 FPS 基準需實機驗證（未虛構數據）；Emoji 仍用於次要提示文字，逐步替換中。<br>
     <b>V4.8 文明經濟與資源平衡</b>：石礦採集效率改為原本 90%、鐵礦 85%（木材／農田／果樹／水不變，礦區座數與單座礦量不變）。建築成本改 V2.8.2 固定表（取代分類倍率）：民宅🪵150、農田🪵100、倉庫🪵200🪨100、水井🪵80🪨80、市集🪵300🪨150、漁夫小屋🪵200🪨80、兵營🪵350🪨200、射箭場🪵300🪨150⛏️50、箭塔🪵200🪨250、城牆每格🪨40、城門🪵150🪨200、研究所（研究室；本作無鐵匠鋪）🪵400🪨300⛏️150、治癒塔🪵300🪨400⛏️100；漁業碼頭未列入固定表維持🪵210🪨90。修復費依新成本 40% 比例。開局資源微調（四國相同）：食物 200→250、木材 200→300、石材 100→150，農田＋民宅可直接建造。玩家研究所面板不再顯示紫晶聖僧卡、兵營面板不顯示赤焰槍騎兵卡（專屬兵種僅敵國 AI 生產）。文明升級：村莊時代 +25%（🍞313🪵250）、城堡時代 +50%（🍞750🪨450💰225📚90；本作無王國時代，規格城鎮／王國對應城堡時代）、帝國時代 +100%（🍞1600🪨1000💰600📚240）。研究所中後期科技（村莊／城堡時代軍事科技）成本 +20%，狩獵術、軍隊與專屬精銳成本、修復費比例、領主裝備與洞穴寶物不變；不新增軍隊維持費或飢餓系統。敵國與玩家完全同規則：同開局資源與 5 名村民（不再免費送民宅／農田／兵營）、同採集效率、同建築與升級成本及需求建築、同 25 秒升級時間，市集同速率產金、研究員同速率產研究點，不再有被動科技點；進攻頻率不變。<br>
@@ -802,50 +826,67 @@ body.minimalUI.armySelected #bottom.modeContext{display:none!important} /* 指�
    <b>V2.5 手機極簡 UI</b>：手機常駐只留上方資源列、左下小地圖（點角落鈕展開控制）與下方／右側四個入口「建造・軍隊・領主・王國管理」，無選取時地圖可視達 80% 以上。點村民只出現採集／建造／停止，點士兵出現移動／攻擊／防守／撤退，點領主出現技能／裝備／探索與生命值，點建築出現該建築功能，點洞穴開探索編組；進階操作長按人物或按「更多」。智慧指令：村民點樹木自動伐木、點礦石採礦、點農田耕種、點未完成建築施工，士兵點敵人攻擊、點地面移動。建造分經濟／軍事／防禦／特殊，王國管理整合研究／文明升級／外交／資訊／設定（存檔、音效、音樂、全螢幕都在這裡），同一時間只開一個選單，點入口或 ✖️ 收合。右上 👁️ 是沉浸式戰略模式：一鍵隱藏介面只留資源與警示，再點恢復。人物頭頂只留必要血條，詳細數值看情境列。主要按鈕至少 48px、間距 8px；單指點選／滑動移圖、雙指縮放、長按人物進階操作、長按空白框選軍隊，滑動與縮放不會誤觸指令。電腦版維持原版面。<br><b>V2.2 橫向觸控版</b>：手機直向與橫向都能玩，旋轉自動換版面（橫向：上方資源、左上領主卡、左下小地圖、右側建造／研究／裝備／洞穴、右下選軍／移動／攻擊／技能），旋轉不重載、不中斷戰鬥，橫向看得到更多地圖。觸控判定放大約 30% 並隨縮放調整：單指輕點選取／下令、單指滑動移圖、雙指縮放、<b>長按空白地圖啟動框選</b>再拖曳框住軍隊；士兵重疊時點一下會跳出選取清單。快捷列可一鍵選取附近軍隊、定位領主、定位主城，並有攻擊／移動模式與領主技能鍵（主要按鈕至少 48px）。建造維持吸附格子＋方向微調＋半透明預覽＋確認才扣資源，城牆單格／直線／矩形連續建造。<b>V2.4 響應式橫向</b>：撤銷上一版強制旋轉畫面的做法，改依實際畫面寬高自動切換直向／橫向版面，文字與按鈕永遠保持正常方向，不裁切、不留大片空白。橫向配置為上方資源列、左上領主卡、左下小地圖、右側建造／研究／裝備／洞穴欄、右下選軍／移動／攻擊／技能，中央保留大面積地圖，功能面板預設收合、一次只開一個。封面與右側選單有「⛶ 全螢幕橫向」按鈕；若宿主 App 不支援全螢幕或旋轉，會保留正常直向模式，把手機轉橫向即自動切換。旋轉不重載、不重置存檔、不中斷戰鬥。<br>
     <b>後續階段（尚未實作，誠實標示）</b>：畜牧全種類、攻城車、帝國時代完整內容（主城帝國時代外觀已備妥，待內容開放）、全部災害種類與真人連線。野生動物為程序繪製的 Q 版精靈，面向以左右翻面＋頭部偏移表現正面／背面／斜向，並非逐幀八方向素材；敵國 AI 經濟為簡化模型（真實採集建造訓練，但決策較單純）。
   </div>
+  <button class="big" id="startBtn">▶ 開始新王國</button>
+  <button class="big" id="continueBtn" style="display:none">↻ 繼續上次存檔</button>
+  <button id="coverHelpBtn" aria-expanded="false" aria-controls="coverHelp">❓ 說明</button>
  </div>
 </div>
 
 <script>
 /* 訪客計數器：跨裝置累計（Abacus 免註冊公開計數 API，GitHub Pages 靜態版亦可用）。
-   同一裝置同一天只計一次（localStorage 記日期），當天再開啟只讀取不遞增；
-   API 失敗或逾時就靜默隱藏，不顯示錯誤、不擋遊戲。 */
+   同一裝置同一天只計一次（localStorage 記日期），當天再開啟只讀取不遞增。
+   v5.5：永遠顯示——載入中／載入失敗都顯示「👥 旅人人數讀取中…」不消失，
+   失敗自動重試（重試只讀取 get，避免重複遞增），成功才換成實際人數。 */
 (function(){
  var el=document.getElementById('visitorCount');
- if(!el||!window.fetch)return;
+ if(!el)return;
+ el.textContent='👥 旅人人數讀取中…';
+ if(!window.fetch)return;
  var KEY='mengya-visitor-day-v1';
  var now=new Date();
  var day=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
  var counted=false;
  try{counted=localStorage.getItem(KEY)===day;}catch(e){}
- var url='https://abacus.jasoncameron.dev/'+(counted?'get':'hit')+'/mengya-empire-coffeeean-2026/visits';
- var ctrl=window.AbortController?new AbortController():null;
- var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
- fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
-  if(timer)clearTimeout(timer);
-  if(!r.ok)throw new Error('counter '+r.status);
-  return r.json();
- }).then(function(d){
-  var n=d&&typeof d.value==='number'?d.value:null;
-  if(n===null||!isFinite(n)||n<1)return;
-  if(!counted){try{localStorage.setItem(KEY,day);}catch(e){}}
-  el.textContent='👥 已有 '+n.toLocaleString('zh-TW')+' 位旅人造訪';
-  el.style.display='';
- }).catch(function(){if(timer)clearTimeout(timer);});
+ var BASE='https://abacus.jasoncameron.dev/';
+ var NS='mengya-empire-coffeeean-2026/visits';
+ function attempt(n){
+  var url=BASE+((n===0&&!counted)?'hit':'get')+'/'+NS;
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+   if(timer)clearTimeout(timer);
+   if(!r.ok)throw new Error('counter '+r.status);
+   return r.json();
+  }).then(function(d){
+   var v=d&&typeof d.value==='number'?d.value:null;
+   if(v===null||!isFinite(v)||v<1)throw new Error('counter value');
+   if(n===0&&!counted){try{localStorage.setItem(KEY,day);}catch(e){}}
+   el.textContent='👥 已有 '+v.toLocaleString('zh-TW')+' 位旅人造訪';
+  }).catch(function(){
+   if(timer)clearTimeout(timer);
+   el.textContent='👥 旅人人數讀取中…';
+   if(n<3)setTimeout(function(){attempt(n+1);},n===0?1500:n===1?4000:10000);
+  });
+ }
+ attempt(0);
 })();
 </script>
 <script>
 "use strict";
 /* ============ 萌芽帝國：文明物語 V1 ============ */
-const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const cv=document.getElementById('game');let ctx=cv.getContext('2d'); /* v5.6 ctx 可暫時交換至地形快取離屏畫布 */
 const mm=document.getElementById('minimap'),mmx=mm.getContext('2d');
 let W=0,H=0,DPR=1;
 /* 效能/自動畫質：512 大地圖中後期單位與資源點暴增，監測幀時自動降級
    （解析度倍率/粒子/小地圖與迷霧頻率/地磚細節/天氣粒子/遮擋透視），不改任何玩法數值 */
-const QUALITY=[
- {dpr:2,   particles:420,mmMs:120,fogInt:.3, detail:1, smooth:'high',  weather:1,  occlusion:true},
- {dpr:1.5, particles:240,mmMs:200,fogInt:.45,detail:.7,smooth:'medium',weather:.6, occlusion:true},
- {dpr:1.15,particles:130,mmMs:320,fogInt:.65,detail:0, smooth:'low',   weather:.35,occlusion:false}];
-const PERF={q:0,fps:60,frameMs:16.7,ema:16.7,slowT:0,pathQueue:0,pathCacheHit:0,pathComputed:0};
+const QUALITY=[ /* v5.6 手機效能專修：解析度/粒子/天氣/小地圖/迷霧全面再減量，q3 為自動專用超低檔 */
+ {dpr:1.75,particles:240,mmMs:200,fogInt:.35,detail:1, smooth:'medium',weather:.6, occlusion:true},
+ {dpr:1.25,particles:110,mmMs:350,fogInt:.55,detail:.5,smooth:'low',   weather:.3, occlusion:false},
+ {dpr:1,   particles:60, mmMs:650,fogInt:.8, detail:0, smooth:'low',   weather:.15,occlusion:false},
+ {dpr:.8,  particles:32, mmMs:1000,fogInt:1.1,detail:0,smooth:'low',   weather:.07,occlusion:false}];
+/* v5.6 手機預設低畫質（q2，DPR1＋地形快取），流暢優先；手動畫質偏好仍優先，可在設定改回中/高 */
+function autoQualityStart(){return Math.min(innerWidth||9999,innerHeight||9999)<=760?2:0;}
+const PERF={q:autoQualityStart(),fps:60,frameMs:16.7,ema:16.7,slowT:0,pathQueue:0,pathCacheHit:0,pathComputed:0};
 function quality(){return QUALITY[PERF.q];}
 function setQuality(q,reason){
  q=Math.max(0,Math.min(QUALITY.length-1,q));
@@ -956,6 +997,7 @@ function closeMainPanels(except){
    uiSheet: null|'army'|'kingdom'（建造用既有 buildMenu/placing，領主用領主面板）
    同一時間最多展開一個主要選單；無選取且無選單時情境列完全隱藏。 */
 let uiSheet=null,buildCat='eco',ctxExpanded=false,immersive=false,lastCtxSig='';
+let ctxHidden=false,ctxHiddenSig='',lastPanelSig=null,lastTopHTML='',lastLeftHTML=''; /* v5.3 面板收合保留選取＋DOM 重繪快取 */
 const BUILD_CATS={eco:{n:'經濟',icon:'🌾',types:['house','farm','warehouse','well','market']},
  mil:{n:'軍事',icon:'⚔️',types:['barracks','archery']},
  def:{n:'防禦',icon:'🛡️',types:['tower','wall','gate']},
@@ -1009,7 +1051,10 @@ function sheetSec(box,text){const d=document.createElement('div');
 let lastLandscape=null,lastSizeKey='';
 function resize(){
  const land=computeOrient();
- DPR=Math.min(quality().dpr,devicePixelRatio||1);
+ /* v5.6 Canvas 解析度上限：總像素封頂（手機 62 萬、電腦 240 萬），
+    高 DPR 手機/大螢幕不再以數百萬像素逐幀重繪；CSS 尺寸與觸控座標不變 */
+ const pxCap=(effW<=760||land)?620000:2400000;
+ DPR=Math.min(quality().dpr,devicePixelRatio||1,Math.sqrt(pxCap/Math.max(1,effW*effH)));
  const key=effW+'x'+effH+'@'+DPR;
  if(key===lastSizeKey)return; // 尺寸未變不重算：ResizeObserver/resize 重複觸發不迴圈、不重建遊戲
  lastSizeKey=key;
@@ -1088,7 +1133,7 @@ const CROPS={wheat:{n:'小麥',i:'🌾',seasons:[0,2],grow:55,yield:60,water:1},
    v4.8 經濟平衡＋V2.8.2 固定建築成本（取代分類倍率）：民宅木150/農田木100/倉庫200+100/水井80+80/市集300+150/
    漁夫小屋200+80/兵營350+200/射箭場300+150+鐵50/箭塔200+250/城牆每格石40/城門150+200/
    研究所(研究室;無鐵匠鋪)400+300+鐵150/治癒塔300+400+鐵100；漁業碼頭未列入固定表，維持210+90。
-   修復費=新成本40%依恢復比例(自動套用)。敵我共用同一 BUILD/buildCost */
+   修復費見 V3.1.3（建造成本25%依恢復比例）。敵我共用同一 BUILD/buildCost */
 const BUILD={
  house:{n:'民宅',i:'🏠',w:1,h:1,cost:{wood:150},era:0,hp:220,desc:'紅瓦小屋：人口上限 +5，煙囪炊煙、提燈夜間照明、木桶木箱'},
  farm:{n:'農田',i:'🌾',w:2,h:2,cost:{wood:100},era:0,hp:150,desc:'種植作物收成食物'},
@@ -1106,7 +1151,13 @@ const BUILD={
  dock:{n:'漁業碼頭',i:'⚓',w:2,h:1,cost:{wood:210,stone:90},era:2,hp:420,desc:'城堡時代（規格城鎮時代）解鎖：須蓋在有效海岸或湖岸，訓練漁船、卸貨效率佳；運輸船/戰艦/海戰後續開放'},
 };
 /* v3.5 村民修復＋治癒塔/治癒泉共用規則（敵我相同） */
-const REPAIR={rate:.01,eff:[1,.7,.4],maxCrew:3,costFrac:.4,hitPause:5}; // 每秒1%最大生命；第1/2/3人100/70/40%；成本=建造成本40%依恢復比例；受擊5秒禁修
+/* V3.1.3 修復效率（敵我同規則）：基礎速率依建築類型（%最大生命/秒，1人100%時）
+   箭塔2.5／城牆3／城門2.5／經濟・軍事・其他2／特殊治癒塔1.5／主堡禁修；
+   最多5人效率100/70/50/30/20合計270%；受擊5秒內效率50%（不禁修）；
+   完整修復成本=建造成本25%按恢復比例扣；資源不足暫停、補足自動繼續 */
+const REPAIR={eff:[1,.7,.5,.3,.2],maxCrew:5,costFrac:.25,hitWindow:5,hitEff:.5,
+ rates:{tower:.025,wall:.03,gate:.025,healtower:.015},defaultRate:.02};
+function repairRateOf(b){if(!b||b.type==='townhall')return 0;return REPAIR.rates[b.type]||REPAIR.defaultRate;}
 const HEAL={towerRange:6,towerRate:.015,springRange:4.5,springRate:.01,hitPause:5};
 const MONK={range:4,amount:8,interval:4,lockout:4,hitPause:2,cap:5,search:11}; // v4.7 紫晶聖僧：治療4格/+8/4秒，目標4秒限一次，受擊暫停2秒，上限5 // 治癒塔1.5%/秒、治癒泉1%/秒，不疊加取最高；戰鬥/受擊5秒暫停
 /* v4.8 文明升級成本（v4.7 基準一次計算）：村莊+25%(250→313 四捨五入)、城堡+50%、帝國+100%；本作四時代開拓/村莊/城堡/帝國，規格城鎮/王國(+75%)無對應時代不另增 */
@@ -1240,7 +1291,7 @@ const Economy={ // 資源數值獨立管理模組
    既有系統（Economy/Combat/CommandBus/SyncAdapter）保留並由 Services 統一驗證入口，
    不推翻重做；UI 只送指令、顯示結果，扣款一律先驗證再原子扣除，杜絕負數與重複扣款。 */
 const Mengya=(()=>{
- const CONFIG={version:'5.1',saveVersion:5,
+ const CONFIG={version:'5.7',saveVersion:5,
   get buildings(){return typeof BUILD!=='undefined'?BUILD:null;},
   get train(){return typeof TRAIN!=='undefined'?TRAIN:null;},
   get eras(){return typeof ERAS!=='undefined'?ERAS:null;},
@@ -1284,7 +1335,7 @@ const Mengya=(()=>{
   exportFile(){const raw=this.readRaw();if(!raw)return false;
     const blob=new Blob([raw],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='mengya-empire-save-v5.1.json';document.body.appendChild(a);a.click();
+    a.download='mengya-empire-save-v5.8.json';document.body.appendChild(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);return true;},
   importText(text){if(!this.valid(text))return false;
     const prev=this.readRaw();
@@ -1340,10 +1391,15 @@ function executeCommand(cmd){ // 指令執行器（單機與未來遠端指令�
    else if(cmd.kind==='fish'){const f=(S.fish||[]).find(x=>x.id===cmd.targetId);if(f)pick={kind:'fish',f};}
    else if(cmd.kind==='building'){const b=S.buildings.find(x=>x.id===cmd.targetId);if(b)pick={kind:'building',b};}
    else if(cmd.kind==='spring'){const sp=(S.springs||[]).find(x=>x.id===cmd.targetId);if(sp)pick={kind:'spring',spring:sp};}
-   const t={x:cmd.tx,y:cmd.ty};let hunted=false,ok=0,repairOk=0,repairBlocked=null,repairFull=false;
+   const t={x:cmd.tx,y:cmd.ty};let hunted=false,ok=0,repairOk=0,repairBlocked=null,repairFull=false,buildOk=0,buildFull=false;
    /* v5.1 軍隊地面指令統一走陣型移動：全軍同令、依兵種排站位、不可達保留選取 */
-   const formationUnits=units.filter(u=>u.owner==='player'&&typeof isMilitary==='function'&&isMilitary(u));
-   const useFormation=formationUnits.length&&(pick.kind==='ground'
+   /* v5.3 多選村民地面指令同軍隊陣型：整隊同令、站位分散、不可達保留選取 */
+   const formationUnits=units.filter(u=>u.owner==='player');
+   /* v5.8 點己方農田/未完成建築/受損建築是工作指令，不是陣型移動：
+      多選村民要真的去耕種/施工/修復（混合選取時士兵另行移動） */
+   const smartBuild=pick.kind==='building'&&pick.b.owner==='player'
+     &&(pick.b.type==='farm'||pick.b.built<1||(pick.b.built>=1&&pick.b.hp<pick.b.maxhp&&pick.b.hp>0));
+   const useFormation=units.length>1&&formationUnits.length&&!smartBuild&&(pick.kind==='ground'
      ||(pick.kind==='unit'&&pick.u.owner==='player')
      ||(pick.kind==='building'&&pick.b.owner==='player'&&formationUnits.length===units.length));
    let formationResult=null;const formationIds=new Set();
@@ -1372,13 +1428,14 @@ function executeCommand(cmd){ // 指令執行器（單機與未來遠端指令�
        else if(commandRepair(u,pick.b,i)){repairOk++;ok++;}
        else repairFull=true;}
      else if(pick.kind==='building'&&pick.b.type==='farm'&&u.type==='villager'){
-       u.job='farm';u.farmId=pick.b.id;u.state='toFarm';u.manual=25;moveTo(u,pick.b.x+1,pick.b.y+2.45);ok++;}
+       clearTempWork(u);u.job='farm';u.farmId=pick.b.id;u.state='toFarm';u.manual=25;moveTo(u,pick.b.x+1,pick.b.y+2.45);ok++;}
      else if(pick.kind==='building'&&pick.b.built<1&&u.type==='villager'){
-       u.job='build';u.buildId=pick.b.id;u.state='toBuild';u.manual=25;
-       const sp=buildStandPos(pick.b,i);moveTo(u,sp.x,sp.y);ok++;}
+       /* v5.8 只派被選取村民施工（最多5人）；超出者不下令、繼續原工作 */
+       if(commandBuild(u,pick.b,buildCrewOf(pick.b).length)){buildOk++;ok++;}
+       else buildFull=true;}
      else{commandMove(u,clamp(t.x+ox,1,MAP-2),clamp(t.y+oy,1,MAP-2));ok++;}
    });
-   return{hunted,ok,repair:repairOk,repairBlocked,repairFull,unreachable:!!(formationResult&&formationResult.unreachable),formation:formationResult};
+   return{hunted,ok,repair:repairOk,repairBlocked,repairFull,build:buildOk,buildFull,unreachable:!!(formationResult&&formationResult.unreachable),formation:formationResult};
  }
  if(cmd.type==='place')return tryPlace(cmd.building,cmd.tx,cmd.ty);
  if(cmd.type==='train'){const b=S.buildings.find(x=>x.id===cmd.buildingId);if(b)train(b,cmd.unitType);return !!b;}
@@ -1599,7 +1656,7 @@ function drawWallAlertMark(time){ // 定位後主畫面標記（畫在迷霧之�
 let tileBlock=null,occGrid=null; // 空間索引：地形阻擋格 + 建築/資源佔據格（blocked() O(1)）
 const gateGrid=new Map(),wallGrid=new Map(),towerGrid=new Map(); // 城門格（己方通行/敵方阻擋）+ 城牆城門格（連接/攻擊判定）+ 箭塔格（城牆銜接節點）
 let pathOwner='player'; // 目前尋路單位所屬王國（城門通行判定）
-let fogExplored=null,fogVisible=null,fogT=0,mmBase=null,mmFog=null; // 戰爭迷霧 + 小地圖離屏快取
+let fogExplored=null,fogVisible=null,fogT=0,mmBase=null,mmFog=null,fogVersion=0; // 戰爭迷霧 + 小地圖離屏快取；fogVersion 供 v5.6 迷霧快取失效判定
 let unitGrid=new Map(),spatialT=0;const CELL=8; // 空間索引（單位+動物分格查詢）
 let kingdomSpotsCache=null;
 let pondSpots=[];let pondCache=null; // 四國漁塘位置（生成期）+ 玩家漁塘資訊快取
@@ -1759,7 +1816,7 @@ function redrawMinimapFog(){const g=mmFog.getContext('2d');
  g.putImageData(img,0,0);}
 let fogVisibleList=[];
 function initFog(explored){fogExplored=explored||new Uint8Array(MAP*MAP);
- fogVisible=new Uint8Array(MAP*MAP);fogVisibleList=[];buildMinimapBase();redrawMinimapFog();}
+ fogVisible=new Uint8Array(MAP*MAP);fogVisibleList=[];fogVersion++;buildMinimapBase();redrawMinimapFog();}
 function updateFog(){ // 視野揭霧：只清上一輪亮格，不整張 512×512 清空
  if(!fogVisible)return;
  for(const k of fogVisibleList)fogVisible[k]=0;
@@ -1779,6 +1836,7 @@ function updateFog(){ // 視野揭霧：只清上一輪亮格，不整張 512×5
  for(const b of ownerBuildings('player'))if(b.hp>0)
    mark(b.x+b.w/2,b.y+b.h/2,(b.type==='townhall'?13:b.type==='tower'?11:8.5)*vm);
  if(fg)fg.globalCompositeOperation='source-over';
+ fogVersion++; /* v5.6 迷霧內容已變，快取層下次檢查時重建 */
 }
 function rebuildSpatial(){unitGrid.clear();
  const add=e=>{const k=Math.floor(e.x/CELL)*128+Math.floor(e.y/CELL);
@@ -2452,6 +2510,12 @@ logEvent('🔮 v4.7：紫晶王國專屬兵種「紫晶聖僧」登場——帝�
 logEvent('🛡️ v4.4：重裝盾兵換裝（矮壯大盾＋王國紋章＋揮砍姿勢，數值不變）；一般人物不再顯示名字，面板改顯示職業，只保留領主名字。');
  logEvent('🔨 v3.5：選村民點受損建築修復（主城不可修）；村莊時代可建治癒塔，野外有 '+S.springs.length+' 座治癒泉（小地圖青綠標記，靠近回血）。');
  logEvent('🐋 外海深水區有鮪魚／旗魚深海大魚（收益 2 倍、捕撈時間 1.5 倍）：在海岸蓋漁夫小屋派漁船出海捕撈，敵國也會出海搶魚。');
+ logEvent('🖐️ v5.3：村民多選與軍隊同樣鎖定（點地圖/拖曳/縮放/小地圖/返回收面板都不取消，點地面整隊移動、點資源整隊採集）；面板只在狀態變化時重繪、不再閃爍吃點擊；手機自動降畫質更快、粒子與小地圖更新減量，減少卡頓。');
+ logEvent('⚡ v5.6：手機效能專修——預設低畫質＋地形/迷霧快取＋解析度上限＋粒子天氣減量＋尋路分批＋小地圖降頻，手機明顯更順（畫質可在設定改回中/高）。');
+ logEvent('⚔️ v5.7：敵軍預警/進攻大通知只顯示 15 秒自動收起（可點 ✕ 立即收起），收起後上方小圖示顯示倒數/進攻中，點小圖示可重看，不再擋住面板。');
+ logEvent('🔨 V3.1.3 修復效率：城牆每秒 3%、箭塔/城門 2.5%、經濟軍事 2%、治癒塔 1.5%、主堡禁修；最多 5 人效率 100/70/50/30/20% 合計 270%；受擊 5 秒內效率減半；完整修復成本為建造成本 25% 按比例扣，資源不足暫停、補足自動繼續。');
+ logEvent('🧑‍🌾 v5.8：村民任務分配修正——建造/修復只派被選取的村民（最多 5 人施工、效率 100/70/50/30/20%），未選取村民繼續原工作；完工後自動恢復原本採集/農耕/捕魚，不再集體待機；💤 小圖示顯示閒置人數，點一下逐位定位、可全選。');
+ logEvent('🌱 v5.5：封面訪客計數恢復顯示（載入失敗顯示讀取中不消失）；v5.4 原本封面選單、v5.3 選取鎖定與流暢優化保留。');
  logEvent('⚔️ v5.1：手機軍隊選取鎖定（拖曳/縮放/小地圖/面板不取消）、精簡指揮列與陣型移動；洞穴裝備屬性提升，基礎品質機率 27/35/23/10/5，總加成上限與實際生效值同步顯示。');
  refreshUI();updateLordHud();
 }
@@ -2487,7 +2551,7 @@ function addUnit(type,x,y,owner){
   name:owner==='player'?NAMES[S.nameIdx++%NAMES.length]:(UNIT_NAME[type]||type),dir8:1,burnT:0,burnTick:0,pounceCd:0,pounceT:0,pounceTarget:null,atkAnimT:0,
   job:'idle',state:'idle',inCave:false,path:[],target:null,nodeId:null,buildId:null,farmId:null,huntId:null,carcassId:null,fishId:null,slot:0,
   carry:null,carryAmt:0,workT:0,face:1,anim:Math.random()*10,moving:false,hunger:90,stamina:90,mood:80,
-  task:'待命',atkCool:0,flash:0,dead:0,deadFlag:false,guardX:x,guardY:y,homeX:x,homeY:y,order:'guard',
+  task:'待命',workState:'idle',workMem:null,buildSeq:0,repairId:null,atkCool:0,flash:0,dead:0,deadFlag:false,guardX:x,guardY:y,homeX:x,homeY:y,order:'guard',
   manual:0,stance:type==='villager'?'retreat':type==='monk'?'pacifist':'aggressive',monkCool:0,monkPauseT:0,monkCastT:0,monkMoveT:0,monkFollowId:null,attackMove:false,retreating:false,resume:null,counterTarget:null,counterT:0,combatT:0,outOfCombatT:10,regenRate:0,regenAcc:0,regenFxT:0,regenShowT:0,lastAttacker:null,thinkT:Math.random()*.3,retryT:0};
  if(owner==='player')applyTechStats(u);
  S.units.push(u);return u;
@@ -2504,7 +2568,7 @@ function costTextHTML(cost){return Object.entries(cost||{}).map(([k,v])=>RES[k].
    512 圖跨圖路徑原本單次約 35ms（物件節點+線性平滑），改為零物件配置 */
 let pfG=null,pfF=null,pfFrom=null,pfStamp=null,pfClosed=null,pfGen=0,pfSize=0;
 const pathCache=new Map(),pathQueue=[];
-let pathSpent=0;const PATH_BUDGET_MS=5;
+let pathSpent=0;const pathBudgetMs=()=>PERF.q>=2?2.5:4; /* v5.6 手機/低畫質尋路預算減半，分批更細不卡幀 */
 function segmentClear(x1,y1,x2,y2,stepMul,waterMode){
  const blk=waterMode?(x,y)=>!isBoatWater(tileTypeAt(x,y)):(x,y)=>blockedFor(x,y,pathOwner);
  const d=Math.hypot(x2-x1,y2-y1),steps=Math.max(1,Math.ceil(d*(stepMul||2)));
@@ -2522,6 +2586,9 @@ function findPathRaw(sx,sy,tx,ty,waterMode){ // waterMode：漁船水域尋路�
  tx=clamp(tx,0,MAP-1);ty=clamp(ty,0,MAP-1);
  sx=clamp(sx,0,MAP-1);sy=clamp(sy,0,MAP-1);
  if(sx===tx&&sy===ty)return[];
+ /* v5.6 直線可達直接回傳（開闊地移動免跑 A*，大量軍隊下令明顯變快） */
+ if(passable(tx,ty)&&segmentClear(startX,startY,tx+.5,ty+.5,2,waterMode))
+   return[{x:tx+.5,y:ty+.5}];
  if(!passable(tx,ty)){let best=null,bd=1e9;
    for(let r=1;r<=6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
      const nx=tx+dx,ny=ty+dy;
@@ -2630,7 +2697,7 @@ function moveTo(u,x,y,force){
    const end=u.path[u.path.length-1];
    if(Math.abs(end.x-x)<1.6&&Math.abs(end.y-y)<1.6)return true;
  }
- if(pathSpent>PATH_BUDGET_MS&&pathQueue.length+pathQueueHi.length<500){
+ if(pathSpent>pathBudgetMs()&&pathQueue.length+pathQueueHi.length<500){
    // 分批：本幀尋路預算用完，排隊到後續幀（單位原地等一瞬間，不卡幀）
    u.pathPending=true;u.pendX=x;u.pendY=y;u.path=[];u.moving=false;
    (u.owner==='player'?pathQueueHi:pathQueue).push(u);
@@ -2640,7 +2707,8 @@ function moveTo(u,x,y,force){
  return computeMove(u,x,y);
 }
 function processPathQueue(){
- while((pathQueueHi.length||pathQueue.length)&&pathSpent<=PATH_BUDGET_MS){
+ let done=0;const capN=PERF.q>=2?6:12; /* v5.6 每幀最多處理 6/12 個尋路請求，其餘排隊 */
+ while((pathQueueHi.length||pathQueue.length)&&pathSpent<=pathBudgetMs()&&done<capN){done++;
    const u=pathQueueHi.length?pathQueueHi.shift():pathQueue.shift();
    if(!u.pathPending||u.hp<=0){u.pathPending=false;continue;}
    u.pathPending=false;
@@ -2678,7 +2746,8 @@ let lastDangerToastT=-99;
 function isDangerAnimal(e){return !!(e&&e.species&&(e.species==='bear'||e.species==='wolf'||e.species==='boar')&&e.hp>0);}
 function dangerRadius(a){return a.species==='bear'?7.5:a.species==='wolf'?8:5.5;} // 提早察覺距離（大於熊警戒6.5）
 function fleeToSafety(u,threat,label){
- releaseReservation(u);u.huntId=null;u.target=null;u.fishId=null;u.repairId=null;u.manual=0;
+ captureWorkMem(u); // v5.8 逃離前記住原工作，安全後恢復（不集體待機）
+ releaseReservation(u);u.huntId=null;u.target=null;u.fishId=null;u.repairId=null;u.buildId=null;u.manual=0;
  const wasFleeing=u.state==='flee';u.state='flee';
  u.task='🏃 '+(label||'逃離猛獸，回主城避險！');
  if(u.owner==='player'&&threat&&threat.species&&S.playT-lastDangerToastT>6){
@@ -2700,10 +2769,135 @@ function fleeToSafety(u,threat,label){
 }
 function releaseReservation(u){if(u.reserveAmt>0&&u.carcassId){const c=getById(S.carcasses,carcassById,u.carcassId);
   if(c)c.reserved=Math.max(0,c.reserved-u.reserveAmt);}u.reserveAmt=0;}
-function commandGather(u,node){releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;u.repairId=null;
+/* ============ v5.8 村民任務分配與工作記憶（敵我共用） ============
+   建造/修復是「臨時任務」：只派給被指定（玩家選取或敵國 AI 明確指派）的村民，
+   不廣播、不自動召集、不自動補人；不覆寫職業 job，完工後依工作記憶恢復原工作。
+   每位村民各自的 state/workState/job/workMem 互相獨立，不共用工作狀態變數。 */
+const BUILD_EFF=[1,.7,.5,.3,.2]; // 第1~5名施工效率（遞減），每棟最多5人同時施工
+const BUILD_MAX_CREW=5;
+let buildSeq=0;
+const WORK_STATE_LABEL={idle:'待機',move:'移動',wood:'伐木',stone:'採石',iron:'採鐵',
+ farm:'農耕',food:'採集果實',carry:'搬運資源',unload:'卸貨',build:'建造',repair:'修復',
+ fish:'捕魚',flee:'逃離危險',hunt:'狩獵',research:'研究',attack:'攻擊'};
+function workStateOf(u){ // 由該村民自己的 state/job 推導其獨立工作狀態
+ if(!u||u.type!=='villager')return u?u.state:'idle';
+ switch(u.state){
+  case 'flee':return 'flee';
+  case 'toBuild':case 'building':return 'build';
+  case 'toRepair':case 'repair':return 'repair';
+  case 'toFish':case 'fishing':return 'fish';
+  case 'toFarm':case 'farming':return 'farm';
+  case 'toDrop':return 'carry';
+  case 'gather':{const n=getById(S.nodes,nodeById,u.nodeId);
+    return n?({tree:'wood',fruit:'food',stone:'stone',iron:'iron'}[n.type]||'wood')
+      :({wood:'wood',food:'food',stone:'stone',iron:'iron'}[u.job]||'wood');}
+  case 'toNode':return ({wood:'wood',food:'food',stone:'stone',iron:'iron'}[u.job]||'move');
+  case 'toCarcass':case 'butcher':case 'hunt':return 'hunt';
+  case 'toResearch':case 'researching':return 'research';
+  case 'attack':return 'attack';
+  case 'move':return 'move';
+  default:return 'idle';}}
+function syncWorkState(u){if(u&&u.type==='villager')u.workState=workStateOf(u);return u?u.workState:undefined;}
+function captureWorkMem(u){ // 臨時任務前記錄原工作內容/目標/資源種類（已在臨時任務中保留最初記憶，不被覆蓋）
+ if(!u||u.type!=='villager'||u.workMem)return u?u.workMem:null;
+ if(['toBuild','building','toRepair','repair','flee'].includes(u.state))return null;
+ const mem={job:u.job,state:u.state,nodeId:u.nodeId||null,farmId:u.farmId||null,
+  fishId:u.fishId||null,carcassId:u.carcassId||null,buildId:u.buildId||null,
+  huntId:u.huntId||null,x:u.x,y:u.y,guardX:u.guardX,guardY:u.guardY};
+ if(u.state==='move'&&u.path&&u.path.length){const d=u.path[u.path.length-1];mem.x=d.x;mem.y=d.y;}
+ u.workMem=mem;return mem;}
+function clearTempWork(u){ // 玩家新指令/停止/改職業：最新指令優先，舊記憶與臨時任務一併清除
+ if(!u)return;u.workMem=null;u.buildId=null;u.repairId=null;u.buildChain=null;}
+function resumeWork(u,fallbackTask){ // 臨時任務結束：恢復原工作；原資源耗盡找附近同類；攜帶資源先卸貨；原本沒工作才待機
+ if(!u||u.hp<=0)return false;
+ const mem=u.workMem;u.workMem=null;u.buildId=null;u.repairId=null;
+ u.path=[];u.pathPending=false;u.moving=false;u.manual=0;u.thinkT=0;
+ if(mem&&mem.job&&mem.job!=='build')u.job=mem.job;
+ if(u.carryAmt>0){const b=dropoff(u); // 保留攜帶量，依規則先搬回卸貨，卸完依職業續工
+   if(b){u.state='toDrop';u.task='搬運回倉庫卸貨';moveTo(u,b.x+b.w/2,b.y+b.h/2);syncWorkState(u);return true;}}
+ if(mem){
+   if(mem.state==='toNode'||mem.state==='gather'){
+     const n=mem.nodeId?getById(S.nodes,nodeById,mem.nodeId):null;
+     if(n&&n.amt>0){commandGather(u,n);u.manual=0;syncWorkState(u);return true;}
+     const type={wood:'tree',food:'fruit',stone:'stone',iron:'iron'}[u.job];
+     const near=type?nearestNode(u,type):null; // 原資源已耗盡：尋找附近相同資源
+     if(near){commandGather(u,near);u.manual=0;syncWorkState(u);return true;}}
+   if((mem.state==='toFarm'||mem.state==='farming')&&mem.farmId){
+     const f=getById(S.buildings,buildingById,mem.farmId);
+     if(f&&f.built>=1&&f.hp>0){u.farmId=f.id;u.state='toFarm';u.task='回去農耕';
+       moveTo(u,f.x+1,f.y+2.45);syncWorkState(u);return true;}}
+   if((mem.state==='toFish'||mem.state==='fishing')&&mem.fishId){
+     const f=(S.fish||[]).find(x=>x.id===mem.fishId&&x.amt>=5&&!isBigFish(x));
+     if(f&&commandFish(u,f,true)){syncWorkState(u);return true;}}
+   if((mem.state==='toCarcass'||mem.state==='butcher')&&mem.carcassId){
+     const car=getById(S.carcasses,carcassById,mem.carcassId);
+     if(car&&car.food-car.reserved>0){u.carcassId=car.id;u.state='toCarcass';
+       u.task='回去採集獵物';moveTo(u,car.x,car.y);syncWorkState(u);return true;}}
+ }
+ u.state='idle';u.task=fallbackTask||(u.job==='idle'?'待命':JOBS[u.job]||'待命');
+ syncWorkState(u);
+ if(u.job!=='idle')villagerThink(u); // 依原職業立刻續工，不集體待機（建築工職業則等待下一次指派）
+ return true;}
+function buildCrewOf(b){return S.units.filter(u=>u.hp>0&&u.type==='villager'&&u.owner===b.owner
+ &&u.buildId===b.id&&(u.state==='building'||u.state==='toBuild'))
+ .sort((a,c)=>(a.buildSeq||0)-(c.buildSeq||0));}
+function commandBuild(u,b,slot){ // 只接受被指定村民；士兵/領主/其他非建造單位一律拒絕
+ if(!u||u.type!=='villager'||u.hp<=0||!b||b.owner!==u.owner||b.built>=1||b.hp<=0)return false;
+ const crew=buildCrewOf(b).filter(x=>x!==u);
+ if(crew.length>=BUILD_MAX_CREW)return false; // 每棟最多5人，超出者不被拉走、繼續原工作
+ captureWorkMem(u);
+ releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;u.target=null;u.repairId=null;
+ u.resume=null;u.counterTarget=null;u.attackMove=false;u.retreating=false;u.healReturn=false;
+ if(u.buildId!==b.id)u.buildSeq=++buildSeq; // 以獨立 Unit 任務序分配效率順位
+ u.buildId=b.id;u.buildChain=b.type==='wall'?'wall':null;u.state='toBuild';u.manual=90;
+ u.task='🔨 前往建造'+(BUILD[b.type]?BUILD[b.type].n:'建築');
+ const sp=buildStandPos(b,slot!==undefined?slot:crew.length);moveTo(u,sp.x,sp.y,true);
+ syncWorkState(u);return true;}
+function finishBuildTask(u,task){ // 完工/建築消失/被拆：只結束這位村民的臨時任務並恢復其原工作
+ if(!u)return;const was=u.state==='building'||u.state==='toBuild';
+ u.buildId=null;
+ if(was&&u.buildChain==='wall'){ // 被指派的城牆施工隊接續下一段（不召集其他村民）
+   const next=S.buildings.filter(b=>b.owner===u.owner&&b.type==='wall'&&b.built<1&&b.hp>0
+     &&buildCrewOf(b).length<BUILD_MAX_CREW)
+     .sort((a,c)=>dist(u,entityCenter(a))-dist(u,entityCenter(c)))[0];
+   if(next&&commandBuild(u,next,buildCrewOf(next).length))return;
+   u.buildChain=null;}
+ if(was)resumeWork(u,task);else syncWorkState(u);}
+function idleVillagers(){ // 真正待機才算閒置：搬運/尋路/等待施工/臨時任務中不誤判
+ return S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.hp>0&&!u.inCave
+  &&u.state==='idle'&&u.job==='idle'&&!u.workMem&&!u.buildId&&!u.repairId
+  &&!(u.carryAmt>0)&&!u.pathPending&&!(u.path&&u.path.length)
+  &&(u.manual||0)<=0&&u.combatT<=0);}
+let idleCycleId=null;
+function cycleIdleVillager(){const idle=idleVillagers(); // 點小圖示逐位定位閒置村民
+ if(!idle.length){toast('💤 目前沒有閒置村民（大家都在工作）');beep(420,.06);return null;}
+ let idx=idle.findIndex(u=>u.id===idleCycleId);
+ idx=(idx+1)%idle.length;idleCycleId=idle[idx].id;
+ const u=idle[idx];
+ endPlacing();buildMenu=false;buildCrew=[];huntMode=false;
+ S.sel=[u];S.selBuilding=null;S.selAnimal=null;S.selBoat=null;selEnemyUnit=null;
+ const p=iso(u.x,u.y);cam.tx=p.x;cam.ty=p.y;
+ spawnParticle({x:u.x,y:u.y,vx:0,vy:0,t:0,life:.7,color:'#ffe9a8',r:13,ring:true});
+ toast('💤 閒置村民 '+(idx+1)+'/'+idle.length+'：已定位並選取（再點 💤 換下一位，點「全選」選全部）');
+ beep(760,.07);refreshUI();return u;}
+function selectAllIdleVillagers(){const idle=idleVillagers();
+ if(!idle.length){toast('💤 目前沒有閒置村民');beep(420,.06);return [];}
+ endPlacing();buildMenu=false;buildCrew=[];huntMode=false;
+ S.sel=idle.slice();S.selBuilding=null;S.selAnimal=null;S.selBoat=null;selEnemyUnit=null;
+ idleCycleId=idle[0].id;
+ const cx=idle.reduce((n,u)=>n+u.x,0)/idle.length,cy=idle.reduce((n,u)=>n+u.y,0)/idle.length;
+ const p=iso(cx,cy);cam.tx=p.x;cam.ty=p.y;
+ toast('💤 已選取全部 '+idle.length+' 名閒置村民（點地面移動、點資源採集、點建造一起施工）');
+ beep(880,.08);refreshUI();return idle;}
+function updateIdleBtn(){const ib=document.getElementById('idleBtn');if(!ib||!S)return;
+ const n=idleVillagers().length;
+ ib.style.display=n?'flex':'none';
+ const cnt=document.getElementById('idleCount');if(cnt)cnt.textContent=n;
+ ib.title='閒置村民 '+n+' 名：點一下定位下一位，點「全選」選取全部閒置村民';}
+function commandGather(u,node){clearTempWork(u);releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;
  u.job=node.type==='tree'?'wood':node.type==='fruit'?'food':node.type;
  u.nodeId=node.id;u.state='toNode';u.task='前往採集'+RES[NODE_RES[node.type]].n;u.manual=20;moveTo(u,node.x,node.y);}
-function commandMove(u,x,y,attackMove){releaseReservation(u);u.huntId=null;u.target=null;u.fishId=null;u.repairId=null;
+function commandMove(u,x,y,attackMove){clearTempWork(u);releaseReservation(u);u.huntId=null;u.target=null;u.fishId=null;
  u.attackMove=!!attackMove;u.retreating=false;u.resume=null;u.counterTarget=null;u.lastAttacker=null;
  if(isWaterType(tileTypeAt(x,y))&&!isIceAt(x,y)){ // 陸地單位禁止進入水域（結冰河湖冰面除外）：改前往最近岸邊
    const shore=nearestShore(x,y,18);
@@ -2717,7 +2911,7 @@ function commandAttack(u,target){
  if(u.type==='monk'){if(u.owner==='player')toast('🔮 紫晶聖僧是純治療兵種，沒有攻擊能力');return false;}
  if(target&&target.species)return commandHunt(u,target,0);
  if(u.type==='villager'&&u.stance==='pacifist'&&u.owner==='player'){toast('🕊️ '+unitLabel(u)+' 是禁止戰鬥模式，先在面板切換行為模式');return false;}
- releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;u.repairId=null;
+ clearTempWork(u);releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;
  u.resume=null;u.counterTarget=null;u.lastAttacker=null;u.attackMove=false;u.retreating=false;
  u.state='attack';u.target=target;u.task='攻擊';u.manual=30;
  if(target&&target.owner&&target.owner!=='player'&&u.owner==='player')declareWar(target.owner,'attack');
@@ -2738,29 +2932,35 @@ function repairBuildCost(b){return (b.type==='wall'||b.type==='gate')?wallBuildC
 function repairFullCost(b){const out={};for(const[k,v]of Object.entries(repairBuildCost(b))){const n=Math.ceil(v*REPAIR.costFrac*(1-b.hp/b.maxhp));if(n>0)out[k]=n;}return out;}
 function repairCrew(b){return S.units.filter(u=>u.hp>0&&u.type==='villager'&&u.owner===b.owner&&u.repairId===b.id&&(u.state==='repair'||u.state==='toRepair'))
  .sort((a,c)=>(a.repairSeq||0)-(c.repairSeq||0));}
-function stopRepair(u,task){u.repairId=null;
- if(u.state==='repair'||u.state==='toRepair'){u.state='idle';u.task=task||'待命';u.manual=0;u.path=[];u.pathPending=false;}}
+function stopRepair(u,task){ // v5.8 修復結束/取消：恢復這位村民的原工作，不集體待機
+ const was=u.state==='repair'||u.state==='toRepair';u.repairId=null;
+ if(was)resumeWork(u,task||'待命');}
 function commandRepair(u,b,slot){
  if(!u||u.type!=='villager'||u.hp<=0||!b||b.owner!==u.owner||b.type==='townhall'||b.built<1||b.hp<=0||b.hp>=b.maxhp)return false;
  const crew=repairCrew(b).filter(x=>x!==u);
- if(crew.length>=REPAIR.maxCrew)return false; // 每棟最多 3 名
- releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;u.target=null;
+ if(crew.length>=REPAIR.maxCrew)return false; // V3.1.3 每棟最多 5 名，超出者繼續原工作
+ captureWorkMem(u); // v5.8 修復前記住原工作，修完自動恢復
+ releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;u.target=null;u.buildId=null;
  u.resume=null;u.counterTarget=null;u.attackMove=false;u.retreating=false;u.healReturn=false;
- if(u.repairId!==b.id)u.repairSeq=++repairSeq; // 先到者效率 100%，後到 70%/40%
+ if(u.repairId!==b.id)u.repairSeq=++repairSeq; // 依指派順序效率 100/70/50/30/20%
  u.repairId=b.id;u.state='toRepair';u.manual=60;
  u.task='🔨 前往修復'+(BUILD[b.type]?BUILD[b.type].n:'建築');
  const sp=buildStandPos(b,slot!==undefined?slot:crew.length);moveTo(u,sp.x,sp.y,true);
- return true;}
-function assignRepairers(b){ // 建築面板「派村民修復」：最近可用村民，最多補滿 3 人
+ syncWorkState(u);return true;}
+function assignRepairers(b){ // 建築面板「派村民修復」：指定村民優先，最多補滿 5 人
  if(!b||b.owner!=='player')return 0;
  if(b.type==='townhall'){toast('🏰 主城（主堡）不可修復');return 0;}
  if(b.hp<=0){toast('💥 建築已摧毀，無法修復，必須重新建造');return 0;}
  if(b.hp>=b.maxhp){toast('✅ '+BUILD[b.type].n+'完好無損');return 0;}
  const need=REPAIR.maxCrew-repairCrew(b).length;
- if(need<=0){toast('🔨 已有 3 名村民修復中（上限）');return 0;}
+ if(need<=0){toast('🔨 已有 5 名村民修復中（上限，合計效率 270%），其餘村民不加入、繼續原工作');return 0;}
  const c=entityCenter(b);
- const cands=S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.hp>0&&u.repairId!==b.id&&!['flee','attack','hunt'].includes(u.state))
-  .sort((a,x)=>(dist(a,c)+(a.state==='idle'?0:6))-(dist(x,c)+(x.state==='idle'?0:6)));
+ /* v5.8 指定村民優先：有選取村民就只派選取者（士兵/領主不修復）；
+    沒選取才由面板派工，且真正閒置者優先、其次最近者，修完都恢復原工作 */
+ const selV=selectedVillagers().filter(u=>u.repairId!==b.id&&!['flee','attack','hunt'].includes(u.state));
+ const pool=selV.length?selV:S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.hp>0&&u.repairId!==b.id&&!['flee','attack','hunt','toBuild','building','toRepair','repair'].includes(u.state));
+ const cands=pool.slice()
+  .sort((a,x)=>(dist(a,c)+((a.state==='idle'&&a.job==='idle')?0:a.state==='idle'?3:9))-(dist(x,c)+((x.state==='idle'&&x.job==='idle')?0:x.state==='idle'?3:9)));
  let n=0;for(const u of cands){if(n>=need)break;if(commandRepair(u,b,repairCrew(b).length))n++;}
  toast(n?'🔨 已派 '+n+' 名村民修復'+BUILD[b.type].n+'（費用約 '+costText(repairFullCost(b))+'，依恢復比例扣除）'
    :'🧑‍🌾 沒有可用村民（都在逃跑／戰鬥中）');
@@ -2769,7 +2969,7 @@ function updateRepairs(dt){
  const groups=new Map();
  for(const u of S.units){
   if(u.type!=='villager'||u.hp<=0||!u.repairId)continue;
-  if(u.state!=='repair'&&u.state!=='toRepair'){u.repairId=null;continue;} // 被改派/逃跑/停止 → 取消修復
+  if(u.state!=='repair'&&u.state!=='toRepair'){u.repairId=null;continue;} // 被新指令改派/逃跑 → 取消修復（新指令優先）
   const b=getById(S.buildings,buildingById,u.repairId);
   if(!b||b.hp<=0||b.owner!==u.owner||b.type==='townhall'){
    stopRepair(u,b&&b.hp<=0?'🔨 建築已摧毀，無法修復':'待命');continue;}
@@ -2779,33 +2979,34 @@ function updateRepairs(dt){
   crew.sort((a,c)=>(a.repairSeq||0)-(c.repairSeq||0));
   const name=BUILD[b.type]?BUILD[b.type].n:'建築';
   const sinceHit=S.playT-(b.lastHitAt===undefined?-1e9:b.lastHitAt);
-  if(sinceHit<REPAIR.hitPause){ // 受攻擊後 5 秒內禁修（村民在旁等待，不回血）
-   crew.forEach(u=>{u.task='⏳ '+name+'剛受攻擊，'+Math.ceil(REPAIR.hitPause-sinceHit)+' 秒後才能修復';u.anim+=dt*1.2;});
-   continue;}
-  const eff=crew.slice(0,REPAIR.maxCrew).reduce((sum,u,i)=>sum+REPAIR.eff[i],0);
-  let heal=Math.min(b.maxhp*REPAIR.rate*eff*dt,b.maxhp-b.hp);
+  const hitMul=sinceHit<REPAIR.hitWindow?REPAIR.hitEff:1; // V3.1.3 受擊5秒內效率50%（不禁修）
+  const eff=crew.slice(0,REPAIR.maxCrew).reduce((sum,u,i)=>sum+REPAIR.eff[i],0)*hitMul;
+  let heal=Math.min(b.maxhp*repairRateOf(b)*eff*dt,b.maxhp-b.hp);
   const base=repairBuildCost(b),pool=b.owner==='player'?S.res:(kingdomOf(b.owner)||{}).res;
   if(!pool){crew.forEach(u=>stopRepair(u));continue;}
   let scale=1; // 資源只夠一部分 → 修到資源耗盡為止，然後自動停止
   for(const[k,v]of Object.entries(base)){const need=v*REPAIR.costFrac*(heal/b.maxhp);
    if(need>0)scale=Math.min(scale,(pool[k]||0)/need);}
-  if(scale<=0){crew.forEach(u=>stopRepair(u,'❌ 資源不足，停止修復'+name));
-   if(b.owner==='player')toast('❌ 資源不足，村民停止修復'+name+'（修滿需約 '+costText(repairFullCost(b))+'）');
+  if(scale<=0){ // V3.1.3 資源不足：原地暫停等待，補足後自動繼續（不解散、不集體待機）
+   crew.forEach(u=>{u.task='⏸ 資源不足，暫停修復'+name+'（補足自動繼續）';u.anim+=dt*.6;});
+   if(b.owner==='player'&&!b.repairPaused){b.repairPaused=true;
+    toast('⏸ 資源不足，暫停修復'+name+'（修滿需約 '+costText(repairFullCost(b))+'，補足後自動繼續）');}
    continue;}
+  b.repairPaused=false;
   heal*=Math.min(1,scale);
   for(const[k,v]of Object.entries(base))pool[k]=Math.max(0,(pool[k]||0)-v*REPAIR.costFrac*(heal/b.maxhp));
   b.hp=Math.min(b.maxhp,b.hp+heal);
   crew.forEach((u,i)=>{u.anim+=dt*4.5;u.workT+=dt;
    u.face=(b.x+b.w/2-u.x)-(b.y+b.h/2-u.y)>=0?1:-1;
-   u.task='🔨 修復'+name+'中（'+Math.round(b.hp/b.maxhp*100)+'%・效率 '+Math.round(REPAIR.eff[Math.min(i,2)]*100)+'%）';
+   u.task='🔨 修復'+name+'中（'+Math.round(b.hp/b.maxhp*100)+'%・效率 '+Math.round(REPAIR.eff[Math.min(i,4)]*hitMul*100)+'%'+(hitMul<1?'・受擊減半，剩 '+Math.ceil(REPAIR.hitWindow-sinceHit)+' 秒':'')+'）';
    if(Math.random()<dt*5)spawnParticle({x:b.x+rnd(0,b.w),y:b.y+rnd(0,b.h)-.4,vx:rnd(-.7,.7),vy:-rnd(.4,1.1),grav:2.6,t:0,life:.55,
     color:['#d9b878','#b8b0a0','#e8dcc0'][i%3],r:2.4});}); // 木屑/石屑/灰塵
   if(b.owner==='player'&&Math.random()<dt*.8)beep(230,.045,'square'); // 鐵鎚敲打聲（低頻率）
-  if(b.hp>=b.maxhp-.001){b.hp=b.maxhp;b.burnT=0;
+  if(b.hp>=b.maxhp-.001){b.hp=b.maxhp;b.burnT=0;b.repairPaused=false;
    repairCrew(b).forEach(u=>stopRepair(u,'✅ '+name+'修復完成'));
    if(b.owner==='player'){toast('✅ '+name+'修復完成（100%）');beep(760,.12);logEvent('🔨 '+name+'修復完成');refreshUI();}}
-  else if(scale<1){crew.forEach(u=>stopRepair(u,'❌ 資源不足，停止修復'+name));
-   if(b.owner==='player')toast('❌ 資源不足，村民停止修復'+name);}
+  else if(scale<1){crew.forEach(u=>{u.task='⏸ 資源不足，暫停修復'+name+'（補足自動繼續）';}); // 下一刻 scale=0 進入暫停等待
+   if(b.owner==='player'&&!b.repairPaused){b.repairPaused=true;toast('⏸ 資源不足，暫停修復'+name+'（補足後自動繼續）');}}
  }
  // 受損特效粒子：血量越低煙越多，<35% 起火（修復回升後自動減少至消失）
  for(const b of S.buildings){
@@ -2956,7 +3157,7 @@ function commandHunt(u,animal,slot,auto){
  if(!animal||animal.hp<=0)return false;
  if(u.type==='villager'&&u.stance==='pacifist'&&u.owner==='player'&&!auto){
    toast('🕊️ '+unitLabel(u)+' 是禁止戰鬥模式，先在面板切換行為模式');return false;}
- releaseReservation(u);u.fishId=null;u.resume=null;u.counterTarget=null;u.lastAttacker=null;u.attackMove=false;u.retreating=false;
+ clearTempWork(u);releaseReservation(u);u.fishId=null;u.resume=null;u.counterTarget=null;u.lastAttacker=null;u.attackMove=false;u.retreating=false;
  u.state='hunt';u.huntId=animal.id;u.carcassId=null;u.slot=(slot||0)*2.1+u.id%3;
  u.task='🏹 狩獵'+ANIMALS[animal.species].n;u.manual=auto?0:60;u.retryT=0;
  moveTo(u,animal.x,animal.y);return true;}
@@ -3189,7 +3390,7 @@ function commandFish(u,fish,auto){
  if(!fish||u.type!=='villager')return false;
  if(isBigFish(fish)){if(u.owner==='player'&&!auto)toast('🐋 深海大魚（'+fishName(fish)+'）在外海深水區，岸邊釣不到：在海岸蓋漁夫小屋派漁船出海捕撈（12 秒得 20 食物）');return false;}
  if(isIceAt(fish.x,fish.y)){if(u.owner==='player'&&!auto)toast('🧊 這片水域已結冰，暫停捕魚（冰面可通行，速度 85%）');return false;}
- releaseReservation(u);u.huntId=null;u.carcassId=null;
+ clearTempWork(u);releaseReservation(u);u.huntId=null;u.carcassId=null;
  u.job='fisher';u.fishId=fish.id;u.state='toFish';
  u.task='🎣 前往岸邊釣魚';u.manual=auto?0:60;u.retryT=0;
  const spot=shoreSpotForFish(u,fish);
@@ -3308,7 +3509,7 @@ function applyJobStats(u){ // 獵人/村民屬性切換（生命比例保留）
 function setJob(u,job){
  if(job==='hunter'&&u.owner==='player'&&!S.tech.hunter){
    toast('🔒 獵人職業需先在研究所研究「狩獵術」（📚40）');beep(180,.15);return false;}
- releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;
+ clearTempWork(u);releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;
  u.job=job;u.state='idle';u.path=[];u.pathPending=false;u.target=null;u.manual=0;u.task=JOBS[job];
  if(u.type==='villager')applyJobStats(u);
  if(u.owner==='player'&&!replaying)CommandBus.record({type:'job',unitId:u.id,job});
@@ -3334,11 +3535,13 @@ function autoAssign(){
  const farmN=Math.min(farms,Math.max(0,Math.floor(n*.3)));
  for(let i=0;i<farmN;i++)plan.push('farm');
  const rest=n-plan.length;
- const mix=[['wood',.34],['food',.3],['stone',.16],['iron',.08],['build',.12]];
+ const mix=[['wood',.46],['food',.3],['stone',.16],['iron',.08]]; /* v5.8 自動分配不再派建築工自動召集施工 */
  mix.forEach(([j,p])=>{for(let i=0;i<Math.round(rest*p);i++)plan.push(j);});
  while(plan.length<n)plan.push('wood');
- vills.forEach((u,i)=>setJob(u,plan[i]||'wood'));
- toast('🤖 已自動分配 '+n+' 位村民工作'+(S.tech.hunter&&n>=6?'（含 1 名獵人）':'')+(fisherN?'（含 '+fisherN+' 名漁夫🎣）':''));beep(660,.1);
+ let busy=0; // 正在建造/修復/逃離的村民不被自動分配拉走，完工後依記憶恢復
+ vills.forEach((u,i)=>{if(['toBuild','building','toRepair','repair','flee'].includes(u.state)){busy++;return;}
+   setJob(u,plan[i]||'wood');});
+ toast('🤖 已自動分配 '+(n-busy)+' 位村民工作'+(busy?'（'+busy+' 位施工/修復中不打擾）':'')+(S.tech.hunter&&n>=6?'（含 1 名獵人）':'')+(fisherN?'（含 '+fisherN+' 名漁夫🎣）':''));beep(660,.1);
 }
 function villagerThink(u){ // 玩家與三敵國村民共用自主 AI（採集/建造/種植/研究/狩獵）
  if(u.state!=='idle')return;
@@ -3346,10 +3549,10 @@ function villagerThink(u){ // 玩家與三敵國村民共用自主 AI（採集/�
  if(u.hp/u.maxhp<(u.job==='hunter'?.4:.55)){u.task='🏥 生命偏低，在主城附近休養回血';return;} // 受傷先休養，不立刻再出門送死
  const job=u.job;
  if(job==='idle'){u.task='閒置';return;}
- if(job==='build'){
-   const b=ownerBuildings(u.owner).find(b=>b.built<1&&b.hp>0);
-   if(b){u.buildId=b.id;u.state='toBuild';u.task='前往建造'+BUILD[b.type].n;const sp=buildStandPos(b,u.id);moveTo(u,sp.x,sp.y);return;}
-   u.task='等待建造任務';return;
+ if(job==='build'){ // v5.8 建築工不再自動召集：只施工已被指定的建築，沒指派就待命等玩家/敵國 AI 指派
+   const b=u.buildId?getById(S.buildings,buildingById,u.buildId):null;
+   if(b&&b.built<1&&b.hp>0&&b.owner===u.owner){commandBuild(u,b);return;}
+   u.buildId=null;u.task=u.owner==='player'?'等待建造指派（選取後點建造，或點未完成建築）':'等待建造指派';return;
  }
  if(job==='farm'){
    const farms=ownerBuildings(u.owner).filter(b=>b.type==='farm'&&b.built>=1&&b.hp>0);
@@ -3388,7 +3591,8 @@ function villagerThink(u){ // 玩家與三敵國村民共用自主 AI（採集/�
  else u.task='找不到資源';
 }
 function arrive(u){
- if(u.state==='move'){u.state='idle';u.attackMove=false;u.retreating=false;u.task=u.type==='villager'?JOBS[u.job]:(u.stance==='defensive'?'防守警戒':'守衛');}
+ if(u.state==='move'){u.state='idle';u.attackMove=false;u.retreating=false;u.task=u.type==='villager'?JOBS[u.job]:(u.stance==='defensive'?'防守警戒':'守衛');
+   if(u.type==='villager'&&u.workMem)resumeWork(u);}
  else if(u.state==='toNode'){
    const n=getById(S.nodes,nodeById,u.nodeId);
    if(!n||n.amt<=0){u.state='idle';return;}
@@ -3404,10 +3608,10 @@ function arrive(u){
        floater(u.x,u.y-1,'+'+amt+' '+(RES_PLAIN[u.carry]||''),'#fff3b0');beep(880,.07);}
      else{const k=kingdomOf(u.owner);if(k)k.res[u.carry]=(k.res[u.carry]||0)+amt;}
    }
-   u.carry=null;u.carryAmt=0;
+   u.carry=null;u.carryAmt=0;u.workState='unload'; // 卸貨完成
    const car=u.carcassId?getById(S.carcasses,carcassById,u.carcassId):null;
    if(car&&car.food-car.reserved>0){u.state='toCarcass';u.task='回去採集獵物';moveTo(u,car.x,car.y);}
-   else{u.carcassId=null;u.state='idle';}
+   else{u.carcassId=null;u.state='idle';if(u.workMem)resumeWork(u);}
  }
  else if(u.state==='toFish'){
    const f=(S.fish||[]).find(x=>x.id===u.fishId);
@@ -3432,9 +3636,10 @@ function arrive(u){
  }
  else if(u.state==='toBuild'){
    const b=getById(S.buildings,buildingById,u.buildId);
-   if(!b||b.built>=1){u.state='idle';return;}
-   if(dist(u,{x:b.x+b.w/2,y:b.y+b.h/2})>Math.max(b.w,b.h)/2+1.7){const sp=buildStandPos(b,u.id);moveTo(u,sp.x,sp.y);return;}
-   u.state='building';u.task='建造'+BUILD[b.type].n+'中';
+   if(!b||b.built>=1){finishBuildTask(u);return;} // 已完工/消失：恢復原工作，不待機
+   if(dist(u,{x:b.x+b.w/2,y:b.y+b.h/2})>Math.max(b.w,b.h)/2+1.7){
+     const sp=buildStandPos(b,Math.max(0,buildCrewOf(b).indexOf(u)));moveTo(u,sp.x,sp.y);return;}
+   u.state='building';u.task='🔨 建造'+BUILD[b.type].n+'中';syncWorkState(u);
  }
  else if(u.state==='toRepair'){
    const b=getById(S.buildings,buildingById,u.repairId);
@@ -3510,7 +3715,8 @@ function soldierCounterCheck(u){ // 被攻擊自動鎖定攻擊者反擊
  engageTarget(u,a,'⚔️ 反擊');
 }
 function updateUnit(u,dt){
- if(u.inCave)return; // 洞穴戰鬥中：由洞穴地圖更新，外部王國照常運作
+ if(u.inCave)return;
+ syncWorkState(u); // v5.8 每位村民獨立工作狀態 // 洞穴戰鬥中：由洞穴地圖更新，外部王國照常運作
  if(u.hp<=0){u.dead+=dt;return;}
  u.flash=Math.max(0,u.flash-dt*4);u.atkCool-=dt;u.manual=Math.max(0,u.manual-dt);
  u.atkAnimT=Math.max(0,(u.atkAnimT||0)-dt);u.pounceCd=Math.max(0,(u.pounceCd||0)-dt);u.hurtT=Math.max(0,(u.hurtT||0)-dt);
@@ -3629,14 +3835,22 @@ function updateUnit(u,dt){
      if(b)moveTo(u,b.x+b.w/2,b.y+b.h/2);else u.state='idle';
    }
  }
- if(u.state==='building'){
+ if(u.state==='building'){ // v5.8 多人施工遞減效率：第1~5名 100/70/50/30/20%，每棟最多5人
    const b=getById(S.buildings,buildingById,u.buildId);
-   if(!b||b.built>=1){u.state='idle';return;}
-   u.anim+=dt*4;b.built+=dt/14;
+   if(!b||b.built>=1){finishBuildTask(u);return;}
+   u.anim+=dt*4;
+   const crew=buildCrewOf(b).filter(x=>x.state==='building');
+   const rank=Math.max(0,crew.indexOf(u));
+   const eff=rank<BUILD_EFF.length?BUILD_EFF[rank]:0;
+   b.built+=dt/14*eff;
+   u.task='🔨 建造'+BUILD[b.type].n+'中（'+Math.min(100,Math.round(b.built*100))+'%・效率 '+Math.round(eff*100)+'%・'+crew.length+' 人施工）';
    if(Math.random()<dt*4)spawnParticle({x:b.x+rnd(0,b.w),y:b.y+rnd(0,b.h)-.5,vx:0,vy:-.6,t:0,life:.7,color:'#e8d5a8',r:3});
-   if(b.built>=1){b.built=1;u.state='idle';
-     if(b.owner==='player'){S.stats.built++;toast('✅ '+BUILD[b.type].n+' 建造完成！');beep(740,.15);
-       logEvent('🏗️ '+BUILD[b.type].n+' 完成');checkQuest();refreshUI();}}
+   if(b.built>=1){b.built=1;
+     const doneCrew=buildCrewOf(b); // 只結束這棟的施工村民，各自恢復原工作
+     if(b.owner==='player'){S.stats.built++;toast('✅ '+BUILD[b.type].n+' 建造完成！施工村民恢復原工作');beep(740,.15);
+       logEvent('🏗️ '+BUILD[b.type].n+' 完成');checkQuest();}
+     doneCrew.forEach(x=>finishBuildTask(x,'✅ '+BUILD[b.type].n+'建造完成，恢復原工作'));
+     if(b.owner==='player')refreshUI();}
  }
  if(u.state==='farming'){
    const f=getById(S.buildings,buildingById,u.farmId);
@@ -3859,7 +4073,8 @@ function updateUnit(u,dt){
    if(e){fleeToSafety(u,e,'逃離敵人，回主城！');
      if(u.owner==='player')toast('⚠️ 村民遭遇敵人，正在逃回主城！');}
  }
- if(u.state==='flee'&&!u.path.length&&!u.pathPending){u.state='idle';u.task='待命';}
+ if(u.state==='flee'&&!u.path.length&&!u.pathPending){u.state='idle';u.task='待命';
+   if(u.type==='villager'&&u.workMem)resumeWork(u);} // v5.8 逃離結束恢復原工作
 }
 /* ---------- 統一戰鬥計算引擎 ----------
  實際傷害 = max(1, floor(攻擊力 × 傷害倍率 − 目標防禦力))
@@ -4166,31 +4381,68 @@ function attackDirectionText(k){ // 已偵察到敵國主城才給精確方向�
  const dirs=['東','東北','北','西北','西','西南','南','東南'];
  const dir=dirs[Math.round(((deg+360)%360)/45)%8];
  return '斥候回報：將從'+dir+'方向進攻';}
-function hideWarBanner(){const w=document.getElementById('warWarn');if(w)w.style.display='none';}
-function showWarBanner(k,phase,secs){ // 顯示目前全部預警/入侵中的同盟國（參數保留相容舊呼叫）
- const w=document.getElementById('warWarn');if(!w)return;
+/* v5.7 敵軍通知顯示規則：大通知只在「新事件」時展開一次、顯示 15 秒自動收起
+   （預警開始、正式進攻、讀檔時已有戰事、玩家點小圖示重看），也可點 ✕ 立即收起；
+   收起後只留上方小圖示（預警顯示倒數秒數、進攻顯示進攻中），不再整場擋住面板。
+   預警倒數的逐幀更新、單國被擊退/取消後的名單更新只改內容，不重新展開、不延長 15 秒；
+   全部戰事結束時大通知與小圖示一起隱藏。 */
+const WAR_BANNER_SHOW_MS=15000;
+let warBanner={expanded:false,timer:0,sig:'',phase:''};
+function warBannerEls(){return{w:document.getElementById('warWarn'),
+ body:document.getElementById('warWarnBody'),mini:document.getElementById('warWarnMini')};}
+function hideWarBanner(){ // 戰事全部結束/新局：大通知與小圖示一起隱藏並清計時
+ clearTimeout(warBanner.timer);warBanner={expanded:false,timer:0,sig:'',phase:''};
+ const e=warBannerEls();if(e.w)e.w.style.display='none';if(e.mini)e.mini.style.display='none';}
+function collapseWarBanner(){ // 收起大通知，只留小圖示（戰事仍在才顯示）
+ clearTimeout(warBanner.timer);warBanner.timer=0;warBanner.expanded=false;
+ const e=warBannerEls();if(e.w)e.w.style.display='none';
+ if(e.mini)e.mini.style.display=(typeof S!=='undefined'&&S&&warGroup().length)?'flex':'none';}
+function expandWarBanner(){ // 展開大通知，15 秒後自動收起為小圖示
+ const e=warBannerEls();if(!e.w)return;
+ warBanner.expanded=true;e.w.style.display='block';if(e.mini)e.mini.style.display='none';
+ clearTimeout(warBanner.timer);
+ warBanner.timer=setTimeout(()=>{if(warBanner.expanded)collapseWarBanner();},WAR_BANNER_SHOW_MS);}
+function showWarBanner(k,phase,secs,notify){ // 顯示目前全部預警/入侵中的同盟國（前三參數保留相容舊呼叫；notify=新事件才展開）
+ const e=warBannerEls();if(!e.w||!e.body)return;
  const group=warGroup();
- if(!group.length){w.style.display='none';return;}
+ if(!group.length){hideWarBanner();return;}
  const warn=group.filter(g=>g.atkState==='warn');
- const names=group.map(g=>'<span class="kDot" style="background:'+KINGDOMS[g.id].color+'"></span>'+kNameHTML(g.id)).join('＋');
- const dirs=group.map(g=>g.warnDir?KINGDOMS[g.id].icon+KINGDOMS[g.id].n+'：'+g.warnDir:'').filter(Boolean).join('；');
- const border=group.length>1?'#c0392b':KINGDOMS[group[0].id].color;
- w.style.display='block';w.style.borderColor=border;
- w.style.boxShadow='0 6px 20px '+border+'66';
- if(warn.length){
-   const secsLeft=Math.max(0,Math.ceil(Math.min.apply(null,warn.map(g=>g.warnT))));
-   w.innerHTML='⚠️ '+(group.length>1?'敵方同盟戰爭預警（'+group.length+' 國同時進攻）':'戰爭預警')+'：'+names
-     +' 將在 <b>'+secsLeft+' 秒</b>後進攻！'
-     +'<small>'+dirs+'・備好士兵與箭塔，村民先撤回主城附近</small>';
- }else{
-   w.innerHTML='⚔️ '+names+(group.length>1?' 同盟進攻中':' 進攻中')+'！守住主城'
-     +'<small>'+dirs+'・箭塔與士兵會自動迎戰；擊退後敵軍須休整重募，不會立刻再來</small>';
+ const secsLeft=warn.length?Math.max(0,Math.ceil(Math.min.apply(null,warn.map(g=>g.warnT)))):0;
+ const curPhase=warn.length?'warn':'invade';
+ const sig=curPhase+'|'+group.map(g=>g.id+':'+g.atkState).join(',')+'|'+secsLeft
+   +'|'+group.map(g=>g.warnDir||'').join(';');
+ if(sig!==warBanner.sig){ // 內容真的變了才重繪（預警倒數每秒一次，不再逐幀重建 DOM）
+   warBanner.sig=sig;
+   const names=group.map(g=>'<span class="kDot" style="background:'+KINGDOMS[g.id].color+'"></span>'+kNameHTML(g.id)).join('＋');
+   const dots=group.map(g=>'<span class="kDot" style="background:'+KINGDOMS[g.id].color+'"></span>').join('');
+   const dirs=group.map(g=>g.warnDir?KINGDOMS[g.id].icon+KINGDOMS[g.id].n+'：'+g.warnDir:'').filter(Boolean).join('；');
+   const border=group.length>1?'#c0392b':KINGDOMS[group[0].id].color;
+   e.w.style.borderColor=border;e.w.style.boxShadow='0 6px 20px '+border+'66';
+   if(e.mini){e.mini.style.borderColor=border;e.mini.style.boxShadow='0 4px 14px '+border+'66';}
+   if(warn.length){
+     e.body.innerHTML='⚠️ '+(group.length>1?'敵方同盟戰爭預警（'+group.length+' 國同時進攻）':'戰爭預警')+'：'+names
+       +' 將在 <b>'+secsLeft+' 秒</b>後進攻！'
+       +'<small>'+dirs+'・備好士兵與箭塔，村民先撤回主城附近（15 秒後自動收起）</small>';
+     if(e.mini)e.mini.innerHTML='⚠️ '+dots+secsLeft+' 秒後進攻';
+   }else{
+     e.body.innerHTML='⚔️ '+names+(group.length>1?' 同盟進攻中':' 進攻中')+'！守住主城'
+       +'<small>'+dirs+'・箭塔與士兵會自動迎戰；擊退後敵軍須休整重募，不會立刻再來（15 秒後自動收起）</small>';
+     if(e.mini)e.mini.innerHTML='⚔️ '+dots+'進攻中';
+   }
  }
+ warBanner.phase=curPhase;
+ if(notify||(!warBanner.expanded&&e.w.style.display!=='block'
+     &&(!e.mini||e.mini.style.display!=='flex')))expandWarBanner();
+ else if(!warBanner.expanded){e.w.style.display='none';if(e.mini)e.mini.style.display='flex';}
 }
+{const e=warBannerEls(); // ✕ 立即收起；點小圖示重新展開 15 秒（內容以目前戰況重算）
+ const c=document.getElementById('warWarnClose');
+ if(c)c.addEventListener('click',ev=>{ev.stopPropagation();collapseWarBanner();});
+ if(e.mini)e.mini.addEventListener('click',()=>showWarBanner(null,null,0,true));}
 function startWarning(list){ // 單國或同盟多國同時進入 60 秒預警
  const group=Array.isArray(list)?list:[list];
  group.forEach(k=>{k.atkState='warn';k.warnT=WARN_SECONDS;k.warnDir=attackDirectionText(k);});
- showWarBanner(group[0],'warn',WARN_SECONDS);
+ showWarBanner(group[0],'warn',WARN_SECONDS,true); // v5.7 新事件：大通知展開 15 秒後自動收起為小圖示
  toast('⚠️ '+(group.length>1?'敵方同盟戰爭預警：':'戰爭預警：')+allianceNames(group)
    +' 60 秒後'+(group.length>1?'同時':'')+'進攻！'
    +group.map(k=>KINGDOMS[k.id].n+' '+k.warnDir).join('；'));
@@ -4201,7 +4453,7 @@ function endInvasion(k,retreated){
  // 下一波預警時間 = max(戰敗休整, 上波出發+間隔-60秒預警)，保證間隔與休整都不被壓縮
  const byInterval=k.launchT+(k.nextInterval||sampleInterval(k))-WARN_SECONDS-S.playT;
  k.waveT=Math.max(cfg.rest,byInterval);
- showWarBanner(k,'invade',0); // 同盟他國仍在進攻時橫幅保留並只列剩餘國，全部結束才隱藏
+ showWarBanner(k,'invade',0); // v5.7 只更新名單（他國仍進攻時小圖示/已展開通知改列剩餘國，不重新展開），全部結束才隱藏
  if(k.alive){toast(retreated?'🏳️ '+KINGDOMS[k.id].n+'久攻不下撤退休整，重新招募軍隊中'
    :'🎉 擊退'+KINGDOMS[k.id].icon+KINGDOMS[k.id].n+'！敵軍休整重募中，短時間不會再來');
   logEvent((retreated?'🏳️ ':'🎉 擊退')+KINGDOMS[k.id].n+'，敵軍休整重募');beep(660,.2);}
@@ -4296,7 +4548,7 @@ function kingdomThink(k){
      let have=vills.filter(u=>u.job===j).length;
      for(const u of vills){if(have>=desired)break;
        if(u.job===j||u.job==='build'||deficitJobs.includes(u.job))continue;
-       if(['repair','toRepair','flee','attack'].includes(u.state))continue;
+       if(['repair','toRepair','toBuild','building','flee','attack'].includes(u.state))continue;
        if(u.job==='research'&&deficitJobs.includes('research'))continue;
        u.job=j;u.state='idle';u.target=null;have++;}}}
  { // V2.8.2 勞力再平衡：過剩職業調往缺額職業，避免某資源長期無人採集卡住發展（同採集規則）
@@ -4307,22 +4559,25 @@ function kingdomThink(k){
      while((counts[j]||0)<desired&&moves>0){
        const donor=vills.find(u=>u.job!==j&&u.job!=='build'&&ratios[u.job]!==undefined
          &&(counts[u.job]||0)>Math.round(ratios[u.job]*vills.length)+1
-         &&!['repair','toRepair','flee','attack'].includes(u.state));
+         &&!['repair','toRepair','toBuild','building','flee','attack'].includes(u.state));
        if(!donor)break;
        counts[donor.job]--;donor.job=j;donor.state='idle';donor.target=null;counts[j]=(counts[j]||0)+1;moves--;}}}
  const jobCounts={};for(const u of vills)jobCounts[u.job]=(jobCounts[u.job]||0)+1;
- let builderAssigned=(jobCounts.build||0)>0;
+ let builderAssigned=!!(unbuilt&&buildCrewOf(unbuilt).length); // v5.8 敵國同規則：只指派指定村民施工
  for(const u of vills){
    if(u.state!=='idle')continue;
    if(u.job!=='idle'&&!(u.job==='build'&&!unbuilt))continue; // v4.8 完工建築工轉回採集，不閒置等下一棟
-   if(unbuilt&&!builderAssigned){u.job='build';jobCounts.build=1;builderAssigned=true;continue;}
+   if(unbuilt&&!builderAssigned){if(commandBuild(u,unbuilt,0))builderAssigned=true;continue;}
    let best='wood',bestDef=-1;
    for(const[j,r]of Object.entries(ratios)){
      const deficit=r*vills.length-(jobCounts[j]||0);
      if(deficit>bestDef){bestDef=deficit;best=j;}}
    u.job=best;jobCounts[best]=(jobCounts[best]||0)+1;
  }
- // v3.5 敵國修復：優先城牆/城門/箭塔與重要生產建築；主城禁修；速度/成本/5秒禁修與玩家相同
+ if(unbuilt&&!builderAssigned){ // 施工者陣亡/逃離後補指派一位閒置狀態村民（保留原職業、完工恢復），不打斷忙碌採集者
+  const cand=vills.filter(u=>u.state==='idle'&&u.hp>0).sort((a,c)=>dist(a,entityCenter(unbuilt))-dist(c,entityCenter(unbuilt)))[0];
+  if(cand&&commandBuild(cand,unbuilt,0))builderAssigned=true;}
+ // V3.1.3 敵國修復：優先城牆/城門/箭塔與重要生產建築；主城禁修；速率/效率/成本/受擊減半與玩家相同
  {const repairPrio={wall:0,gate:0,tower:1,barracks:2,archery:2,fishhut:2,dock:2,market:2,institute:2,healtower:2,warehouse:3,house:4,farm:4,well:4};
   const damaged=mineB.filter(b=>isRepairable(b))
    .sort((a,c)=>(repairPrio[a.type]??5)-(repairPrio[c.type]??5)||a.hp/a.maxhp-c.hp/c.maxhp);
@@ -4332,8 +4587,8 @@ function kingdomThink(k){
    if(need<=0)continue;
    const full=repairFullCost(b); // 資源連四分之一修復費都付不起就不派人，避免反覆空跑
    if(!Object.entries(full).every(([rk,rv])=>(k.res[rk]||0)>=rv*.25))continue;
-   const cands=vills.filter(u=>u.hp>u.maxhp*.55&&u.repairId!==b.id&&!['flee','attack','hunt','repair','toRepair'].includes(u.state))
-    .sort((a,c)=>dist(a,entityCenter(b))-dist(c,entityCenter(b)));
+   const cands=vills.filter(u=>u.hp>u.maxhp*.55&&u.repairId!==b.id&&!['flee','attack','hunt','repair','toRepair','toBuild','building'].includes(u.state))
+    .sort((a,c)=>(dist(a,entityCenter(b))+((a.state==='idle'&&a.job==='idle')?0:a.state==='idle'?3:9))-(dist(c,entityCenter(b))+((c.state==='idle'&&c.job==='idle')?0:c.state==='idle'?3:9))); // 閒置者優先，不集體停工
    for(const u of cands){if(need<=0)break;
     if(commandRepair(u,b,repairCrew(b).length)){need--;budget--;}}}}
  // v3.5 敵國傷兵回治癒塔：安全時（非進攻/非戰鬥）低血士兵回主城集結區治療，痊癒回防區
@@ -4380,9 +4635,10 @@ function kingdomThink(k){
      const shoreB=want==='fishhut'||want==='dock';
      const placeWant=(bx,by)=>{pay(buildCost(want,k.id),k.res);
        const b=addBuilding(want,bx,by,k.id,false);b.built=.01;
-       const builder=vills.find(u=>u.job==='build')||vills[0];
-       if(builder){builder.job='build';builder.buildId=b.id;builder.state='toBuild';
-         builder.task='前往建造'+BUILD[want].n;const sp=buildStandPos(b,builder.id);moveTo(builder,sp.x,sp.y);}
+       const builder=vills.filter(u=>!['flee','attack','hunt','toBuild','building','toRepair','repair'].includes(u.state))
+         .sort((a,c)=>((a.state==='idle'&&a.job==='idle'?0:a.state==='idle'?3:9)+dist(a,entityCenter(b)))
+           -((c.state==='idle'&&c.job==='idle'?0:c.state==='idle'?3:9)+dist(c,entityCenter(b))))[0];
+       if(builder)commandBuild(builder,b,0); // v5.8 只指派一位指定村民，其餘繼續採集，完工恢復原工作
        if(isExplored(th.x,th.y))logEvent('👁️ '+KINGDOMS[k.id].n+' 正在擴建'+BUILD[want].n+(shoreB&&has('fishhut')>=1?'（海岸出海）':''));
        return true;};
      let placed=false;
@@ -4474,7 +4730,7 @@ function launchWave(k){ // 只在 60 秒預警結束後出發；士兵皆為先�
  k.wave++;S.stats.waves++;
  k.atkState='invade';k.invadeT=0;k.launchT=S.playT;k.nextInterval=sampleInterval(k);
  S.globalCdT=diffCfg().global;S.lastLaunchT=S.playT; // 全域冷卻：其他敵國冷卻結束前不得預警/進攻
- showWarBanner(k,'invade',0);
+ showWarBanner(k,'invade',0,true); // v5.7 正式進攻是新事件：大通知再展開一次、15 秒後自動收起為小圖示
  if(!S.kingdoms.some(o=>o!==k&&o.alive&&o.atkState==='warn')){ // 同盟最後一國出發才跳提示，避免逐國覆蓋
    const grp=warGroup();
    const total=S.units.filter(u=>u.hp>0&&u.order==='attack'&&u.type!=='monk'&&grp.some(g=>g.id===u.owner)).length; // v4.7 不含聖僧
@@ -4743,15 +4999,15 @@ function tryPlace(type,tx,ty,keepPlacing,opts){opts=opts||{};
      :'❌ 這裡不能建造（地形／重疊／資源點）');
    beep(180,.15);return false;}
  pay(cost);const b=addBuilding(type,tx,ty,'player',false,opts.dims);b.built=.01;b.rot=opts.rot||0;
- // 從村民面板進來時，被選取的村民一定會被指派為建築工去施工；
- // 若只選 1 位，再補 1 位最近的村民幫忙（維持原本 2 人施工速度）。
+ /* v5.8 建造指令獨立分配：只有玩家選取的村民施工（以 Unit ID 指派、最多5人），
+    不廣播、不自動補人；未選取村民與超出5人的村民繼續原本工作。
+    沒選村民就放置時不拉人，之後選村民點未完成建築即可指派施工。 */
  const chosen=buildCrew.filter(u=>S.units.includes(u)&&u.owner==='player'&&u.type==='villager'&&u.hp>0);
- const nearest=S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.hp>0).sort((a,c)=>dist(a,b)-dist(c,b));
- const vills=chosen.slice();
- for(const u of nearest){if(vills.length>=Math.max(2,chosen.length))break;if(!vills.includes(u))vills.push(u);}
- vills.forEach((u,i)=>{u.job='build';u.buildId=b.id;u.state='toBuild';u.task='前往建造'+def.n;u.manual=25;const sp=buildStandPos(b,i);moveTo(u,sp.x,sp.y);});
+ const vills=chosen.slice(0,BUILD_MAX_CREW);
+ let assigned=0;vills.forEach((u,i)=>{if(commandBuild(u,b,i))assigned++;});
  if(!replaying)CommandBus.record({type:'place',building:type,tx,ty,crewIds:vills.map(u=>u.id)});
- const crewTxt=chosen.length?chosen.length+' 位村民已指派為建築工':vills.length+' 位村民施工中';
+ const crewTxt=assigned?assigned+' 位選取村民施工中（完工恢復原工作）'
+   :'尚未指派村民施工（選村民點這棟未完成建築即可施工）';
  toast('🏗️ 開始建造'+(type==='wall'||type==='gate'?WALL_TIERS[b.tier].n+(type==='gate'?'城門':''):def.n)+'，'+crewTxt+
    (type==='wall'?'（可繼續選下一段，或按取消建造結束）':type==='gate'?'（建成後預設關閉，點城門面板可開啟）':''));beep(560,.12);
  if(!keepPlacing){endPlacing();buildMenu=false;buildCrew=[];}
@@ -4806,8 +5062,9 @@ function planInfo(){ // 即時預覽資訊：格數/可建格/所需資源/預�
    if(st==='ok'){pay(unit,pool);valid++;
      Object.entries(unit).forEach(([k,v])=>cost[k]=(cost[k]||0)+v);}
    states.push(st);}
- const crew=Math.max(2,buildCrew.filter(u=>u.hp>0).length);
- const secs=valid?Math.ceil(valid*14/crew):0; // 每格施工 14 秒/人（與 simulate building 一致）
+ const crew=Math.min(BUILD_MAX_CREW,buildCrew.filter(u=>u.hp>0&&u.type==='villager').length);
+ const effSum=BUILD_EFF.slice(0,crew).reduce((a,v)=>a+v,0);
+ const secs=valid&&effSum?Math.ceil(valid*14/effSum):0; // v5.8 依選取施工人數與遞減效率估算（沒選村民不自動派人）
  bp.info={tiles,states,valid,total:tiles.length,cost,unit,secs,crew,dims,
    allOk:tiles.length>0&&valid===tiles.length};
  bp.infoT=performance.now();return bp.info;}
@@ -4855,11 +5112,11 @@ function placeWallTiles(tiles){ // 確認後才逐格扣費生成（跳過紅色
    if(!canAfford(cost)||!canPlace('wall',t.x,t.y))continue;
    pay(cost);const b=addBuilding('wall',t.x,t.y,'player',false);b.built=.01;placed++;
    if(!replaying)CommandBus.record({type:'place',building:'wall',tx:t.x,ty:t.y});}
- if(placed){
-   const crew=buildCrew.filter(u=>S.units.includes(u)&&u.hp>0);
-   const vills=(crew.length?crew:S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.hp>0)
-     .sort((a,c)=>dist(a,tiles[0])-dist(c,tiles[0])).slice(0,2));
-   vills.forEach(u=>{u.job='build';u.state='idle';u.manual=25;u.task='建造城牆';});}
+ if(placed){ /* v5.8 城牆同規則：只派選取村民（最多5人）施工第一段，
+     完工後自動接續下一段未完成城牆，全部完工恢復原工作；未選取者不被拉走 */
+   const crew=buildCrew.filter(u=>S.units.includes(u)&&u.hp>0&&u.type==='villager').slice(0,BUILD_MAX_CREW);
+   const first=S.buildings.find(b=>b.owner==='player'&&b.type==='wall'&&b.built<1&&b.hp>0);
+   if(first)crew.forEach((u,i)=>commandBuild(u,first,i));}
  return placed;}
 function placeWallLine(tiles){return placeWallTiles(tiles);} // 相容舊匯出
 function planConfirm(){ // 確認建造：此時才扣資源並正式生成
@@ -4873,7 +5130,7 @@ function planConfirm(){ // 確認建造：此時才扣資源並正式生成
    const placed=placeWallTiles(okTiles),skipped=info.total-placed;
    if(!placed){toast('❌ 無法建造城牆（資源不足或地形/重疊）');beep(180,.15);return false;}
    toast('🧱 已確認建造 '+placed+' 段'+WALL_TIERS[wallTierForEra(S.era)].n+
-     (skipped?'（跳過 '+skipped+' 格紅色不可建）':'')+'，村民施工中；可繼續選下一段');
+     (skipped?'（跳過 '+skipped+' 格紅色不可建）':'')+(buildCrew.filter(u=>u.hp>0&&u.type==='villager').length?'，選取村民施工中':'，尚未指派村民（選村民點城牆施工）')+'；可繼續選下一段');
    beep(560,.12);
    bp.anchor=null;bp.cursor=null;bp.stage='pick';planRecompute();refreshUI();return true;}
  const t=info.tiles[0];
@@ -4964,7 +5221,7 @@ function upgradeWall(b){
  for(let i=0;i<14;i++)spawnParticle({x:b.x+.5+rnd(-.4,.4),y:b.y+.5+rnd(-.3,.3),vx:rnd(-.6,.6),vy:-rnd(.6,1.4),grav:2,t:0,life:.7,color:'#ffd98a',r:3});
  toast('🧱 已升級為'+WALL_TIERS[b.tier].n+'（'+WALL_TIERS[b.tier].era+'）❤️'+b.hp+'/'+b.maxhp+' 🛡️'+b.def);
  beep(880,.15);refreshUI();return true;}
-function repairCost(b){return repairFullCost(b);} // v3.5 修滿預估費用（建造成本40%×損傷比例）
+function repairCost(b){return repairFullCost(b);} // V3.1.3 修滿預估費用（建造成本25%×損傷比例）
 function repairWall(b){ // v3.5 起改派村民修復，不再付費瞬間回滿
  if(!b||b.owner!=='player')return false;
  return assignRepairers(b)>0;}
@@ -5061,6 +5318,8 @@ function demolishBuilding(b){
  Object.entries(qr).forEach(([k,v])=>S.res[k]=(S.res[k]||0)+v);
  // 釋放相關單位：施工/耕作/研究/攻擊此建築者回到待命（之後自主 AI 重新指派）
  for(const u of S.units){
+   if(u.buildId===b.id&&(u.state==='toBuild'||u.state==='building')){u.buildChain=null;finishBuildTask(u,'🏗️ 建築已拆除，恢復原工作');continue;}
+   if(u.repairId===b.id&&(u.state==='toRepair'||u.state==='repair')){stopRepair(u,'🔨 建築已拆除，恢復原工作');continue;}
    if(u.buildId===b.id||u.farmId===b.id||u.target===b){
      if(u.buildId===b.id)u.buildId=null;
      if(u.farmId===b.id)u.farmId=null;
@@ -5163,14 +5422,15 @@ function renderTop(){
   Object.keys(RES).forEach(k=>{const low=(k==='food'&&S.res.food<40)||(k==='wood'&&S.season===3&&S.res.wood<60);
    mh+=k==='gold'?'<button type="button" class="res r goldRes" title="金幣（點看怎麼拿）">'+RES[k].i+fmt(S.res[k])+'</button>'
     :'<span class="res r'+(low?' low':'')+'" title="'+RES[k].n+'">'+RES[k].i+fmt(S.res[k])+'</span>';});
-  $('topbar').innerHTML=mh;bindGoldChip();
-  const sc=document.querySelector('.spdCycle');
-  if(sc)sc.onclick=()=>{if(S.paused){S.paused=false;S.speed=1;}
-   else if(S.speed===1)S.speed=2;else if(S.speed===2)S.speed=4;
-   else{S.paused=true;}
-   toast(S.paused?'⏸ 已暫停':'⏩ 遊戲速度 '+S.speed+'×');beep(640,.05);renderTop();};
-  const ib2=$('idleBtn');if(ib2)ib2.style.display='none'; // 閒置村民收進王國管理
-  document.documentElement.style.setProperty('--topH',($('topbar').offsetHeight+8)+'px');
+  if(mh!==lastTopHTML){lastTopHTML=mh; /* v5.3 資源列內容未變不重建 DOM（避免閃爍/吃點擊/強制排版） */
+   $('topbar').innerHTML=mh;bindGoldChip();
+   const sc=document.querySelector('.spdCycle');
+   if(sc)sc.onclick=()=>{if(S.paused){S.paused=false;S.speed=1;}
+    else if(S.speed===1)S.speed=2;else if(S.speed===2)S.speed=4;
+    else{S.paused=true;}
+    toast(S.paused?'⏸ 已暫停':'⏩ 遊戲速度 '+S.speed+'×');beep(640,.05);renderTop();};
+   document.documentElement.style.setProperty('--topH',($('topbar').offsetHeight+8)+'px');}
+  updateIdleBtn(); // v5.8 手機版閒置小圖示常駐（只在有人閒置時顯示）
   updateDock();return;}
  let h='<span id="clock" title="'+WEATHERS[S.weather].n+'">'+clockTxt+'</span>';
  h+='<span class="res meta" title="人口/上限">'+(isCompactUI()?'👥':gIcon('pop'))+pop()+'/'+popCap()+'</span>';
@@ -5179,20 +5439,20 @@ function renderTop(){
    h+=k==='gold'?'<button type="button" class="res r goldRes" title="金幣（點看怎麼拿）">'+RES[k].i+' '+fmt(S.res[k])+(S.rate[k]?' <small>+'+S.rate[k]+'/分</small>':'')+'</button>'
     :'<span class="res r'+(low?' low':'')+'" title="'+RES[k].n+' 每分鐘產出">'+RES[k].i+' '+fmt(S.res[k])+(S.rate[k]?' <small>+'+S.rate[k]+'/分</small>':'')+'</span>';});
  h+='<span class="spd">'+[0,1,2,4].map(s=>'<button data-spd="'+s+'" class="'+((S.paused&&s===0)||(!S.paused&&S.speed===s)?'on':'')+'">'+(s===0?'⏸':s+'×')+'</button>').join('')+'</span>';
- $('topbar').innerHTML=h;bindGoldChip();
- document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{const s=+b.dataset.spd;if(s===0)S.paused=true;else{S.paused=false;S.speed=s;}renderTop();});
- const idle=S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.job==='idle'&&u.hp>0);
- const ib=$('idleBtn');
- if(idle.length){ib.style.display='block';ib.textContent='💤 閒置 '+idle.length+'（點選）';}
- else ib.style.display='none';
- document.documentElement.style.setProperty('--topH',($('topbar').offsetHeight+10)+'px');
+ if(h!==lastTopHTML){lastTopHTML=h;$('topbar').innerHTML=h;bindGoldChip(); /* v5.3 同上 */
+  document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{const s=+b.dataset.spd;if(s===0)S.paused=true;else{S.paused=false;S.speed=s;}renderTop();});
+  document.documentElement.style.setProperty('--topH',($('topbar').offsetHeight+10)+'px');}
+ updateIdleBtn(); // v5.8 真正待機才顯示小圖示與人數
  if(typeof updateQuickBar==='function')updateQuickBar();
 }
 function renderLeft(){
  if(!S)return;
- $('quest').innerHTML=S.quest<QUESTS.length?('('+(S.quest+1)+'/'+QUESTS.length+') '+QUESTS[S.quest].t+'<br><small style="color:#8a6238">獎勵 '+costTextHTML(QUESTS[S.quest].reward)+'</small>'+
+ const q=S.quest<QUESTS.length?('('+(S.quest+1)+'/'+QUESTS.length+') '+QUESTS[S.quest].t+'<br><small style="color:#8a6238">獎勵 '+costTextHTML(QUESTS[S.quest].reward)+'</small>'+
    (S.quest<=1&&pondHintText()?'<br><small style="color:#1d5f8a;font-weight:700">🎣 '+pondHintText()+'</small>':'')):'🎉 全部引導任務完成，自由發展帝國吧！';
- $('events').innerHTML=S.events.map(e=>'<div>'+e+'</div>').join('');
+ const ev=S.events.map(e=>'<div>'+e+'</div>').join('');
+ const sig=q+'|'+ev;
+ if(sig===lastLeftHTML)return; /* v5.3 未變不重建 DOM */
+ lastLeftHTML=sig;$('quest').innerHTML=q;$('events').innerHTML=ev;
 }
 function actBtn(icon,label,sub,fn,disabled,title,cls){
  const b=document.createElement('button');b.className='act'+(cls?' '+cls:'');b.disabled=!!disabled;b.title=title||label;
@@ -5204,29 +5464,28 @@ function openBuildMenu(crew){
  uiSheet=null;
  buildCrew=(crew||[]).filter(u=>u.owner==='player'&&u.type==='villager'&&u.hp>0);
  endPlacing();buildMenu=true;huntMode=false;if(S){S.selAnimal=null;S.selBoat=null;}
- toast(buildCrew.length?'🏗️ 選一棟建築，'+buildCrew.length+' 位村民會自動去施工':'🏗️ 選一棟建築，再點地圖空地放置');
+ toast(buildCrew.length?'🏗️ 選一棟建築，選取的 '+Math.min(BUILD_MAX_CREW,buildCrew.length)+' 位村民會去施工（最多5人，完工恢復原工作）':'🏗️ 選一棟建築再點地圖放置；未選村民不會自動派人，之後選村民點未完成建築施工');
  beep(660,.08);refreshUI();
 }
-function cancelSelection(msg){
+function cancelSelection(msg){ /* v5.3 只有主動按取消選取才解除鎖定 */
  if(typeof cancelSkillAim==='function')cancelSkillAim();
- uiSheet=null;ctxExpanded=false;
+ uiSheet=null;ctxExpanded=false;ctxHidden=false;ctxHiddenSig='';
+ document.body.classList.remove('ctxForceShow');
  endPlacing();buildMenu=false;buildCrew=[];huntMode=false;
  if(S){S.sel=[];S.selBuilding=null;S.selAnimal=null;S.selBoat=null;}selEnemyUnit=null;
  if(msg)toast(msg);
  refreshUI();
 }
-function closeInfoPanel(){ /* v5.1 只關資訊面板，保留軍隊選取 */
+function closeInfoPanel(){ /* v5.3 只關資訊面板，保留任何選取（村民/軍隊/多選） */
  if(S){S.selBuilding=null;S.selAnimal=null;S.selBoat=null;}
- selEnemyUnit=null;refreshUI();}
+ selEnemyUnit=null;ctxHidden=false;document.body.classList.remove('ctxForceShow');refreshUI();}
 function closeBuildPreserveSelection(msg){
  if(typeof cancelSkillAim==='function')cancelSkillAim();
  uiSheet=null;endPlacing();buildMenu=false;buildCrew=[];huntMode=false;
  if(msg)toast(msg);refreshUI();}
-function appendInfoCancelBtn(box){
- if(S&&S.sel.some(u=>typeof isMilitary==='function'&&isMilitary(u)))
-   box.appendChild(actBtn('✖️','關閉面板','保留軍隊選取',()=>closeInfoPanel(),false,'只關閉資訊面板，不取消軍隊選取','cancelBtn'));
- else box.appendChild(actBtn('✖️','取消選取','回建造選單',
-   ()=>cancelSelection('✖️ 已取消選取，回到建造選單'),false,'取消目前選取','cancelBtn'));}
+function appendInfoCancelBtn(box){ /* v5.3 返回/關閉面板一律保留選取，取消選取另有紅色按鈕 */
+ box.appendChild(actBtn('✖️','關閉面板',S&&S.sel.length?'保留 '+S.sel.length+' 名選取':'回地圖',
+   ()=>closeInfoPanel(),false,'只關閉資訊面板，不取消選取','cancelBtn'));}
 function appendBuildingChoices(box,cat){
  Object.keys(BUILD).forEach(k=>{if(cat&&BUILD_CATS[cat]&&!BUILD_CATS[cat].types.includes(k))return;
   const d=BUILD[k];const locked=S.era<d.era;
@@ -5242,7 +5501,7 @@ function appendBuildingChoices(box,cat){
      refreshUI();
    },false,d.desc+'｜費用 '+costText(cost)));});
 }
-function refreshUI(){renderTop();renderLeft();renderActions();}
+function refreshUI(){renderTop();renderLeft();renderActions(true);} /* v5.3 操作後強制重繪；定時刷新走簽章快取 */
 function syncBottomH(){requestAnimationFrame(()=>{const el=$('bottom');if(el)document.documentElement.style.setProperty('--bottomH',el.offsetHeight+'px');});}
 /* 訓練佇列明細：目前第幾位/共幾位、進度條、排隊順序（點任一位取消退資源） */
 let queueSig='';
@@ -5274,21 +5533,60 @@ function tickQueue(b){
  fill.style.width=(pct*100).toFixed(1)+'%';
  secs.textContent=Math.max(0,Math.ceil(q.t))+' 秒・'+Math.round(pct*100)+'%';
 }
-function renderActions(){
+/* v5.3 面板狀態簽章：定時刷新（0.6 秒）只在簽章變化時重建按鈕 DOM，
+   不再每幀/每 0.6 秒整組重建造成閃爍、捲動跳回、點擊被吃掉（按鈕被換掉 click 不觸發）。 */
+function panelStateSig(){
+ try{
+  const u0=S.sel[0],b=S.selBuilding;
+  const hpB=S.sel.reduce((a,u)=>a+Math.round(u.hp/u.maxhp*20),0);
+  const lord=playerLordUnit();
+  return [isMinimalUI()?1:0,uiSheet||'',buildMenu?1:0,buildCat,placing||'',huntMode?1:0,
+   ctxExpanded?1:0,ctxHidden?1:0,document.body.classList.contains('ctxForceShow')?1:0,
+   bp?(bp.stage+bp.mode+(bp.tiles?bp.tiles.length:0)+(bp.anchor?bp.anchor.x+','+bp.anchor.y:'')+(bp.cursor?bp.cursor.x+','+bp.cursor.y:'')):'',
+   drawerSig(),hpB,u0?(u0.task+'/'+u0.state+'/'+u0.job+'/'+u0.stance+'/'+Math.round(u0.carryAmt||0)+'/'+Math.ceil(u0.skillCd||0)+'/'+Math.ceil(u0.pounceCd||0)):'',
+   b?(b.id+'/'+Math.round(b.hp/b.maxhp*20)+'/'+Math.round((b.built||0)*10)+'/'+(b.queue?b.queue.map(q=>q.type).join(','):'')+'/'+(b.crop||'')+'/'+(b.open?1:0)+'/'+Math.round(b.stage||0)):'',
+   S.selAnimal?S.selAnimal.id+'/'+Math.ceil(S.selAnimal.hp):'',
+   S.selBoat?S.selBoat.id+'/'+S.selBoat.state:'',
+   selEnemyUnit?selEnemyUnit.id+'/'+Math.ceil(selEnemyUnit.hp):'',
+   S.era,Math.ceil(S.eraUpgrading||0),S.researching?S.researching.type+Math.ceil(S.researching.t):'',
+   Object.keys(S.tech||{}).filter(k=>S.tech[k]).length,
+   Math.floor(S.res.gold/10),pop(),popCap(),S.paused?1:0,S.speed,
+   PERF.q,PERF.manual===undefined||PERF.manual===null?'auto':PERF.manual,
+   ENVFX.on?1:0,S.showTerritory?1:0,
+   lord?Math.ceil(lord.hp)+'/'+Math.ceil(lord.skillCd||0):'',
+   (S.v2?S.v2.caves.filter(c=>c.state==='open').length:0),
+   S.units.filter(u=>u.owner==='player'&&u.hp>0&&(u.type==='villager'?u.job==='idle':isMilitary(u))).length
+  ].join('|');
+ }catch(e){return null;}
+}
+function renderActions(force){
+ if(!S)return;
+ const sig=panelStateSig();
+ if(!force&&sig!==null&&sig===lastPanelSig){updateArmyCommandBar();return;} /* 狀態未變：不重建 DOM */
+ lastPanelSig=sig;
+ const box=$('actions'),sl=box?box.scrollLeft:0,st=box?box.scrollTop:0;
+ renderActionsInner();
+ if(box){box.scrollLeft=sl;box.scrollTop=st;} /* 重繪保留捲動位置，按鈕不跳位 */
+ syncBottomH();
+}
+function renderActionsInner(){
  if(!S)return;
  pruneSelection();updateArmyCommandBar(); /* v5.1 死亡單位自動移出選取，其餘保留 */
  maybeAutoOpenDrawer(); // 橫向：有選取/建造時展開右側抽屜，無選取收合
  const info=$('selInfo'),box=$('actions');box.innerHTML='';box.className='';
  const b=S.selBuilding;
  const minimal=isMinimalUI();
- const hasContext=!!(placing||buildMenu||uiSheet||S.sel.length||b||S.selAnimal||S.selBoat||selEnemyUnit);
+ /* v5.3 ✖️ 收面板保留選取：同一選取簽章下隱藏情境面板，地圖/小地圖恢復可點 */
+ const hideCtx=ctxHidden&&drawerSig()===ctxHiddenSig&&!placing&&!buildMenu&&!uiSheet&&!b&&!S.selAnimal&&!S.selBoat&&!selEnemyUnit;
+ const hasContext=!!(placing||buildMenu||uiSheet||S.sel.length||b||S.selAnimal||S.selBoat||selEnemyUnit)&&!hideCtx;
  const bottomEl=$('bottom');
  if(bottomEl){bottomEl.classList.toggle('uiShow',!minimal||hasContext);
   bottomEl.classList.toggle('modeSheet',!!(buildMenu||uiSheet||placing));
   bottomEl.classList.toggle('modeContext',!(buildMenu||uiSheet||placing));}
  const pt=$('panelToggle');if(pt&&minimal)pt.textContent='✖️';
  const ctxSig=drawerSig();
- if(ctxSig!==lastCtxSig){lastCtxSig=ctxSig;ctxExpanded=false;}
+ if(ctxSig!==lastCtxSig){lastCtxSig=ctxSig;ctxExpanded=false;ctxHidden=false;
+  document.body.classList.remove('ctxForceShow');} /* 換選取自動展開面板 */
  updateDock();
  if(minimal&&!hasContext){info.innerHTML='';renderQueue(null);return;} // 無選取：隱藏所有非必要操作
  if(minimal&&uiSheet==='army'){
@@ -5312,7 +5610,7 @@ function renderActions(){
   return;}
  if(minimal&&uiSheet==='kingdom'){
   renderQueue(null);
-  const idle=S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.job==='idle'&&u.hp>0);
+  const idle=idleVillagers();
   info.innerHTML='<b>🏰 王國管理</b>・'+ERAS[S.era].n+'・👥'+pop()+'/'+popCap()
    +'<br><small>'+enemyStatusText()+'</small>';
   sheetSec(box,'王國管理');
@@ -5322,7 +5620,8 @@ function renderActions(){
   box.appendChild(actBtn('📜','王國資訊','任務與事件',()=>{uiSheet=null;closeMainPanels('left');$('left').classList.add('show');renderLeft();refreshUI();}));
   box.appendChild(actBtn('🕳️','洞穴定位',v2().caves.filter(c=>c.state==='open').length+' 座未探索',()=>{uiSheet=null;locateCave();refreshUI();}));
   box.appendChild(actBtn('🤖','自動分配','村民工作',()=>{autoAssign();refreshUI();}));
-  box.appendChild(actBtn('💤','閒置村民',idle.length+' 名閒置',()=>{if(!idle.length)return toast('💤 目前沒有閒置村民');uiSheet=null;endPlacing();buildMenu=false;buildCrew=[];huntMode=false;S.sel=[idle[0]];S.selBuilding=null;S.selAnimal=null;const pp=iso(idle[0].x,idle[0].y);cam.tx=pp.x;cam.ty=pp.y;refreshUI();}));
+  box.appendChild(actBtn('💤','閒置村民',idle.length+' 名閒置・逐位定位',()=>{uiSheet=null;cycleIdleVillager();}));
+  box.appendChild(actBtn('💤','全選閒置',idle.length+' 名一次選取',()=>{uiSheet=null;selectAllIdleVillagers();}));
   sheetSec(box,'遊戲設定');
   box.appendChild(actBtn(S.paused?'▶️':'⏸','速度',S.paused?'已暫停':S.speed+'×',()=>{if(S.paused){S.paused=false;S.speed=1;}else if(S.speed===1)S.speed=2;else if(S.speed===2)S.speed=4;else S.paused=true;toast(S.paused?'⏸ 已暫停':'⏩ 遊戲速度 '+S.speed+'×');refreshUI();}));
   box.appendChild(actBtn('💾','存檔','本機瀏覽器',()=>{saveGame(false);toast('💾 已存檔（本機瀏覽器）');}));
@@ -5362,12 +5661,12 @@ function renderActions(){
      :bp.stage==='confirm'?'🟡 等待確認':'🟢 可以建造';
    const stats=pi.total
      ?'共 '+pi.total+' 格・可建 '+pi.valid+' 格・'+(pi.valid?costTextHTML(pi.cost):costTextHTML(pi.unit))+
-       '・⏱約 '+pi.secs+' 秒（'+pi.crew+' 位村民）'
+       (pi.crew?'・⏱約 '+pi.secs+' 秒（選取 '+pi.crew+' 位村民施工）':'・尚未選村民施工')
      :'每格 '+costTextHTML(buildCost(placing,'player'))+'・佔地 '+pi.dims.w+'×'+pi.dims.h+' 格';
    info.innerHTML='<b>'+BUILD[placing].i+' 建造'+name+'</b> '+modeTxt+status+'<br>'+stats
     +'<span class="hint">💡 單指點選位置、單指拖曳移圖、雙指縮放（拖曳/縮放不誤建）；'
     +'綠=可建、紅=占用/資源不足、黃=等待確認。確認前不扣資源。'
-    +(crew.length?crew.length+' 位村民會自動施工。':'最近的村民會自動施工。')
+    +(crew.length?'選取的 '+Math.min(BUILD_MAX_CREW,crew.length)+' 位村民施工（最多5人，完工恢復原工作），未選取者不被拉走。':'未選村民：放置後不會自動派人，選村民點未完成建築即可施工。')
     +'</span>';
    box.appendChild(actBtn('✅','確認建造',pi.valid?pi.valid+' 格可建':'尚無可建格',
      ()=>planConfirm(),!pi.valid,'確認後才扣除資源並正式生成建築','confirmBtn'));
@@ -5394,7 +5693,7 @@ function renderActions(){
    const crew=buildCrew.filter(u=>u.hp>0);
    info.innerHTML='<b>🏗️ 建造建設</b><br>選一棟建築開始建造'
     +'<span class="hint">💡 ① 點下方建築 → ② 點地圖空地放置 → ③ '
-    +(crew.length?crew.length+' 位村民會自動變成建築工去施工。':'最近的村民會自動去施工。')
+    +(crew.length?'選取的 '+Math.min(BUILD_MAX_CREW,crew.length)+' 位村民去施工（最多5人、完工恢復原工作）。':'未選村民不會自動派人；先選村民再建造，或放置後選村民點未完成建築施工。')
     +'不想蓋按「返回」；完全不想選了按紅色「取消選取」。</span>';
    if(minimal){ // V2.5 建造分類：經濟／軍事／防禦／特殊建築
      Object.keys(BUILD_CATS).forEach(cat=>{const c=BUILD_CATS[cat];
@@ -5473,12 +5772,13 @@ function renderActions(){
     if(b.type==='healtower')extra+='<br>💚 治癒塔：自動恢復 6 格內己方村民／士兵／領主，每秒 1.5% 最大生命（多單位、不耗資源）；戰鬥中或受擊 5 秒內暫停、多塔不疊加、被摧毀即停止、無攻擊不復活、不修建築';
    if(b.type==='townhall'&&b.hp<b.maxhp)extra+='<br>🏰 主城受損 '+Math.round(b.hp/b.maxhp*100)+'%：<b>主堡不可修復</b>（村民／治癒塔／治癒泉／領主技能皆不可，文明升級保留血量百分比），請加強防禦守住它';
    else if(b.built>=1&&b.hp>0&&b.hp<b.maxhp){const crew=repairCrew(b);
-     const wait=Math.max(0,REPAIR.hitPause-(S.playT-(b.lastHitAt===undefined?-1e9:b.lastHitAt)));
+     const wait=Math.max(0,REPAIR.hitWindow-(S.playT-(b.lastHitAt===undefined?-1e9:b.lastHitAt)));
      extra+='<br>🔨 受損 '+Math.round(b.hp/b.maxhp*100)+'%：'+(b.owner==='player'
        ?(crew.length?crew.length+' 名村民修復中（效率 '+crew.map((u,i)=>Math.round(REPAIR.eff[i]*100)+'%').join('／')+'）':'選村民點它，或按下方「派村民修復」')
        :(crew.length?crew.length+' 名敵方村民修復中':'敵方村民可修復此建築'))
-       +(wait>0?'・⏳剛受攻擊，'+Math.ceil(wait)+' 秒後才能修復':'')
-       +'<br><small>修復每秒回 1% 最大生命（第 2／3 人 70%／40%），費用為建造成本 40% 依恢復比例扣除，資源不足自動停止</small>';}
+       +(wait>0?'・⚠️剛受攻擊，修復效率 50%（剩 '+Math.ceil(wait)+' 秒）':'')
+       +(b.repairPaused?'・⏸資源不足暫停中（補足自動繼續）':'')
+       +'<br><small>修復每秒回 '+(repairRateOf(b)*100)+'% 最大生命（最多 5 人，效率 100/70/50/30/20% 合計 270%），完整修復費用為建造成本 25% 依恢復比例扣除，資源不足暫停、補足自動繼續，受擊 5 秒內效率減半</small>';}
    if(b.type==='townhall'&&b.owner==='player')extra+='<br><small>'+enemyStatusText()+'</small>';
    info.innerHTML='<b>'+def.i+' '+def.n+'</b>（'+kNameHTML(b.owner)+(b.owner==='player'?'・你':'・敵國')+'）<br>❤️ '+Math.ceil(b.hp)+'/'+b.maxhp+' 🛡️防禦 '+(b.def||0)+(b.built<1?'<br>🏗️ 施工 '+Math.round(b.built*100)+'%':'')+extra
     +(b.owner==='player'
@@ -5566,14 +5866,14 @@ function renderActions(){
    if(b.owner==='player'&&b.type!=='townhall'&&b.built>=1&&b.hp>0&&b.hp<b.maxhp){
      const crew=repairCrew(b);
      if(crew.length<REPAIR.maxCrew)box.appendChild(actBtn('🔨','派村民修復',
-       '最近村民・費用約 '+costTextHTML(repairFullCost(b)),()=>assignRepairers(b),false,
-       '派最近的可用村民修復（最多 3 人，效率 100/70/40%，每秒回 1%，受擊 5 秒內暫停，費用為建造成本 40%）','buildBtn'));
+       (selectedVillagers().length?'選取村民':'閒置/最近村民')+'・費用約 '+costTextHTML(repairFullCost(b)),()=>assignRepairers(b),false,
+       '有選取村民只派選取者，沒選取派閒置/最近村民（最多 5 人，效率 100/70/50/30/20% 合計 270%，依建築類型每秒回 1.5~3%，受擊 5 秒內效率減半，完整修復費用為建造成本 25%，資源不足暫停自動繼續，修完恢復原工作）','buildBtn'));
      if(crew.length)box.appendChild(actBtn('✋','取消修復',crew.length+' 名村民停止修復',
        ()=>{crew.forEach(u=>stopRepair(u,'✋ 已取消修復'));toast('✋ 已取消修復'+BUILD[b.type].n);refreshUI();},
        false,'取消所有村民對這棟建築的修復任務','cancelBtn'));}
    if(b.owner==='player'&&b.type!=='townhall')
      box.appendChild(actBtn('🔨','拆除','返還'+(b.built>=1?'50%':'100%'),()=>openDemolishConfirm(b),false,'拆除這棟建築（會先跳出確認視窗）','demolishBtn'));
-   if(b.owner==='player')box.appendChild(actBtn('🏗️','建造','蓋新建築',()=>openBuildMenu([]),false,'直接開啟建造選單，不必先取消選取','buildBtn'));
+   if(b.owner==='player')box.appendChild(actBtn('🏗️','建造','蓋新建築',()=>openBuildMenu(selectedVillagers()),false,'開啟建造選單（有選取村民才派他們施工，未選取不自動派人）','buildBtn'));
    appendInfoCancelBtn(box);
    return;
  }
@@ -5600,7 +5900,7 @@ function renderActions(){
      (u.type==='shield'?'<br>🛡️ 持盾防禦：護甲科技'+(S.tech.woodshield?' 強化木盾+2':'')+(S.tech.ironshield?' 鐵製盾牌+3':'')+(S.tech.armor?'・強化護甲減傷10%':''):'')+
      (u.burnT>0?'<br>🔥 燃燒中（每秒 -3，剩 '+Math.ceil(u.burnT)+' 秒）':'')+
      '<br>🍗'+Math.round(u.hunger)+' ⚡'+Math.round(u.stamina)+' 😊'+Math.round(u.mood)+'・'+STANCES[u.stance]+
-     '<br>'+u.task+(u.carryAmt>0?'<br>🎒 搬運 '+Math.round(u.carryAmt)+' '+RES[u.carry].i:'');
+     '<br>'+u.task+(u.type==='villager'?'（工作狀態：'+(WORK_STATE_LABEL[workStateOf(u)]||workStateOf(u))+'）':'')+(u.carryAmt>0?'<br>🎒 搬運 '+Math.round(u.carryAmt)+' '+RES[u.carry].i:'');
    else{const counts={};let hpSum=0,hpMax=0;
      S.sel.forEach(x=>{const lb=unitKindLabel(x);counts[lb]=(counts[lb]||0)+1;hpSum+=Math.max(0,x.hp);hpMax+=x.maxhp;});
      info.innerHTML='<b>👥 已選取 '+S.sel.length+' 名單位</b>（'+Object.keys(counts).map(k=>k+'×'+counts[k]).join('、')+'）'
@@ -5628,7 +5928,7 @@ function renderActions(){
        toast(ok?'🧺 前往採集最近的資源點（也可以直接點樹木／礦石／農田）':'🧺 附近沒有資源點，直接點樹木或礦石採集');
        beep(600,.06);refreshUI();});
       primary('🏗️','建造','蓋新建築',()=>openBuildMenu(selectedVillagers()));
-      primary('🛑','停止','停止工作',()=>{huntMode=false;S.sel.forEach(x=>{releaseReservation(x);x.huntId=null;x.path=[];x.state='idle';x.task='待命';x.manual=5;x.target=null;x.resume=null;x.counterTarget=null;x.lastAttacker=null;x.attackMove=false;x.retreating=false;});toast('🛑 已停止工作');refreshUI();});
+      primary('🛑','停止','停止工作',()=>{huntMode=false;S.sel.forEach(x=>{clearTempWork(x);releaseReservation(x);x.huntId=null;x.path=[];x.state='idle';x.task='待命';x.manual=5;x.target=null;x.resume=null;x.counterTarget=null;x.lastAttacker=null;x.attackMove=false;x.retreating=false;});toast('🛑 已停止工作');refreshUI();});
      }else if(hasMil&&!hasVill){
       primary('🏃','移動','點地面',()=>setCmdMode('move'));
       primary('🎯','攻擊','點敵人',()=>setCmdMode('attack'));
@@ -5638,7 +5938,7 @@ function renderActions(){
       primary('🏃','移動','點地面',()=>setCmdMode('move'));
       primary('🎯','攻擊','點敵人',()=>setCmdMode('attack'));
       if(hasVill)primary('🏗️','建造','蓋新建築',()=>openBuildMenu(selectedVillagers()));
-      primary('🛑','停止','待命',()=>{huntMode=false;S.sel.forEach(x=>{releaseReservation(x);x.huntId=null;x.path=[];x.state='idle';x.task='待命';x.manual=5;x.target=null;x.resume=null;x.counterTarget=null;x.lastAttacker=null;x.attackMove=false;x.retreating=false;});refreshUI();});
+      primary('🛑','停止','待命',()=>{huntMode=false;S.sel.forEach(x=>{clearTempWork(x);releaseReservation(x);x.huntId=null;x.path=[];x.state='idle';x.task='待命';x.manual=5;x.target=null;x.resume=null;x.counterTarget=null;x.lastAttacker=null;x.attackMove=false;x.retreating=false;});refreshUI();});
      }
     }
     if(S.sel.some(x=>x.type==='villager')){
@@ -5692,9 +5992,9 @@ function renderActions(){
          if(tryPounce(x,best))ok++;}
        else toast('🐯 附近 7 格內沒有敵人或野生動物可突襲');}
      if(ok)toast('🐯 猛虎突襲！');refreshUI();},false,'劍齒虎獵人快速接近最近敵人/動物造成150%傷害，冷卻12秒','buildBtn'));
-   box.appendChild(actBtn('🛑','停止','待命',()=>{huntMode=false;S.sel.forEach(x=>{releaseReservation(x);x.huntId=null;x.path=[];x.state='idle';x.task='待命';x.manual=5;x.target=null;x.resume=null;x.counterTarget=null;x.lastAttacker=null;x.attackMove=false;x.retreating=false;});refreshUI();}));
+   box.appendChild(actBtn('🛑','停止','待命',()=>{huntMode=false;S.sel.forEach(x=>{clearTempWork(x);releaseReservation(x);x.huntId=null;x.path=[];x.state='idle';x.task='待命';x.manual=5;x.target=null;x.resume=null;x.counterTarget=null;x.lastAttacker=null;x.attackMove=false;x.retreating=false;});refreshUI();}));
    box.appendChild(actBtn('🏠','回主城','撤退',()=>{const th=S.buildings.find(x=>x.owner==='player'&&x.type==='townhall');if(th)S.sel.forEach((x,i)=>{commandMove(x,th.x+.2+(i%3)*.8,th.y+2.7+Math.floor(i/3)*.8);x.retreating=true;});}));
-    if(vills.length)box.appendChild(actBtn('🏗️','建造','蓋新建築',()=>openBuildMenu(vills),false,'開啟建造選單，這位村民會自動去施工','buildBtn'));
+    if(vills.length)box.appendChild(actBtn('🏗️','建造','蓋新建築',()=>openBuildMenu(vills),false,'開啟建造選單，選取的村民去施工（最多5人，完工恢復原工作）','buildBtn'));
     const cancelB=actBtn('✖️','取消選取',minimal?'解除選取':'回建造選單',
      ()=>cancelSelection(minimal?'✖️ 已取消選取':'✖️ 已取消選取，回到建造選單'),false,'取消目前選取','cancelBtn');
     if(minimal){ // 主按鈕常駐情境列，其餘進階操作按「更多」或長按人物展開
@@ -5711,9 +6011,9 @@ function renderActions(){
     box.appendChild(cancelB);
     return;
   }
- info.innerHTML='<b>🏰 萌芽王國・建造選單</b>（地圖 '+MAP+'×'+MAP+'）<br>點村民下令，或直接選擇建造<br><small>'+enemyStatusText()+'</small>'
+ info.innerHTML='<b>🏰 萌芽王國・建造選單</b>（地圖 '+MAP+'×'+MAP+'）<br>先選村民再建造（未選村民不會自動派人施工）<br><small>'+enemyStatusText()+'</small>'
   +'<br><small>'+kNameHTML('player')+'・'+diffCfg().icon+'難度 '+diffCfg().n+'　'+S.kingdoms.map(k=>kNameHTML(k.id)+(k.alive?'・'+ERAS[k.era].n:'・已擊敗')).join('　')+'</small>'
-  +'<span class="hint">💡 新手先選「民宅／農田」，再點地圖空地放置，村民會自動施工。選村民點動物可狩獵；雙擊／雙點人物可多選附近站在一起的同職業村民或同兵種。</span>';
+  +'<span class="hint">💡 新手先選村民，點「建造」選「民宅／農田」再點地圖空地放置，選取的村民會去施工（未選取者不被拉走）。選村民點動物可狩獵；雙擊／雙點人物可多選附近站在一起的同職業村民或同兵種。</span>';
  appendBuildingChoices(box);
  box.appendChild(actBtn('👑','領主之地',S.era<1?'🔒村莊時代解鎖':v2().lord.cls?LORD_CLASSES[v2().lord.cls].n+' Lv.'+v2().lord.level:'免費選擇職業',()=>openLordPanel(),false,'領主職業/技能/裝備/寶物背包','buildBtn'));
  box.appendChild(actBtn('🕳️','洞穴定位',v2().caves.filter(c=>c.state==='open').length+' 座未探索',()=>locateCave(),false,'快速定位已發現的神秘洞穴'));
@@ -6179,25 +6479,33 @@ function issueFormationMove(units,tx,ty,attackMove,opts){
    if(!opts.quiet)beep(attackMove?520:660,.07);}
  else if(!opts.quiet){toast('🚫 軍隊無法前往該位置，保留選取');beep(220,.14,'triangle');}
  return{ok,failed,unreachable:ok===0,center,slots};}
-function stopSelectedArmy(){
- const units=selectedArmy();if(!units.length)return 0;
+function stopSelectedArmy(){ /* v5.3 停止適用所有多選單位（村民+軍隊），選取保留 */
+ const units=pruneSelection().filter(u=>!u.inCave);if(!units.length)return 0;
  cmdMode=null;
- units.forEach(u=>{releaseReservation(u);u.huntId=null;u.path=[];u.pathPending=false;
+ units.forEach(u=>{clearTempWork(u);releaseReservation(u);u.huntId=null;u.path=[];u.pathPending=false;
    u.state='idle';u.task='🛑 停止待命';u.manual=10;u.target=null;u.resume=null;
    u.counterTarget=null;u.lastAttacker=null;u.attackMove=false;u.retreating=false;
    u.guardX=u.x;u.guardY=u.y;if(u.type==='monk')u.monkMoveT=2;
    else if(u.type!=='villager')u.stance='defensive';});
- toast('🛑 '+units.length+' 名士兵已停止，原地待命（選取保留）');beep(440,.07);
+ toast('🛑 '+units.length+' 名單位已停止，原地待命（選取保留）');beep(440,.07);
  refreshUI();return units.length;}
-function updateArmyCommandBar(){
+function updateArmyCommandBar(){ /* v5.3 多選鎖定指揮列：村民/軍隊/混合多選共用 */
  const bar=document.getElementById('armyCommandBar');if(!bar)return;
- const army=S?selectedArmy():[];
- document.body.classList.toggle('armySelected',army.length>0&&!caveBattle);
- const cnt=document.getElementById('armySelCount');if(cnt)cnt.textContent=army.length;
+ const sel=S?pruneSelection().filter(u=>!u.inCave):[];
+ const multi=sel.length>1;
+ document.body.classList.toggle('armySelected',multi&&!caveBattle);
+ if(!multi)document.body.classList.remove('ctxForceShow');
+ const cnt=document.getElementById('armySelCount');if(cnt)cnt.textContent=sel.length;
+ const lab=document.getElementById('armySelLabel');
+ if(lab)lab.textContent=sel.some(u=>u.type==='villager')&&sel.some(u=>isMilitary(u))?'已選單位'
+   :sel.some(u=>u.type==='villager')?'已選村民':'已選士兵';
+ const bb=document.getElementById('armyBuildBtn');
+ if(bb)bb.style.display=sel.some(u=>u.type==='villager')?'':'none';
  const mv=document.getElementById('armyMoveBtn'),at=document.getElementById('armyAttackBtn');
  if(mv)mv.classList.toggle('on',typeof cmdMode!=='undefined'&&cmdMode==='move');
  if(at)at.classList.toggle('on',typeof cmdMode!=='undefined'&&cmdMode==='attack');
- bar.style.display=(army.length&&(uiSheet||buildMenu||placing||huntMode))?'none':'';}
+ bar.style.display=(multi&&(uiSheet||buildMenu||placing||huntMode))?'none':'';}
+function selectionLocked(){return !!S&&pruneSelection().length>1;} /* v5.3 多選鎖定判定（村民同軍隊） */
 function selectNearbyArmy(){
  if(!S)return[];
  uiSheet=null;
@@ -6347,15 +6655,19 @@ function handleTap(sx,sy){
    refreshUI();return;}
  const pick=pickAt(sx,sy);
  if(pick.kind==='cave'){lastUnitTap=null;openCavePanel(pick.cave);beep(600,.08);return;} /* 開面板保留軍隊選取 */
- if(S.sel.length>1&&selectedArmy().length&&pick.kind==='unit'&&pick.u.owner==='player'){
-   /* v5.1 多選鎖定：點到己方單位覆蓋的地面＝全軍移動，不縮成單選；
-      若該處同時有敵人，優先攻擊敵人。重新選取請用取消選取/框選/選軍。 */
+ if(S.sel.length>1&&pick.kind==='unit'&&pick.u.owner==='player'){
+   /* v5.3 多選鎖定（村民/軍隊/混合）：點到己方單位覆蓋處不縮成單選、不跳重疊清單；
+      依該處實際目標下令——敵人攻擊、資源採集、動物狩獵、魚群釣魚、農田/未完工/受損建築工作，
+      其餘視為地面整隊移動。重新選取請用取消選取/框選/選軍。 */
    lastUnitTap=null;
    const alt=pickAt(sx,sy,true);
-   const hostileAlt=(alt.kind==='building'&&alt.b.owner!=='player')||alt.kind==='animal';
    const enemyHit=unitsAt(sx,sy).find(h=>h.u.owner!=='player');
    if(enemyHit){issueCommand(sx,sy,{kind:'unit',u:enemyHit.u});return;}
-   if(hostileAlt){issueCommand(sx,sy,alt);return;}
+   const smartAlt=alt.kind==='node'||alt.kind==='animal'||alt.kind==='carcass'
+     ||alt.kind==='fish'||alt.kind==='spring'
+     ||(alt.kind==='building'&&(alt.b.owner!=='player'||alt.b.type==='farm'
+        ||alt.b.built<1||alt.b.hp<alt.b.maxhp));
+   if(smartAlt){issueCommand(sx,sy,alt);return;}
    issueCommand(sx,sy,{kind:'ground',t:screenToTile(sx,sy)});return;}
  if(pick.kind==='unit'&&pick.u.owner==='player'&&S.sel.includes(pick.u)){
   // V2.5 智慧指令優先：已選單位站在樹/礦/農田旁點目標，不要只重選自己
@@ -6374,7 +6686,8 @@ function handleTap(sx,sy){
      const stacked=overlapUnitsAt(sx,sy);
      if(stacked.length>=2){lastUnitTap=null;showPickList(stacked,sx,sy);return;}}
    lastUnitTap={t:now,x:sx,y:sy,key:unitKindKey(u)};
-   if(!(S.sel.length===1&&S.sel[0]===u)){ // 單擊維持單選
+   if(S.sel.length===1&&S.sel[0]===u&&ctxHidden){ctxHidden=false;beep(660,.05);refreshUI();} /* v5.3 點已選人物重開面板 */
+   else if(!(S.sel.length===1&&S.sel[0]===u)){ // 單擊維持單選
      S.sel=[u];S.selBuilding=null;S.selAnimal=null;S.selBoat=null;beep(700,.06);refreshUI();}
    return;
  }
@@ -6429,14 +6742,14 @@ function issueCommand(sx,sy,forcedPick){
    targetId:pick.u?pick.u.id:pick.a?pick.a.id:pick.c?pick.c.id:pick.n?pick.n.id:pick.b?pick.b.id:pick.f?pick.f.id:pick.spring?pick.spring.id:null,
    tx:t.x,ty:t.y,unitIds:S.sel.map(u=>u.id)});
  if(res&&res.repairBlocked==='townhall')toast('🏰 主城（主堡）不可修復：村民、治癒塔、治癒泉與領主技能都不能恢復主城血量，只能守住它！');
- else if(res&&res.repair)toast('🔨 '+res.repair+' 名村民前往修復'+BUILD[pick.b.type].n+'（每秒回 1%・最多 3 人 100/70/40%・費用為建造成本 40% 依比例扣除'+(S.playT-(pick.b.lastHitAt===undefined?-1e9:pick.b.lastHitAt)<5?'・剛受擊，先等 5 秒':'')+'）'+(res.repairFull?'；已滿 3 人，其餘村民不加入':''));
+ else if(res&&res.repair)toast('🔨 '+res.repair+' 名村民前往修復'+BUILD[pick.b.type].n+'（每秒回 '+(repairRateOf(pick.b)*100)+'%・最多 5 人 100/70/50/30/20%・完整修復費用為建造成本 25% 依比例扣除'+(S.playT-(pick.b.lastHitAt===undefined?-1e9:pick.b.lastHitAt)<5?'・剛受擊，效率減半 5 秒':'')+'）'+(res.repairFull?'；已滿 5 人，其餘村民不加入、繼續原工作':''));
  else if(pick.kind==='spring'&&res&&res.ok)toast('💚 前往野外治癒泉治療（靠近 4.5 格每秒回 1%，戰鬥/受擊 5 秒內暫停）');
  else if(res&&res.hunted)toast('🏹 出發狩獵'+ANIMALS[pick.a.species].n+'！殺死後村民會採集食物搬回倉庫');
  else if(res&&res.ok){ // V2.5 智慧指令回饋：點什麼就做什麼
   const hasVill=S.sel.some(u=>u.type==='villager');
   if(pick.kind==='node'&&hasVill)toast(({tree:'🪓 伐木中',fruit:'🍎 採集果實中',stone:'⛏️ 採礦中（石材）',iron:'⛏️ 採礦中（鐵礦）'})[pick.n.type]||'🧺 採集中');
   else if(pick.kind==='building'&&pick.b.owner==='player'&&pick.b.type==='farm'&&hasVill)toast('🌾 前往農田耕種');
-  else if(pick.kind==='building'&&pick.b.owner==='player'&&pick.b.built<1&&hasVill)toast('🔨 前往建造未完成建築');
+  else if(pick.kind==='building'&&pick.b.owner==='player'&&pick.b.built<1&&hasVill)toast('🔨 '+(res.build||res.ok)+' 名選取村民前往施工（最多5人，完工恢復原工作）'+(res.buildFull?'；已滿 5 人，其餘村民繼續原工作':''));
   else if((pick.kind==='unit'||pick.kind==='building')&&pick.u?.owner!=='player'&&pick.b?.owner!=='player'&&(pick.u||pick.b))toast('⚔️ 攻擊目標');
   else if(pick.kind==='ground')toast('🏃 '+res.ok+' 名單位陣型移動中');}
  if(pick.kind==='fish'&&res&&res.ok)toast('🎣 村民前往最近岸邊釣魚（6 秒得 5 食物，攜帶 20 搬回入帳）');
@@ -6496,7 +6809,7 @@ cv.addEventListener('pointerdown',e=>{
  // 長按空白地圖（觸控/筆，420ms 不移動）啟動軍隊框選；建造/選單/洞穴/技能指定中不啟動
  if(e.button===0&&(e.pointerType==='touch'||e.pointerType==='pen')
     &&S&&!placing&&!buildMenu&&!huntMode&&!caveBattle&&!skillAim
-    &&selectedArmy().length<=1){ /* v5.1 多選鎖定時長按拖曳只移圖，不啟動框選改選 */
+    &&(!S||S.sel.length<=1)){ /* v5.3 多選鎖定（村民/軍隊）長按拖曳只移圖，不框選改選、不縮單選 */
    const g=gesture;
    g.longTimer=setTimeout(()=>{
      if(gesture!==g||g.dragging||g.pinch||pointers.size!==1)return;
@@ -6631,15 +6944,26 @@ mm.addEventListener('pointerdown',e=>{
  mmJump(e); // v3.0 點小地圖立即跳鏡頭，白框同步移動
 });
 mm.addEventListener('pointermove',e=>{e.stopPropagation();if(mmDrag)mmJump(e);});
-mm.addEventListener('pointerup',e=>{e.stopPropagation();mmDrag=false;});
+mm.addEventListener('pointerup',e=>{e.stopPropagation();mmDrag=false;
+ /* v5.3 小地圖跳鏡頭不取消選取；多選鎖定時跳完自動收起展開的小地圖，地圖恢復可點 */
+ if(S&&S.sel.length>1){const w=$('minimapWrap');
+  if(w&&w.classList.contains('mmExpanded')){w.classList.remove('mmExpanded');
+   const t=$('mmToggle');if(t){t.textContent='🗺️';t.setAttribute('aria-expanded','false');}}}});
 mm.addEventListener('pointercancel',e=>{e.stopPropagation();mmDrag=false;});
 /* 面板切換：直向三段（精簡→收合→展開）；橫向抽屜收合/展開（panelState 定義於方向判定區） */
 $('panelToggle').onclick=()=>{
- if(isMinimalUI()){ /* v5.1 ✖️ 只收面板/選單，不任意清除軍隊選取 */
+ if(isMinimalUI()){ /* v5.3 ✖️ 只收面板/選單，永遠保留選取（村民/軍隊/多選皆同） */
   if(uiSheet){uiSheet=null;refreshUI();}
   else if(placing||buildMenu){closeBuildPreserveSelection();}
+  else if(document.body.classList.contains('ctxForceShow')){
+   document.body.classList.remove('ctxForceShow');refreshUI();
+   toast('📋 面板已收回指揮列，選取保留（'+(S?S.sel.length:0)+' 名），點地圖下令');}
   else if(S&&(S.selBuilding||S.selAnimal||S.selBoat)||selEnemyUnit){closeInfoPanel();}
-  else if(selectedArmy().length){toast('⚔️ 軍隊選取保留（'+selectedArmy().length+' 名），用指揮列取消選取才解除');}
+  else if(S&&S.sel.length>1){ /* 多選本來就是指揮列，不取消 */
+   toast('👥 選取鎖定保留（'+S.sel.length+' 名），點地面移動、點資源採集；按指揮列「取消選取」才解除');}
+  else if(S&&S.sel.length===1){ /* 單選收面板，地圖/小地圖恢復可點 */
+   ctxHidden=true;ctxHiddenSig=drawerSig();refreshUI();
+   toast('📋 面板已收起，選取保留（1 名），點地圖下令、點人物重開面板');}
   else cancelSelection('✖️ 已取消選取');
   beep(600,.05);return;}
  if(isLandscapePhone()){
@@ -6701,20 +7025,23 @@ $('qbHome').onclick=()=>locateTownhall();
 $('qbAttack').onclick=()=>setCmdMode('attack');
 $('qbMove').onclick=()=>setCmdMode('move');
 /* v5.1 精簡指揮列：UI 事件不穿透地圖；移動/攻擊為備用模式，預設直接點地面/敵人 */
-['armyMoveBtn','armyAttackBtn','armyStopBtn','armyCancelBtn'].forEach(id=>{
+['armyMoveBtn','armyAttackBtn','armyBuildBtn','armyStopBtn','armyPanelBtn','armyCancelBtn'].forEach(id=>{
  const el=$(id);if(!el)return;
  ['pointerdown','pointerup','pointercancel','click'].forEach(ev=>
    el.addEventListener(ev,e=>e.stopPropagation()));});
 $('armyMoveBtn').onclick=()=>setCmdMode('move');
 $('armyAttackBtn').onclick=()=>setCmdMode('attack');
+$('armyBuildBtn').onclick=()=>{const v=selectedVillagers();
+ if(v.length)openBuildMenu(v);else toast('🏗️ 先選取村民再建造');};
 $('armyStopBtn').onclick=()=>stopSelectedArmy();
+$('armyPanelBtn').onclick=()=>{document.body.classList.add('ctxForceShow');beep(640,.05);refreshUI();};
 $('armyCancelBtn').onclick=()=>cancelSelection('✖️ 已取消選取');
 $('qbSkill').onclick=()=>{
  const lord=playerLordUnit();
  if(lord){castLordSkill(lord,true);updateQuickBar();refreshUI();}
  else if(S&&S.era>=1)openLordPanel();
  else toast('👑 領主之地在村莊時代解鎖，之後可施放領主技能');};
-$('idleBtn').onclick=()=>{const idle=S.units.filter(u=>u.owner==='player'&&u.type==='villager'&&u.job==='idle'&&u.hp>0);if(idle.length){endPlacing();buildMenu=false;buildCrew=[];huntMode=false;S.sel=[idle[0]];S.selBuilding=null;S.selAnimal=null;const p=iso(idle[0].x,idle[0].y);cam.tx=p.x;cam.ty=p.y;refreshUI();}};
+$('idleBtn').onclick=e=>{if(e.target&&e.target.id==='idleAllBtn'){e.stopPropagation();selectAllIdleVillagers();return;}cycleIdleVillager();}; // v5.8 點圖示逐位定位、「全選」選全部閒置
 $('autoBtn').onclick=()=>{autoAssign();refreshUI();};
 /* 右側選項列收起/展開：收起時整列滑出畫面，只留小按鈕，不擋地圖操作；狀態記在本機並寫入存檔 */
 const MENU_PREF_KEY='mengya-menu-collapsed';
@@ -7036,7 +7363,7 @@ function cycleQuality(){
  const next=cur==='auto'?0:cur===0?1:cur===1?2:'auto';
  PERF.manual=next==='auto'?null:next;
  try{localStorage.setItem('mengya-quality',String(next));}catch(e){}
- if(next!=='auto')setQuality(next);
+ if(next!=='auto')setQuality(next);else setQuality(autoQualityStart()); /* v5.6 回自動：手機回低畫質起始檔再依效能調整 */
  toast('🎨 畫質：'+(next==='auto'?'自動（依效能調整）':['高','中','低'][next])+'（自然生態素材快取共用，不影響玩法）');
 }
 function qualityLabel(){return PERF.manual===undefined||PERF.manual===null?'自動':['高','中','低'][PERF.manual];}
@@ -7309,7 +7636,7 @@ function drawTile(x,y,tile,time){
        4.5*z,2*z,hh*2,0,7);ctx.fill();}
    break;}}
  /* 裝飾層：高草/野花/碎石/灌木/蘑菇/蘆葦（確定性分布、視野外不繪製） */
- if(detail>0&&z>.62){
+ if(detail>0&&z>.62&&(detail>=1||((x+y)&1)===0)){ /* v5.3 中畫質裝飾減半，減少逐格繪製 */
   const h1=natHash(x,y,11),h2=natHash(x,y,12),h3=natHash(x,y,13);
   const nearWater=nb.some(n=>n&&natClass(n.t)==='water');
   const dx=(h2-.5)*w*.46,dy=(h3-.5)*h*.4;
@@ -8670,11 +8997,13 @@ ctx.strokeStyle='rgba(255,233,168,'+(0.5*ph)+')';ctx.lineWidth=1.3*z;
 ctx.beginPath();ctx.moveTo(sx,sy+3*z);ctx.lineTo(sx+DIRV[0]*27*z*ph,sy+3*z+DIRV[1]*15*z*ph);ctx.stroke();ctx.restore();}
  if(u.type==='monk'&&u.dead<=0){/* v4.7 法杖水晶微光（待機微亮、施法更亮） */
    const cast=(u.monkCastT||0)>0,sx=p.x+([0,1,2,7].includes(u.dir8||1)?15:-15)*z,sy=p.y-hgt+11*z-bob;
-   const gr=ctx.createRadialGradient(sx,sy,1,sx,sy,(cast?26:15)*z);
+   if(quality().detail===0&&!cast){ctx.fillStyle='rgba(216,164,255,.18)'; /* v5.6 低畫質平面光暈 */
+     ctx.beginPath();ctx.arc(sx,sy,9*z,0,7);ctx.fill();}
+   else{const gr=ctx.createRadialGradient(sx,sy,1,sx,sy,(cast?26:15)*z);
    const ga=cast?.55:.22+.1*Math.sin(time*2.6+u.id);
    gr.addColorStop(0,'rgba(216,164,255,'+ga+')');gr.addColorStop(1,'rgba(216,164,255,0)');
    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=gr;
-   ctx.beginPath();ctx.arc(sx,sy,(cast?26:15)*z,0,7);ctx.fill();ctx.restore();}
+   ctx.beginPath();ctx.arc(sx,sy,(cast?26:15)*z,0,7);ctx.fill();ctx.restore();}}
  if(S.playT<(u.monkFxUntil||0)&&u.dead<=0){/* v4.7 受治療者腳下治癒光圈擴散消散 */
    const remain=clamp(((u.monkFxUntil||0)-S.playT)/.9,0,1),ph=1-remain;
    ctx.save();ctx.strokeStyle='rgba(150,240,170,'+(.85*remain)+')';ctx.lineWidth=Math.max(1.6,2.4*z);
@@ -8962,10 +9291,13 @@ function drawEnvWindowLights(night,time){ // 民宅夜晚窗戶暖黃燈光（�
   for(const wn of ENV_WINDOWS){
    const wx=r.left+r.w*wn[0],wy=r.top+r.h*wn[1];
    const rr=17*z;
-   const g=ctx.createRadialGradient(wx,wy,1,wx,wy,rr);
+   if(quality().detail===0){ /* v5.6 低畫質窗光不用逐窗漸層 */
+     ctx.fillStyle='rgba(255,198,96,'+(night*.3*flick)+')';
+     ctx.beginPath();ctx.arc(wx,wy,rr*.7,0,7);ctx.fill();}
+   else{const g=ctx.createRadialGradient(wx,wy,1,wx,wy,rr);
    g.addColorStop(0,'rgba(255,198,96,'+(night*.62*flick)+')');
    g.addColorStop(1,'rgba(255,198,96,0)');
-   ctx.fillStyle=g;ctx.beginPath();ctx.arc(wx,wy,rr,0,7);ctx.fill();
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(wx,wy,rr,0,7);ctx.fill();}
    const pw=7.5*z,ph2=9.5*z;
    ctx.fillStyle='rgba(255,214,120,'+(night*.9*flick)+')';
    ctx.beginPath();
@@ -9082,6 +9414,85 @@ function drawEnvAmbient(time){ // 秋葉/冬雪/蝴蝶/飛鳥（可視範圍、�
  ENVFX.birds.length=w;
 }
 const entPool=[];let gradCache={key:'',grad:null},lastMinimapT=-9;
+/* ===== v5.6 地形快取：低/超低畫質把地磚+領地、迷霧各烘進一張含邊界的離屏畫布，
+   每幀只 drawImage 平移；鏡頭移出邊界、縮放/季節/畫質/領地/迷霧變化才重烘。
+   逐格 drawTile（貼圖+鄰接過渡）與逐格迷霧 Path2D 是手機卡頓主因，快取後不再逐幀執行。
+   代價：低畫質水紋/瀑布/泡沫為烘焙當下靜態畫面（中/高畫質維持即時動畫）。 ===== */
+const TC_MARGIN=192;
+let tcCanvas=null,tcFogCanvas=null,tcKey='',tcFogKey='',tcCamX=1e9,tcCamY=1e9,
+    tcFogCamX=1e9,tcFogCamY=1e9,tcFogBuiltAt=-9;
+function tcStaticKey(){return [W,H,DPR.toFixed(3),PERF.q,cam.zoom.toFixed(3),S.season,
+  S.seed,MAP,placing?1:0,S.showTerritory?1:0,terrSig,
+  Math.round((S.v2&&S.v2.ice?S.v2.ice.level:0)*4)].join('|');}
+function tcExpandedBounds(){
+ const c1=screenToTile(-90,-90),c2=screenToTile(W+90,-90),
+       c3=screenToTile(-90,H+90),c4=screenToTile(W+90,H+90);
+ return{tx0:clamp(Math.floor(Math.min(c1.x,c2.x,c3.x,c4.x)),0,MAP-1),
+        tx1:clamp(Math.ceil(Math.max(c1.x,c2.x,c3.x,c4.x)),0,MAP-1),
+        ty0:clamp(Math.floor(Math.min(c1.y,c2.y,c3.y,c4.y)),0,MAP-1),
+        ty1:clamp(Math.ceil(Math.max(c1.y,c2.y,c3.y,c4.y)),0,MAP-1)};}
+function tcEnsure(){
+ if(!tcCanvas){tcCanvas=document.createElement('canvas');
+   tcFogCanvas=document.createElement('canvas');}
+ const cw=Math.round((W+TC_MARGIN*2)*DPR),ch=Math.round((H+TC_MARGIN*2)*DPR);
+ if(tcCanvas.width!==cw||tcCanvas.height!==ch){
+   tcCanvas.width=cw;tcCanvas.height=ch;tcFogCanvas.width=cw;tcFogCanvas.height=ch;
+   tcKey='';tcFogKey='';}}
+function tcBuildTerrain(time){
+ tcEnsure();
+ const mainCtx=ctx,mainW=W,mainH=H;
+ W=mainW+TC_MARGIN*2;H=mainH+TC_MARGIN*2;
+ const b=tcExpandedBounds();
+ ctx=tcCanvas.getContext('2d');
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=quality().smooth;
+ ctx.clearRect(0,0,W,H);
+ for(let y=b.ty0;y<=b.ty1;y++)for(let x=b.tx0;x<=b.tx1;x++)
+   drawTile(x,y,S.tiles[y][x],time);
+ drawTerritory(b.tx0,b.ty0,b.tx1,b.ty1);
+ ctx=mainCtx;W=mainW;H=mainH;
+ tcCamX=cam.x;tcCamY=cam.y;tcKey=tcStaticKey();}
+function tcBuildFog(time){
+ tcEnsure();
+ const mainCtx=ctx,mainW=W,mainH=H;
+ W=mainW+TC_MARGIN*2;H=mainH+TC_MARGIN*2;
+ const b=tcExpandedBounds();
+ ctx=tcFogCanvas.getContext('2d');
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ ctx.clearRect(0,0,W,H);
+ if(fogExplored){
+  const z=cam.zoom,w=TW*z+1,h=TH*z+1;
+  const dark=new Path2D(),dim=new Path2D();let anyDark=false,anyDim=false;
+  for(let y=b.ty0;y<=b.ty1;y++)for(let x=b.tx0;x<=b.tx1;x++){
+   const k=y*MAP+x,explored=fogExplored[k];
+   if(explored&&fogVisible[k])continue;
+   const ix=(x-y)*32,iy=(x+y+1)*16;
+   const sx=(ix-cam.x)*z+W/2,sy=(iy-cam.y)*z+H/2;
+   if(sx<-70||sx>W+70||sy<-50||sy>H+50)continue;
+   const path=explored?dim:dark;
+   path.moveTo(sx,sy-h/2);path.lineTo(sx+w/2,sy);path.lineTo(sx,sy+h/2);path.lineTo(sx-w/2,sy);
+   path.closePath();
+   if(explored)anyDim=true;else anyDark=true;}
+  if(anyDark){ctx.fillStyle='rgba(7,13,20,.9)';ctx.fill(dark);}
+  if(anyDim){ctx.fillStyle='rgba(10,18,28,.44)';ctx.fill(dim);}}
+ ctx=mainCtx;W=mainW;H=mainH;
+ tcFogCamX=cam.x;tcFogCamY=cam.y;tcFogKey=tcStaticKey()+'|'+fogVersion;tcFogBuiltAt=time;}
+function tcDrawTerrain(time){
+ const dx=(cam.x-tcCamX)*cam.zoom,dy=(cam.y-tcCamY)*cam.zoom;
+ if(tcKey!==tcStaticKey()||Math.abs(dx)>TC_MARGIN-64||Math.abs(dy)>TC_MARGIN-64)
+   tcBuildTerrain(time);
+ const ox=-TC_MARGIN-(cam.x-tcCamX)*cam.zoom,oy=-TC_MARGIN-(cam.y-tcCamY)*cam.zoom;
+ ctx.drawImage(tcCanvas,ox,oy,W+TC_MARGIN*2,H+TC_MARGIN*2);}
+function tcDrawFog(time){
+ if(!fogExplored)return;
+ const dx=(cam.x-tcFogCamX)*cam.zoom,dy=(cam.y-tcFogCamY)*cam.zoom;
+ const key=tcStaticKey()+'|'+fogVersion;
+ if(tcFogKey!==key&&(time-tcFogBuiltAt>.6||tcFogKey.split('|').slice(0,-1).join('|')!==tcStaticKey())
+    ||Math.abs(dx)>TC_MARGIN-64||Math.abs(dy)>TC_MARGIN-64)
+   tcBuildFog(time);
+ const ox=-TC_MARGIN-(cam.x-tcFogCamX)*cam.zoom,oy=-TC_MARGIN-(cam.y-tcFogCamY)*cam.zoom;
+ ctx.drawImage(tcFogCanvas,ox,oy,W+TC_MARGIN*2,H+TC_MARGIN*2);}
+
 function render(time){
  if(caveBattle&&S){drawCaveBattle(time);return;} // 洞穴獨立地圖（外部模擬持續）
  ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -9100,10 +9511,12 @@ function render(time){
        ty0=clamp(Math.floor(Math.min(c1.y,c2.y,c3.y,c4.y)),0,MAP-1),
        ty1=clamp(Math.ceil(Math.max(c1.y,c2.y,c3.y,c4.y)),0,MAP-1);
  viewBounds={tx0,ty0,tx1,ty1};
- const lodTiles=cam.zoom<.55||(quality().detail===0&&cam.zoom<.75);
+ const lodTiles=cam.zoom<.55||(quality().detail===0&&cam.zoom<.58); /* v5.6 地形快取後低畫質 LOD 延後切換，不再稍拉遠就糊 */
+ const useTileCache=PERF.q>=2&&!lodTiles; /* v5.6 低/超低畫質地形快取 */
  if(lodTiles)drawTilesLOD(tx0,ty0,tx1,ty1);
- else for(let y=ty0;y<=ty1;y++)for(let x=tx0;x<=tx1;x++)drawTile(x,y,S.tiles[y][x],time);
- drawTerritory(tx0,ty0,tx1,ty1); // 四國領地色塊/邊界（建築與單位之下，不遮擋）
+ else if(useTileCache)tcDrawTerrain(time);
+ else{for(let y=ty0;y<=ty1;y++)for(let x=tx0;x<=tx1;x++)drawTile(x,y,S.tiles[y][x],time);
+  drawTerritory(tx0,ty0,tx1,ty1);} // 四國領地色塊/邊界（建築與單位之下，不遮擋）
  // depth-sorted entities：先以可見格範圍剔除（畫面外 3000+ 資源點不再逐幀檢查迷霧/建閉包）
  frameDt=lastRenderT?clamp(time-lastRenderT,0,.05):.016;lastRenderT=time;
  computeOcclusion();
@@ -9148,7 +9561,8 @@ function render(time){
  }
  drawEnvBuildingFx(time); // v3.2 炊煙/火星/旗幟布幔/布棚/波紋（迷霧之下，裝飾不阻擋觸控）
  // 戰爭迷霧覆蓋：單趟迴圈同時建兩條路徑（遠景 LOD 已烘進地磚色，跳過）
- if(fogExplored&&!lodTiles){
+ if(useTileCache)tcDrawFog(time); /* v5.6 迷霧快取層（仍在單位之上，遮蔽行為不變） */
+ else if(fogExplored&&!lodTiles){
    const z=cam.zoom,w=TW*z+1,h=TH*z+1;
    const dark=new Path2D(),dim=new Path2D();let anyDark=false,anyDim=false;
    for(let y=ty0;y<=ty1;y++)for(let x=tx0;x<=tx1;x++){
@@ -9239,7 +9653,7 @@ function render(time){
  drawShadowAbyssFxWorld(time); // v3.6 魔法陣/漩渦/裂痕/爆發（純視覺）
  // projectiles
  for(const p of projectiles){const k=p.t/p.dur;const x=p.x+(p.tx-p.x)*k,y=p.y+(p.ty-p.y)*k-Math.sin(k*Math.PI)*1.1;
-   const s=tileToScreen(x,y);
+   const s=tileToScreen(x,y);if(s.x<-40||s.x>W+40||s.y<-60||s.y>H+40)continue; /* v5.6 離屏裁切 */
    if(p.flame){const g=ctx.createRadialGradient(s.x,s.y,1,s.x,s.y,15);
      g.addColorStop(0,'rgba(255,220,120,.95)');g.addColorStop(.5,'rgba(255,140,50,.75)');g.addColorStop(1,'rgba(255,100,30,0)');
      ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;
@@ -9248,7 +9662,8 @@ function render(time){
    ctx.beginPath();ctx.moveTo(s.x-6,s.y+3);ctx.lineTo(s.x+6,s.y-3);ctx.stroke();
    ctx.fillStyle=p.flame?'#ffd93c':'#ddd';ctx.beginPath();ctx.arc(s.x+7,s.y-3.5,2.6,0,7);ctx.fill();}
  // particles
- for(const pt of particles){const s=tileToScreen(pt.x,pt.y);ctx.globalAlpha=clamp(1-pt.t/pt.life,0,1);
+ for(const pt of particles){const s=tileToScreen(pt.x,pt.y);if(s.x<-50||s.x>W+50||s.y<-50||s.y>H+50)continue; /* v5.6 離屏裁切 */
+   ctx.globalAlpha=clamp(1-pt.t/pt.life,0,1);
    if(pt.ring){ctx.strokeStyle=pt.color;ctx.lineWidth=2.6;ctx.beginPath();ctx.ellipse(s.x,s.y,pt.r+pt.t*36,(pt.r+pt.t*36)/2,0,0,7);ctx.stroke();}
    else{ctx.fillStyle=pt.color;ctx.beginPath();ctx.arc(s.x,s.y,pt.r,0,7);ctx.fill();}}
  ctx.globalAlpha=1;
@@ -9277,7 +9692,8 @@ function render(time){
    ctx.restore();}}
  // floaters
  ctx.font='800 15px sans-serif';ctx.textAlign='center';
- for(const f of floaters){const s=tileToScreen(f.x,f.y-f.t*.9);ctx.globalAlpha=clamp(1.4-f.t,0,1);
+ for(const f of floaters){const s=tileToScreen(f.x,f.y-f.t*.9);if(s.x<-70||s.x>W+70||s.y<-40||s.y>H+40)continue; /* v5.6 離屏裁切 */
+   ctx.globalAlpha=clamp(1.4-f.t,0,1);
    ctx.strokeStyle='rgba(40,25,5,.85)';ctx.lineWidth=3.4;ctx.strokeText(f.text,s.x,s.y);ctx.fillStyle=f.color;ctx.fillText(f.text,s.x,s.y);}
  ctx.globalAlpha=1;
  // selection box
@@ -9310,7 +9726,9 @@ function render(time){
  if(dawn>0){ctx.fillStyle='rgba(255,150,70,'+(dawn*.13)+')';ctx.fillRect(0,0,W,H);}
  if(S.weather==='blizzard'){ctx.fillStyle='rgba(230,240,248,.22)';ctx.fillRect(0,0,W,H);}
  drawWallAlertMark(time); // v2.7 定位標記（迷霧之上）
- if(time-lastMinimapT>=quality().mmMs/1000){lastMinimapT=time;drawMinimap();}
+ if(time-lastMinimapT>=quality().mmMs/1000){lastMinimapT=time;
+   const mmW=document.getElementById('minimapWrap');
+   if(!mmW||(mmW.offsetParent!==null&&!mmW.classList.contains('collapsed')))drawMinimap();} /* v5.6 小地圖隱藏/收合時不繪製 */
 }
 function drawWeather(time){
  const w=S.weather;
@@ -9330,7 +9748,7 @@ function drawWeather(time){
  if(w==='heat'){ctx.fillStyle='rgba(255,170,60,.13)';ctx.fillRect(0,0,W,H);}
  // drifting clouds shadows
  ctx.fillStyle='rgba(255,255,255,.10)';
- for(let i=0;i<4;i++){const x=((time*14+i*W/3.4)%(W+420))-210,y=60+i*H/4.2;
+ for(let i=0;i<(quality().detail===0?2:4);i++){const x=((time*14+i*W/3.4)%(W+420))-210,y=60+i*H/4.2; /* v5.6 低畫質雲影減半 */
    ctx.beginPath();ctx.ellipse(x,y,150,34,0,0,7);ctx.ellipse(x+80,y+12,110,26,0,0,7);ctx.fill();}
 }
 function drawMinimap(){
@@ -9342,6 +9760,8 @@ function drawMinimap(){
  mmx.strokeStyle='rgba(255,246,224,.13)';mmx.lineWidth=1;mmx.beginPath(); // 淡格線：暗區也看得出地圖範圍
  for(let i=1;i<8;i++){mmx.moveTo(i*33,0);mmx.lineTo(i*33,264);mmx.moveTo(0,i*33);mmx.lineTo(264,i*33);}
  mmx.stroke();
+ drawMinimap._tick=(drawMinimap._tick||0)+1;
+ if(PERF.q<2||drawMinimap._tick%4===0) /* v5.6 低畫質資源點每 4 次才掃（數千節點逐次掃描是卡頓來源） */
  S.nodes.forEach(n=>{if(n.amt>0&&isExplored(n.x,n.y)){
    mmx.fillStyle=n.type==='tree'?'#2e6b28':n.type==='fruit'?'#e84a4a':'#ddd';
    mmx.fillRect(n.tx*s,n.ty*s,2.2,2.2);}});
@@ -9576,6 +9996,18 @@ if(!S.springs||!S.springs.length){placeSprings(null);S.springsAdded=true;} // v3
      if(b&&isRepairable(b)&&b.owner===u.owner){u.state='toRepair';u.manual=60;
        u.task='🔨 前往修復'+BUILD[b.type].n;const sp=buildStandPos(b,u.id);moveTo(u,sp.x,sp.y,true);}
      else u.repairId=null;}}
+ for(const u of S.units){ // v5.8 舊存檔工作狀態/記憶補齊；施工中村民讀檔續工（每棟最多5人）
+   if(u.type!=='villager')continue;
+   if(u.workMem===undefined)u.workMem=null;
+   if(u.buildSeq===undefined)u.buildSeq=0;
+   if(u.buildChain===undefined)u.buildChain=null;
+   if(u.buildId&&u.state!=='toRepair'){const b=S.buildings.find(x=>x.id===u.buildId);
+     const crewN=b?S.units.filter(x=>x!==u&&x.buildId===b.id&&(x.state==='toBuild'||x.state==='building')).length:0;
+     if(b&&b.built<1&&b.hp>0&&b.owner===u.owner&&crewN<BUILD_MAX_CREW){
+       u.state='toBuild';u.manual=90;u.task='🔨 前往建造'+BUILD[b.type].n;
+       const sp=buildStandPos(b,crewN);moveTo(u,sp.x,sp.y,true);}
+     else{u.buildId=null;u.buildChain=null;if(u.workMem)resumeWork(u);}}
+   syncWorkState(u);}
  if(!S.fish)S.fish=[];
  S.fish.forEach(normalizeFish);
  if(!S.boats)S.boats=[];
@@ -9638,7 +10070,7 @@ function loadGame(){
     normalizeLoaded();v2Normalize();resTopUp=topUpMapResOnce();rebuildGrids();terrSig='';rebuildTerritory(true);syncTerritoryBtn();syncDiffButtons();
     {const wk=S.kingdoms.find(k=>k.alive&&k.atkState==='warn');
      const ik=S.kingdoms.find(k=>k.alive&&k.atkState==='invade');
-     if(wk)showWarBanner(wk,'warn',wk.warnT);else if(ik)showWarBanner(ik,'invade',0);else hideWarBanner();}
+     if(wk)showWarBanner(wk,'warn',wk.warnT,true);else if(ik)showWarBanner(ik,'invade',0,true);else hideWarBanner();} // v5.7 讀檔時已有戰事：通知展開一次、15 秒後自動收起
     initFog(d.explored?decodeExplored(d.explored):null);updateFog();rebuildSpatial();
   } else { // 舊版存檔遷移：原敵國→赤焰王國，紫/黃視為已擊敗，補野生動物與迷霧
     MAP=(d.tiles&&d.tiles.length)||48;
@@ -11607,8 +12039,10 @@ function loop(now){
  if(started&&rawMs>0&&rawMs<500){
    PERF.ema=PERF.ema*.92+Math.min(rawMs,100)*.08;
    PERF.frameMs=PERF.ema;PERF.fps=1000/Math.max(1,PERF.ema);
-   if(PERF.ema>30&&(PERF.manual===undefined||PERF.manual===null)){PERF.slowT+=dt;
-     if(PERF.slowT>2.5&&PERF.q<QUALITY.length-1)setQuality(PERF.q+1,'auto');}
+   /* v5.6 自動降畫質更果斷：平均幀時 >24ms 持續 0.8 秒降一檔，
+      嚴重卡頓 >40ms 只需 0.35 秒；最低超低檔 q3（DPR0.8/粒子32/小地圖1000ms） */
+   if(PERF.ema>24&&(PERF.manual===undefined||PERF.manual===null)){PERF.slowT+=dt;
+     if(PERF.slowT>(PERF.ema>40?.35:.8)&&PERF.q<QUALITY.length-1)setQuality(PERF.q+1,'auto');}
    else PERF.slowT=Math.max(0,PERF.slowT-dt*2);
  }
  pathSpent=0; // 每幀尋路時間預算重置，超額請求排隊分批處理
@@ -11637,7 +12071,8 @@ function loop(now){
          vx:rnd(-.9,.9),vy:-rnd(.3,1.1),grav:2.2,t:0,life:rnd(.5,.95),
          color:['#d8c8a8','#b8a888','#9d968a'][j%3],r:rnd(3,5.5)});}}
    collapsing.length=w;}
-   uiT+=dt;if(uiT>.6){uiT=0;if(started){renderTop();syncMusicSeason();syncBottomH();if(S.sel.length||S.selBuilding||S.selAnimal||buildMenu||placing||huntMode||uiSheet)renderActions();
+   uiT+=dt;if(uiT>.6){uiT=0;if(started){renderTop();syncMusicSeason();
+     if(S.sel.length||S.selBuilding||S.selAnimal||S.selBoat||selEnemyUnit||buildMenu||placing||huntMode||uiSheet)renderActions(false); /* v5.3 簽章未變不重建面板 DOM */
      if($('kingdomPanel').style.display==='block')renderKingdoms();}}
    tickQueue();
  }
@@ -11658,7 +12093,7 @@ document.querySelectorAll('#mapRow button').forEach(b=>b.onclick=()=>{
 $('startBtn').onclick=()=>{
  newGame(chosenMode,chosenMapSize,undefined,chosenDifficulty);started=true;$('overlay').style.display='none';syncTerritoryBtn();
  musicState.override=-1;startMusic();syncMusicSeason();
- toast('🌱 新王國建立（地圖隨機生成）・'+(isMinimalUI()?'點村民再點樹木採集，或點下方「建造」蓋民宅':'點村民採集或點下方「民宅」建造')+'！和平保護 20 分鐘・難度 '+diffCfg().n+'');beep(740,.15);refreshUI();};
+ toast('🌱 新王國建立（地圖隨機生成）・'+(isMinimalUI()?'點村民再點樹木採集，或選村民後點下方「建造」蓋民宅':'點村民採集，或選村民後點下方建造蓋民宅')+'！和平保護 20 分鐘・難度 '+diffCfg().n+'');beep(740,.15);refreshUI();};
 $('continueBtn').onclick=()=>{
  if(started&&S&&!S.over){$('overlay').style.display='none';return;}
  if(loadGame()){started=true;$('overlay').style.display='none';toast('📂 已載入存檔，繼續發展王國');}
@@ -11666,7 +12101,7 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'5.1',Mengya,get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'5.8',Mengya,get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
@@ -11676,11 +12111,14 @@ window.MengyaGame={version:'5.1',Mengya,get S(){return S;},get MAP(){return MAP;
  get menuCollapsed(){return menuCollapsed;},setMenuCollapsed,
  DIFFICULTY,diffCfg,attackGatesOpen,requiredSend,availableArmy,armyReady,sampleInterval,
  updateAttackScheduler,kingdomAttackStatus,enemyStatusText,attackDirectionText,allianceSize,warGroup,startWarning,
+ showWarBanner,hideWarBanner,collapseWarBanner,expandWarBanner,WAR_BANNER_SHOW_MS,get warBanner(){return warBanner;},
  rebuildTerritory,get terrGrid(){return terrGrid;},addUnit,kingdomOf,PEACE_SECONDS,WARN_SECONDS,commandMove,commandAttack,soldierCounterCheck,engageTarget,resumeAfterFight,isSoldier,wallAttackAlert,activeWallAlerts,locateWallAlert,clearWallAlerts,toggleGate,
  get chosenDifficulty(){return chosenDifficulty;},
  TECHS,WALL_TIERS,UNIT_STATS,UNIT_NAME,startResearch,cancelResearch,upgradeWall,repairWall,repairCost,
  /* v3.5 村民修復＋治癒塔/治癒泉 */
- REPAIR,HEAL,isRepairable,repairCrew,repairFullCost,commandRepair,assignRepairers,stopRepair,updateRepairs,
+ REPAIR,HEAL,isRepairable,repairCrew,repairFullCost,repairRateOf,commandRepair,assignRepairers,stopRepair,updateRepairs,
+ /* v5.8 村民任務分配/工作記憶/閒置管理 */
+ BUILD_EFF,BUILD_MAX_CREW,WORK_STATE_LABEL,workStateOf,syncWorkState,captureWorkMem,clearTempWork,resumeWork,buildCrewOf,commandBuild,finishBuildTask,idleVillagers,cycleIdleVillager,selectAllIdleVillagers,updateIdleBtn,commandGather,autoAssign,setJob,villagerThink,updateUnit,
  healSourceRate,updateHealing,placeSprings,springCount,drawHealTower,drawSpring,healFountainFX,healContactShadow,healGroundRing,SPRING_SPR,
  wallNeighbors,wallConnAt,wallAt,blockedFor,placeWallLine,placeWallTiles,wallLineTiles,wallPathTiles,wallRectTiles,tryPounce,blockingWall,drawWall,wallModule,WALL_H,
  startPlacing,endPlacing,planTap,planConfirm,planCancelStage,planSetMode,planNudge,planRotate,planInfo,upgradeAllWalls,wallUpgradeTarget,
@@ -11706,7 +12144,7 @@ window.MengyaGame={version:'5.1',Mengya,get S(){return S;},get MAP(){return MAP;
  toggleFullscreenLandscape,elLocalPos,get orientLand(){return orientLand;},get effW(){return effW;},get effH(){return effH;},
  closeMainPanels,openDrawer,closeDrawerManual,maybeAutoOpenDrawer,get panelState(){return panelState;},
  selectNearbyArmy,locateLord,locateTownhall,setCmdMode,showPickList,hidePickList,boxSelect,
- selectedArmy,pruneSelection,issueFormationMove,formationSlots,stopSelectedArmy,updateArmyCommandBar,closeInfoPanel,
+ selectedArmy,pruneSelection,issueFormationMove,formationSlots,stopSelectedArmy,updateArmyCommandBar,closeInfoPanel,selectionLocked,panelStateSig,renderActions,
  get cmdMode(){return cmdMode;},get gesture(){return gesture;},
  /* V2.5 手機極簡 UI */
  isMinimalUI,BUILD_CATS,setUiSheet,closeUiSheet,toggleImmersive,openResearch,updateDock,
