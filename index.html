@@ -763,7 +763,7 @@ body.ctxForceShow #armyCommandBar{display:none!important} /* 面板展開時指�
  <div class="card panel">
   <div class="coverIcon" style="font-size:44px">🌱🏰</div>
   <h1>萌芽帝國</h1>
-  <div class="sub">文明物語 ・ 從荒地到帝國 ・ v6.0 畜牧美術升級</div>
+  <div class="sub">文明物語 ・ 從荒地到帝國 ・ v6.1 水利工程</div>
   <div id="visitorCount" aria-live="polite">👥 旅人人數讀取中…</div>
   <div id="coverFs"><button id="coverFsBtn" title="全螢幕並鎖定橫向（環境不支援時保留正常直向）">⛶ 全螢幕橫向</button><span id="coverLayoutState"></span></div>
   <div style="font-size:13.5px;line-height:1.6">帶領 5 位村民在外圍海洋與中央大湖環繞的大陸上採集、耕作、狩獵、釣魚與造船捕魚，建造與訓練軍隊，在四季氣候中發展文明。你的<span class="kName" style="color:#0f7a3d">🟢 萌芽王國（綠）</span>將與<span class="kName" style="color:#96281b">🔴 赤焰</span>、<span class="kName" style="color:#5e2a75">🟣 紫晶</span>、<span class="kName" style="color:#8f6b08">🟡 金穗</span>三國競逐，統一萌芽大陸！</div>
@@ -797,6 +797,7 @@ body.ctxForceShow #armyCommandBar{display:none!important} /* 面板展開時指�
    <b>音樂</b>：四季背景音樂隨季節自動切換——春輕快涼爽、夏熱情蟬鳴、秋微風舒緩、冬冰雪鈴聲（目前為合成音樂，待替換成你找的音樂檔）；右側「🎵 音樂」可調音量、開關與試聽四季。<br>
    <b>多人架構預留（未連線）</b>：玩家／王國／建築／單位／軍隊皆有獨立 ID；地圖隨機生成；遊戲時間與氣候以 tick 時間戳同步；資源與戰鬥數值由獨立模組管理；玩家操作先進指令層（CommandBus）記錄再執行，可重播；伺服器同步介面（SyncAdapter）目前只有單機 LocalAdapter，房間／配對為擴充介面 stub——以上皆為架構預留，目前沒有真人連線，單機玩法不受影響。<br>
    <b>V2.1 洞穴探索與領主恢復</b>：領主在洞穴外脫離戰鬥 10 秒後自然回血（一般野外每秒回復最大生命 1%、主城附近 9 格內每秒 2%，洞穴內與戰鬥中不回血；受擊或主動攻擊會重新計時，治癒師技能不受此限制），回血時有淡綠粒子與回復數字。洞穴編組上限為領主 1 名＋士兵 5 名，只允許矛槍兵（普通步兵）、弓箭手、盾兵、烈弓手、劍齒虎獵人等軍事單位；村民、伐木工、農夫、礦工、建築工、漁夫、研究員與一般獵人會自動排除。可一鍵選取洞穴附近士兵或手動調整，也可領主單獨探索；全隊抵達入口才進入，進出洞穴不回血，死亡士兵不免費復活，領主死亡判定探索失敗並由存活士兵撤離，主動撤退保留存活單位與剩餘血量。洞穴怪物進度與寶箱領取狀態會保存，撤退或反覆進出不會重置怪物或重複領獎。<br><b>V2.0 領主崛起・秘境探索</b>：村莊時代自動解鎖「領主之地」（主城附屬，不占地圖），免費從野蠻人／長毛象騎士／治癒師／暗影巫師選擇一名領主召喚（每國同時一名、不占人口，八方向素材）；每職業只有一個主動技能（手動/自動、冷卻倒數、選取領主顯示範圍預覽），領主可自由移動、攻擊、探索、撤退與編組，升級至 Lv.30 線性成長，陣亡保留等級經驗裝備、120 秒後消耗食物金幣於主城重新召喚。六格裝備欄＋24 格寶物背包，裝備分普通/精良/稀有/史詩/傳說與職業限制，穿戴有比較與加成上限，背包滿時獎勵暫存主城待領取。地圖隨機生成洞穴（每 3~5 遊戲日判定、最多同時 3 座，難度依時代：村莊野狼/野獸、城堡時代規格城鎮盜賊/礦坑、城堡後段規格王國遺跡/魔物、帝國龍巢/神殿），點洞穴看難度/建議戰力/獎勵，領主帶最多 5 名士兵進入獨立洞穴地圖打普通怪、精英守護者與寶箱，可撤退，外部王國持續運作並保留來襲警告，完成後洞穴關閉不可重複領獎。冬季河湖漸進結冰（淺水先凍、河湖後凍、深海不凍）：冰面可走但速度 85%、不可建造、結冰水域暫停捕魚，敵軍也會跨冰進攻；秋季降溫提示、融化前預警且冰面單位自動撤往安全陸地。敵國同樣擁有領主並遵守相同技能/冷卻/復活規則，進攻頻率不因此提高。<br>
+   <b>V6.1 水利工程</b>：建造選單移除水井獨立按鈕，改為「🌊 水利工程」灌溉水道——選村民→建造→經濟→水利工程，先點起點（從河岸/湖岸/舊水井旁開始）再點終點，自動規劃水道（直線/轉角/T字/十字自動拼接），預覽藍色範圍是灌溉區、面板顯示通水格數與覆蓋農田/畜舍數，確認後才扣資源（每格計費）。水道必須連接天然河流/湖泊（或舊存檔水井）才通水；通水水道兩側 3 格內農作物生長 +15%、畜牧生產 +10%、動物繁殖 +5%（不重複疊加）、畜舍飲水需求減半，未灌溉區照常生產。時代發展：村莊時代簡易泥土水道、城堡時代石砌灌溉水道（通水段水車轉動）、帝國時代大型引水工程，舊水道點選後可一鍵全部升級。水面有流動流紋、水波、反光與四季變化（冬季薄冰引水減半），渠岸有草石植被，跨渠小橋讓村民士兵直接通行不擋路；通水水道緩慢產水、乾旱時減輕損失。敵國也會從水源引水灌溉農田。舊存檔的水井完整保留（產水/抗旱不變），並可作為水道水源，不會損壞存檔。<br>
    <b>V6.0 畜牧美術升級</b>：依參考圖的精緻 Q 版 2.5D 手繪風格原創重製畜牧素材（不整張貼參考場景）——五種畜舍造型各異（雞舍紅瓦＋產蛋箱、牧羊場茅草棚＋羊毛籃、養豬場陶瓦＋豬頭牌、養牛場藍瓦＋牛奶罐、馬場深藍瓦＋馬蹄旗＋鞍具），木紋、屋瓦、乾草、提燈暖光與接觸陰影齊全；牛（角/斑紋/鈴鐺）、豬（豬鼻/捲尾）、羊（蓬鬆羊毛/捲角）、雞（雞冠/翅膀/尾羽）、馬（鬃毛/馬尾）各有成年、幼年（小牛/小豬/小羊/小雞/小馬）、進食低頭、睡眠躺臥四種獨立透明素材，走路有彈跳搖擺動畫、進食啄食點頭、睡眠冒 Zzz。建築、圍欄、動物、槽具與裝飾分層渲染：前側圍欄在動物之後、動物依體型保持距離不重疊、占地與碰撞不變。畜舍上方不再常駐長文字——無畜牧員只顯示小型黃色警示圖示，缺飼料/飲水/產品待收集也是小圖示，繁殖與生產詳情點畜舍看面板；動物血條只在受傷或選取畜舍時顯示。素材庫另存 assets（建築 512×512、動物 256×256 透明圖與 Sprite Sheet）；動物 8 方向獨立幀與四季畜舍外觀列為後續美術階段（目前以左右翻面＋姿態素材呈現方向與動作）。遊戲數值、經濟、操作與存檔機制不變，舊存檔可直接繼續。<br>
    <b>V5.9 畜牧經營系統</b>：建造選單新增「畜牧」分類——村莊時代雞舍（雞蛋）與牧羊場（羊毛）、城堡時代養豬場（屠宰肉類）與養牛場（牛奶）、帝國時代馬場（馬匹是訓練騎兵的必要資源，兵營新增萌芽騎兵、每名消耗 1 匹成年馬；赤焰槍騎兵與敵國騎兵同規則）。每座畜舍有獨立棚舍、木製圍欄、飼料槽與飲水槽，動物是欄內真實個體，會走動、進食、飲水、休息、成長與繁殖（體型小於村民）。點畜舍可看動物數量/成年與幼體、繁殖進度、飼料、產品庫存與圍欄生命；「一鍵指派村民」補滿最多 2 名畜牧員（也可選村民點畜舍指派，未被指派者不會自動前往），畜牧員自動搬飼料餵食、照料、收集產品並搬回倉庫入帳，沒有畜牧員或飼料/飲水不足就停止生產與繁殖。可切換自動繁殖、自動收集、自動屠宰，也可立即收集、屠宰 1 隻成年動物換肉類、購入種畜補充。繁殖至少需要 2 隻成年同類動物、消耗飼料並受飼養上限限制。四季影響：春季繁殖 +20%、夏季飲水 +20%、秋季產量 +15%、冬季繁殖 -40% 且飼料消耗 +20%。野狼可能襲擊畜舍（冬季更頻繁），先咬破圍欄再攻擊動物；圍欄有獨立生命值，選村民點畜舍或按修復即可修，附近待命士兵會自動迎擊保護畜舍。敵對王國同樣會蓋畜舍、派畜牧員、繁殖收集與養馬練騎兵。產出已納入經濟平衡（需畜牧員與飼料成本，不會快速溢出），遠處畜舍降頻更新避免手機卡頓。舊存檔可直接繼續。<br>
    <b>V5.8 村民任務分配與建造待機修正</b>：建造與修復只派給你實際選取的村民（混合選取士兵＋村民時只有村民施工，領主與士兵不會被拉去蓋房子），不再自動召集未選取的村民、也不再自動補人；每棟建築最多 5 名村民同時施工，效率依序 100%／70%／50%／30%／20%，超過 5 人的村民繼續原本工作，建築費用只扣一次。村民去建造／修復前會記住原本工作（伐木、採石、採鐵、農耕、採集果實、捕魚等與目標位置），完工後自動回去繼續；原資源耗盡會找附近相同資源，身上還帶著資源會先搬回倉庫卸貨，原本沒工作才待機；中途下新指令以最新指令為準。點未完成建築可指派選取村民加入施工（已滿 5 人會提示），點受損建築修復同理（最多 5 人、主城仍不可修）。<b>V3.1.3 修復效率</b>：基礎修復速率依建築類型——城牆每秒回 3% 最大生命、箭塔與城門 2.5%、經濟與軍事建築 2%、治癒塔 1.5%、主堡禁止修復；最多 5 名指定村民同時修復，效率依序 100%／70%／50%／30%／20%，合計最高 270%；建築受擊後 5 秒內修復效率減半（50%，不禁修）；完整修復成本為建造成本 25%，依恢復比例扣除，資源不足時村民原地暫停、補足後自動繼續，修完恢復原工作；敵國同規則。💤 小圖示（手機在左上、電腦在左下）顯示真正閒置的村民人數（搬運、尋路、施工中的不算），點一下定位並選取一位、再點換下一位，點「全選」一次選全部閒置村民。敵國村民使用相同規則，不會因蓋一棟建築全體停工。其他數值、美術與存檔不變，舊存檔可直接繼續。<br>
@@ -1000,7 +1001,7 @@ function closeMainPanels(except){
    同一時間最多展開一個主要選單；無選取且無選單時情境列完全隱藏。 */
 let uiSheet=null,buildCat='eco',ctxExpanded=false,immersive=false,lastCtxSig='';
 let ctxHidden=false,ctxHiddenSig='',lastPanelSig=null,lastTopHTML='',lastLeftHTML=''; /* v5.3 面板收合保留選取＋DOM 重繪快取 */
-const BUILD_CATS={eco:{n:'經濟',icon:'🌾',types:['house','farm','warehouse','well','market']},
+const BUILD_CATS={eco:{n:'經濟',icon:'🌾',types:['house','farm','warehouse','canal','market']},
  mil:{n:'軍事',icon:'⚔️',types:['barracks','archery']},
  def:{n:'防禦',icon:'🛡️',types:['tower','wall','gate']},
  sp:{n:'特殊建築',icon:'✨',types:['institute','fishhut','dock','healtower']},
@@ -1141,7 +1142,8 @@ const BUILD={
  house:{n:'民宅',i:'🏠',w:1,h:1,cost:{wood:150},era:0,hp:220,desc:'紅瓦小屋：人口上限 +5，煙囪炊煙、提燈夜間照明、木桶木箱'},
  farm:{n:'農田',i:'🌾',w:2,h:2,cost:{wood:100},era:0,hp:150,desc:'種植作物收成食物'},
  warehouse:{n:'倉庫',i:'📦',w:1,h:1,cost:{wood:200,stone:100},era:0,hp:300,desc:'紅瓦倉庫：就近搬運入帳點，藍旗木箱木桶麻袋'},
- well:{n:'水井',i:'🪣',w:1,h:1,cost:{wood:80,stone:80},era:0,hp:160,desc:'藍瓦木亭水井：持續產水、抗旱，提燈夜間照明'},
+ well:{n:'水井',i:'🪣',w:1,h:1,cost:{wood:80,stone:80},era:0,hp:160,desc:'藍瓦木亭水井：持續產水、抗旱，提燈夜間照明（v6.1 起建造選單改為水利工程，舊存檔水井保留並可作為水道水源）'},
+ canal:{n:'水利工程',i:'🌊',w:1,h:1,cost:{wood:8},era:1,hp:90,desc:'灌溉水道（每格計費）：起點→終點自動規劃，連接河流/湖泊/舊水井才通水；通水水道兩側3格內農作物生長+15%、畜牧生產+10%、繁殖+5%（不疊加），未灌溉區照常生產；水道可通行（小橋跨越）不擋村民士兵。村莊時代簡易泥土水道、城堡時代石砌水道+水車、帝國時代大型引水工程'},
  institute:{n:'研究所',i:'🔭',w:1,h:1,cost:{wood:400,stone:300,iron:150},era:0,hp:260,desc:'藍瓦石塔研究所：金環藍水晶、書本藍旗、望遠鏡書堆藥水瓶，研究員產研究點數'},
  barracks:{n:'兵營',i:'⚔️',w:2,h:1,cost:{wood:350,stone:200},era:0,hp:420,desc:'藍瓦石木兵營：訓練矛槍兵與盾兵，瞭望塔藍旗徽'},
  tower:{n:'箭塔',i:'🗼',w:1,h:1,cost:{wood:200,stone:250},era:0,hp:380,desc:'石砌箭塔紅瓦紅旗：自動射擊敵人，雙箭徽提燈箭筒'},
@@ -1185,6 +1187,7 @@ function wallTierForEra(era){return era>=3?4:era>=2?2:1;}
 function buildCost(type,owner){ // V2.8.2 固定成本：城牆每格石40、城門木150石200（不分時代階級，敵我相同）
  if(type==='wall')return {stone:40};
  if(type==='gate')return {wood:150,stone:200};
+ if(type==='canal')return CANAL_TIERS[canalTierForEra(owner==='player'?(S?S.era:1):((kingdomOf(owner)||{}).era||0))].cost; // v6.1 水道每格依時代階級計費（敵我相同）
  return BUILD[type].cost;}
 function wallMaxHp(tier,type,owner){let hp=WALL_TIERS[tier].hp*(type==='gate'?.92:1);
  if(owner==='player'&&S&&S.tech&&S.tech.wallcraft)hp*=1.2;return Math.round(hp);}
@@ -1344,7 +1347,7 @@ const Mengya=(()=>{
   exportFile(){const raw=this.readRaw();if(!raw)return false;
     const blob=new Blob([raw],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='mengya-empire-save-v6.0.json';document.body.appendChild(a);a.click();
+    a.download='mengya-empire-save-v6.1.json';document.body.appendChild(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);return true;},
   importText(text){if(!this.valid(text))return false;
     const prev=this.readRaw();
@@ -1691,7 +1694,7 @@ function drawWallAlertMark(time){ // 定位後主畫面標記（畫在迷霧之�
 
 /* ---------- world gen：V1.1 大型地圖（128/256/384/512，比例不變） ---------- */
 let tileBlock=null,occGrid=null; // 空間索引：地形阻擋格 + 建築/資源佔據格（blocked() O(1)）
-const gateGrid=new Map(),wallGrid=new Map(),towerGrid=new Map(); // 城門格（己方通行/敵方阻擋）+ 城牆城門格（連接/攻擊判定）+ 箭塔格（城牆銜接節點）
+const gateGrid=new Map(),wallGrid=new Map(),towerGrid=new Map(),canalGrid=new Map(); // v6.1 水道格（可通行、不佔 occGrid，僅防重疊建造） // 城門格（己方通行/敵方阻擋）+ 城牆城門格（連接/攻擊判定）+ 箭塔格（城牆銜接節點）
 let pathOwner='player'; // 目前尋路單位所屬王國（城門通行判定）
 let fogExplored=null,fogVisible=null,fogT=0,mmBase=null,mmFog=null,fogVersion=0; // 戰爭迷霧 + 小地圖離屏快取；fogVersion 供 v5.6 迷霧快取失效判定
 let unitGrid=new Map(),spatialT=0;const CELL=8; // 空間索引（單位+動物分格查詢）
@@ -1718,9 +1721,10 @@ function ownerBuildings(owner){ // 每秒快取各王國建築清單，AI 不反
 function rebuildGrids(){tileBlock=new Uint8Array(MAP*MAP);occGrid=new Int16Array(MAP*MAP);
  for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++){const t=S.tiles[y][x].t;
    if(t==='water'||t==='shallow'||t==='deep'||t==='mountain'||t==='waterfall')tileBlock[y*MAP+x]=1;}
- gateGrid.clear();wallGrid.clear();towerGrid.clear();
+ gateGrid.clear();wallGrid.clear();towerGrid.clear();canalGrid.clear();
  for(const b of S.buildings){
    if(b.type==='gate'){gateGrid.set(b.y*MAP+b.x,b);wallGrid.set(b.y*MAP+b.x,b);continue;}
+   if(b.type==='canal'){canalGrid.set(b.y*MAP+b.x,b);continue;} // v6.1 水道可通行：不佔碰撞格
    if(b.type==='wall')wallGrid.set(b.y*MAP+b.x,b);
    if(b.type==='tower')towerGrid.set(b.y*MAP+b.x,b);
    for(let dy=0;dy<b.h;dy++)for(let dx=0;dx<b.w;dx++)occAdd(b.x+dx,b.y+dy,1);}
@@ -1770,7 +1774,7 @@ function hexRGB(hex){const n=parseInt(hex.slice(1),16);return[n>>16&255,n>>8&255
 const TERR_ID={player:1,red:2,purple:3,yellow:4};
 const TERR_OWNER=[null,'player','red','purple','yellow'];
 let terrGrid=null,terrSig='',terrT=0,mmTerr=null;
-function territoryRadius(b){return b.type==='townhall'?19:b.type==='tower'?9:(b.type==='wall'||b.type==='gate')?4.5:7;}
+function territoryRadius(b){return b.type==='townhall'?19:b.type==='tower'?9:b.type==='canal'?2.2:(b.type==='wall'||b.type==='gate')?4.5:7;}
 function rebuildTerritory(force){
  if(!S||!S.tiles||!S.tiles.length)return;
  const sig=MAP+':'+S.buildings.map(b=>b.id+b.owner+(b.built>=1?'1':'0')).join(',');
@@ -2552,6 +2556,7 @@ logEvent('🛡️ v4.4：重裝盾兵換裝（矮壯大盾＋王國紋章＋揮�
  logEvent('⚔️ v5.7：敵軍預警/進攻大通知只顯示 15 秒自動收起（可點 ✕ 立即收起），收起後上方小圖示顯示倒數/進攻中，點小圖示可重看，不再擋住面板。');
  logEvent('🔨 V3.1.3 修復效率：城牆每秒 3%、箭塔/城門 2.5%、經濟軍事 2%、治癒塔 1.5%、主堡禁修；最多 5 人效率 100/70/50/30/20% 合計 270%；受擊 5 秒內效率減半；完整修復成本為建造成本 25% 按比例扣，資源不足暫停、補足自動繼續。');
  logEvent('🧑‍🌾 v5.8：村民任務分配修正——建造/修復只派被選取的村民（最多 5 人施工、效率 100/70/50/30/20%），未選取村民繼續原工作；完工後自動恢復原本採集/農耕/捕魚，不再集體待機；💤 小圖示顯示閒置人數，點一下逐位定位、可全選。');
+ logEvent('🌊 v6.1 水利工程：建造選單移除水井、改灌溉水道（村莊泥土→城堡石砌+水車→帝國大型引水）；起點→終點自動規劃，連接河流/湖泊/舊水井才通水，兩側3格作物+15%・畜牧+10%・繁殖+5%；舊存檔水井保留。');
  logEvent('🎨 v6.0 畜牧美術升級：五種畜舍與動物（成年/幼年/進食/睡眠）換上精緻 Q 版 2.5D 手繪素材，分層渲染、警示改小圖示；數值與存檔不變。');
  logEvent('🐔 v5.9 畜牧經營：村莊時代雞舍/牧羊場、城堡時代養豬場/養牛場、帝國時代馬場（建造→畜牧分類）；派畜牧員餵食照料收集，繁殖需 2 隻成年同類、四季影響產量，野狼會襲擊圍欄，成年馬可訓練騎兵。');
  logEvent('🌱 v5.5：封面訪客計數恢復顯示（載入失敗顯示讀取中不消失）；v5.4 原本封面選單、v5.3 選取鎖定與流暢優化保留。');
@@ -2562,14 +2567,16 @@ function addBuilding(type,x,y,owner,built,dims){
  owner=owner||'player';
  const def=type==='townhall'?{w:2,h:2,hp:1200}:BUILD[type];
  const isWall=type==='wall'||type==='gate';
- const tier=isWall?wallTierForEra(owner==='player'?S.era:((kingdomOf(owner)||{}).era||0)):0;
- const hp=isWall?wallMaxHp(tier,type,owner):def.hp;
+ const tier=isWall?wallTierForEra(owner==='player'?S.era:((kingdomOf(owner)||{}).era||0))
+   :type==='canal'?canalTierForEra(owner==='player'?S.era:((kingdomOf(owner)||{}).era||0)):0;
+ const hp=isWall?wallMaxHp(tier,type,owner):type==='canal'?CANAL_TIERS[tier].hp:def.hp;
  const b={id:S.uid++,type,x,y,w:dims?dims.w:def.w,h:dims?dims.h:def.h,rot:0,owner,ownerUid:KINGDOM_UID[owner]||0,hp,maxhp:hp,
   def:type==='townhall'?8:isWall?WALL_TIERS[tier].def:type==='tower'?6:4,combatT:0,deadFlag:false,
   tier,open:0,gateOpen:false,burnT:0,
   built:built?1:0,queue:[],crop:'wheat',stage:0,grow:0,sow:0,moisture:.6,fertility:.8,health:1,cool:0,level:1};
  S.buildings.push(b);
  if(type==='gate'){gateGrid.set(y*MAP+x,b);wallGrid.set(y*MAP+x,b);}
+ else if(type==='canal'){canalGrid.set(y*MAP+x,b);refreshCanals(true);} // v6.1 水道可通行不佔碰撞
  else{if(occGrid)for(let dy=0;dy<b.h;dy++)for(let dx=0;dx<b.w;dx++)occAdd(x+dx,y+dy,1);
    if(type==='wall')wallGrid.set(y*MAP+x,b);
    if(type==='tower')towerGrid.set(y*MAP+x,b);}
@@ -2578,6 +2585,7 @@ function addBuilding(type,x,y,owner,built,dims){
 }
 function unregisterBuilding(b){ // 拆除/摧毀：解除碰撞（城門本就不佔 occGrid，改清 gateGrid）
  if(b.type==='gate'){gateGrid.delete(b.y*MAP+b.x);wallGrid.delete(b.y*MAP+b.x);}
+ else if(b.type==='canal'){canalGrid.delete(b.y*MAP+b.x);refreshCanals(true);}
  else{for(let dy=0;dy<b.h;dy++)for(let dx=0;dx<b.w;dx++)occAdd(b.x+dx,b.y+dy,-1);
    if(b.type==='wall')wallGrid.delete(b.y*MAP+b.x);
    if(b.type==='tower')towerGrid.delete(b.y*MAP+b.x);}
@@ -2738,6 +2746,75 @@ function refundHorse(owner){ // 取消騎兵訓練：馬匹回馬場（滿了或
  for(const b of S.buildings)if(b.owner===owner&&b.type==='stable'&&b.built>=1&&b.hp>0
   &&(b.animals||[]).length<RANCH.stable.cap){spawnRanchAnimal(b,true);return true;}
  const pool=ownerPool(owner);if(pool)pool.food=(pool.food||0)+60;return false;}
+/* ============ v6.1 水利工程（灌溉水道系統，敵我共用） ============
+   建造選單移除水井獨立按鈕，改「水利工程」：起點→終點自動規劃水道，
+   直線/轉角/T字/十字依四鄰自動拼接（同城牆連接邏輯）。
+   水道必須連接有效水源（天然河流/湖泊/海洋淺灘/渡口，或舊存檔水井）
+   才通水；通水水道兩側 3 格（切比雪夫距離）內生效、不可重複疊加：
+   農作物生長 +15%、畜牧生產 +10%、動物繁殖 +5%，畜舍飲水需求減半。
+   未灌溉區域照常生產，不增加前期難度。水道格可通行（小橋跨越），
+   不影響戰鬥、尋路與經濟平衡；通水水道另緩慢產水（有上限、冬季減半）。
+   時代階級：村莊時代簡易泥土水道 → 城堡時代石砌灌溉水道（水車）
+   → 帝國時代大型引水工程；舊水道可在面板一鍵全部升級。
+   舊存檔水井完整保留（產水/抗旱不變），並可作為水道水源。 */
+const CANAL_TIERS=[null,
+ {n:'簡易泥土水道',era:'村莊時代',cost:{wood:8},hp:90,water:.012,upCost:{stone:8}},
+ {n:'石砌灌溉水道',era:'城堡時代',cost:{wood:4,stone:12},hp:170,water:.02,upCost:{stone:12,gold:2}},
+ {n:'大型引水工程',era:'帝國時代',cost:{stone:20,gold:2},hp:300,water:.032,upCost:null}];
+const CANAL_RANGE=3; // 灌溉範圍：水道兩側 3 格
+function canalTierForEra(era){return era>=3?3:era>=2?2:1;}
+function canalAt(x,y){const b=canalGrid.get(y*MAP+x);return b&&b.hp>0?b:null;}
+function canalSourceAt(x,y){ // 有效水源：天然水域/渡口（河流湖泊）或舊存檔水井
+ if(x<0||y<0||x>=MAP||y>=MAP)return false;
+ const t=S.tiles[y][x].t;
+ if(isWaterType(t)||t==='ford')return true;
+ return S.buildings.some(b=>b.type==='well'&&b.built>=1&&b.hp>0&&b.x===x&&b.y===y);}
+let canalCache={t:-9,sig:'',live:new Set(),irr:{},rate:{},liveCount:{}};
+function refreshCanals(force){ // 連通判定（BFS）：水源→同王國水道逐格通水；結果快取，簽章未變不重算
+ if(!S||!S.buildings)return canalCache;
+ if(!force&&S.playT-canalCache.t<1)return canalCache;
+ let sig='';for(const b of S.buildings)if(b.type==='canal')sig+=b.id+':'+(b.built>=1?1:0)+':'+(b.hp>0?1:0)+':'+(b.tier||1)+',';
+ if(!force&&sig===canalCache.sig){canalCache.t=S.playT;return canalCache;}
+ const live=new Set(),irr={},rate={},liveCount={};
+ const byKey=new Map();
+ for(const b of S.buildings)if(b.type==='canal'&&b.built>=1&&b.hp>0)byKey.set(b.y*MAP+b.x,b);
+ const queue=[];
+ for(const b of byKey.values()){
+   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])
+     if(canalSourceAt(b.x+dx,b.y+dy)){live.add(b.id);queue.push(b);break;}}
+ while(queue.length){const b=queue.pop();
+   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+     const n=byKey.get((b.y+dy)*MAP+b.x+dx);
+     if(n&&n.owner===b.owner&&!live.has(n.id)){live.add(n.id);queue.push(n);}}}
+ for(const b of byKey.values()){if(!live.has(b.id))continue;
+   liveCount[b.owner]=(liveCount[b.owner]||0)+1;
+   rate[b.owner]=Math.min(1,(rate[b.owner]||0)+CANAL_TIERS[b.tier||1].water); // 產水上限 1/秒，不取代經濟
+   const set=irr[b.owner]||(irr[b.owner]=new Set());
+   for(let dy=-CANAL_RANGE;dy<=CANAL_RANGE;dy++)for(let dx=-CANAL_RANGE;dx<=CANAL_RANGE;dx++){
+     const tx=b.x+dx,ty=b.y+dy;
+     if(tx>=0&&ty>=0&&tx<MAP&&ty<MAP)set.add(ty*MAP+tx);}}
+ canalCache={t:S.playT,sig,live,irr,rate,liveCount};
+ return canalCache;}
+function canalLive(b){return !!(b&&b.type==='canal'&&b.built>=1&&refreshCanals().live.has(b.id));}
+function isIrrigated(owner,x,y){const set=refreshCanals().irr[owner];
+ return !!(set&&set.has(Math.floor(y)*MAP+Math.floor(x)));}
+function canalWaterRate(owner){return refreshCanals().rate[owner]||0;}
+function canalLiveCount(owner){return refreshCanals().liveCount[owner]||0;}
+function upgradeAllCanals(){ // 文明升級後一鍵升級全部舊水道（泥土→石砌+水車→大型引水）
+ const target=canalTierForEra(S.era);
+ const list=S.buildings.filter(b=>b.owner==='player'&&b.type==='canal'&&b.hp>0&&(b.tier||1)<target);
+ if(!list.length){toast('🌊 現有水道已是目前文明最高階（'+CANAL_TIERS[target].n+'）');return false;}
+ const cost={};
+ for(const b of list)for(let t=b.tier||1;t<target;t++)
+   Object.entries(CANAL_TIERS[t].upCost).forEach(([k,v])=>cost[k]=(cost[k]||0)+v);
+ if(!canAfford(cost)){toast('❌ 資源不足：全部升級 '+list.length+' 格水道需要 '+costText(cost));beep(180,.15);return false;}
+ pay(cost);
+ for(const b of list){const frac=b.maxhp?b.hp/b.maxhp:1;b.tier=target;
+   b.maxhp=CANAL_TIERS[target].hp;b.hp=Math.max(1,Math.round(b.maxhp*frac));
+   spawnParticle({x:b.x+.5,y:b.y+.5,vx:0,vy:-.6,t:0,life:.7,color:'#9fdcff',r:3.2});}
+ refreshCanals(true);
+ toast('🌊 已全部升級 '+list.length+' 格水道為'+CANAL_TIERS[target].n+'（'+costText(cost)+'）'+(target===2?'，通水段水車開始轉動':target===3?'，引水量與產水提升':''));
+ beep(880,.15);refreshUI();return true;}
 function ranchSeasonText(){return ['🌸 春季：繁殖速度 +20%','☀️ 夏季：飲水需求 +20%',
  '🍂 秋季：畜牧產量 +15%','❄️ 冬季：繁殖 -40%、飼料消耗 +20%'][S.season];}
 function updateLivestock(dt){
@@ -2754,15 +2831,16 @@ function updateLivestock(dt){
   const step=b.acc;b.acc=0;
   const animals=b.animals,workers=ranchActiveWorkers(b).length;
   const wFactor=workers>=2?1.35:workers===1?1:0;
+  b.irrigated=isIrrigated(b.owner,b.x+1,b.y+1); // v6.1 灌溉畜舍：生產+10%、繁殖+5%、飲水需求減半
   /* 飼料與飲水消耗（四季修正）；不足則停產停繁殖，動物緩慢掉血但不餓死 */
   let fed=true,watered=true;
   if(animals.length){
    const feedNeed=d.feed*animals.length*RANCH_SEASON.feed[S.season]*step;
    if(b.feed>=feedNeed)b.feed-=feedNeed;
    else{b.feed=0;fed=false;}
-   const waterNeed=d.water*animals.length*RANCH_SEASON.water[S.season]*step;
+   const waterNeed=d.water*animals.length*RANCH_SEASON.water[S.season]*step*(b.irrigated?.5:1);
    if(pool&&(pool.water||0)>=waterNeed)pool.water-=waterNeed;
-   else watered=false;
+   else if(!b.irrigated)watered=false; // 通水水道直接供飲水，不因水庫見底停產
   }
   b.hungry=!fed;b.thirsty=!watered;
   const cared=workers>0&&fed&&watered;
@@ -2798,7 +2876,7 @@ function updateLivestock(dt){
    }else a.anim+=step*(a.state==='eat'||a.state==='drink'?3.2:.7);
    /* 產品生產：成年動物依週期產出，秋季 +15%，無畜牧員/缺飼料飲水停產 */
    if(d.prod&&cared&&a.age>=d.grow&&(b.stock||0)<RANCH_STOCK_CAP){
-    a.prodT+=step*wFactor;
+    a.prodT+=step*wFactor*(b.irrigated?1.10:1); // v6.1 灌溉畜牧生產效率 +10%
     if(a.prodT>=d.prod.cycle){a.prodT=0;
      if(b.stockRes!==d.prod.res&&Math.floor(b.stock||0)<=0)b.stockRes=d.prod.res;
      if(b.stockRes===d.prod.res){
@@ -2814,7 +2892,7 @@ function updateLivestock(dt){
   /* 繁殖：至少 2 隻成年、同類、上限內、消耗飼料；無畜牧員停繁殖 */
   const adults=ranchAdults(b).length;
   if(b.autoBreed&&cared&&adults>=2&&b.animals.length<d.cap){
-   b.breedT=Math.min(1,(b.breedT||0)+step/d.breed*RANCH_SEASON.breed[S.season]*wFactor);
+   b.breedT=Math.min(1,(b.breedT||0)+step/d.breed*RANCH_SEASON.breed[S.season]*wFactor*(b.irrigated?1.05:1)); // v6.1 灌溉繁殖 +5%
    if(b.breedT>=1){
     if(b.feed>=d.breedFeed){b.feed-=d.breedFeed;b.breedT=0;
      const baby=spawnRanchAnimal(b,false);
@@ -3196,15 +3274,15 @@ function commandBuild(u,b,slot){ // 只接受被指定村民；士兵/領主/其
  releaseReservation(u);u.huntId=null;u.carcassId=null;u.fishId=null;u.target=null;u.repairId=null;
  u.resume=null;u.counterTarget=null;u.attackMove=false;u.retreating=false;u.healReturn=false;
  if(u.buildId!==b.id)u.buildSeq=++buildSeq; // 以獨立 Unit 任務序分配效率順位
- u.buildId=b.id;u.buildChain=b.type==='wall'?'wall':null;u.state='toBuild';u.manual=90;
+ u.buildId=b.id;u.buildChain=(b.type==='wall'||b.type==='canal')?b.type:null;u.state='toBuild';u.manual=90;
  u.task='🔨 前往建造'+(BUILD[b.type]?BUILD[b.type].n:'建築');
  const sp=buildStandPos(b,slot!==undefined?slot:crew.length);moveTo(u,sp.x,sp.y,true);
  syncWorkState(u);return true;}
 function finishBuildTask(u,task){ // 完工/建築消失/被拆：只結束這位村民的臨時任務並恢復其原工作
  if(!u)return;const was=u.state==='building'||u.state==='toBuild';
  u.buildId=null;
- if(was&&u.buildChain==='wall'){ // 被指派的城牆施工隊接續下一段（不召集其他村民）
-   const next=S.buildings.filter(b=>b.owner===u.owner&&b.type==='wall'&&b.built<1&&b.hp>0
+ if(was&&(u.buildChain==='wall'||u.buildChain==='canal')){ // 被指派的施工隊接續下一段城牆/水道（不召集其他村民）
+   const next=S.buildings.filter(b=>b.owner===u.owner&&b.type===u.buildChain&&b.built<1&&b.hp>0
      &&buildCrewOf(b).length<BUILD_MAX_CREW)
      .sort((a,c)=>dist(u,entityCenter(a))-dist(u,entityCenter(c)))[0];
    if(next&&commandBuild(u,next,buildCrewOf(next).length))return;
@@ -3276,7 +3354,7 @@ function wallStandPos(u,b){ // v2.7 攻牆/破門站位：牆門中心格不可�
 let repairSeq=0;
 function ranchFenceDamaged(b){return !!(isRanch(b)&&b.fenceMax&&(b.fenceHp||0)<b.fenceMax);}
 function isRepairable(b){return !!(b&&b.type!=='townhall'&&b.built>=1&&b.hp>0&&(b.hp<b.maxhp||ranchFenceDamaged(b)));}
-function repairBuildCost(b){return (b.type==='wall'||b.type==='gate')?wallBuildCostOf(b):(BUILD[b.type]?BUILD[b.type].cost:{});}
+function repairBuildCost(b){return (b.type==='wall'||b.type==='gate')?wallBuildCostOf(b):b.type==='canal'?CANAL_TIERS[b.tier||1].cost:(BUILD[b.type]?BUILD[b.type].cost:{});}
 function repairFullCost(b){const out={};for(const[k,v]of Object.entries(repairBuildCost(b))){const n=Math.ceil(v*REPAIR.costFrac*(1-b.hp/b.maxhp));if(n>0)out[k]=n;}return out;}
 function repairCrew(b){return S.units.filter(u=>u.hp>0&&u.type==='villager'&&u.owner===b.owner&&u.repairId===b.id&&(u.state==='repair'||u.state==='toRepair'))
  .sort((a,c)=>(a.repairSeq||0)-(c.repairSeq||0));}
@@ -4959,6 +5037,35 @@ function findShoreBuildSpot(k,th,type,coastal){ // 敵國漁夫小屋/碼頭選�
    const score=d+rnd(0,4)-(big.has(realComp)?18:0)-Math.min(12,(wc.sizes[realComp]||0)/400)+bigD*.4; // 海岸小屋兼顧離主城與離大魚距離
    if(score<bs){bs=score;best={x:bx,y:by,comp:realComp};}}
  return best;}
+function aiBuildCanal(k,th,vills,mineB){ // v6.1 敵國水利：從最近水源/既有水道往農田/畜舍延伸（同成本同規則、派指定村民接續施工，可分段延伸）
+ const targets=mineB.filter(b=>(b.type==='farm'||isRanch(b))&&b.built>=1&&b.hp>0
+   &&!isIrrigated(k.id,b.x+1,b.y+1));
+ for(const farm of targets){
+  const fx=farm.x+1,fy=farm.y+1;
+  let src=null,sd=1e18; // 起點：農田附近最近水源岸邊，或既有己方水道（分段延伸）
+  for(let y=Math.max(1,fy-44);y<Math.min(MAP-1,fy+45);y++)for(let x=Math.max(1,fx-44);x<Math.min(MAP-1,fx+45);x++){
+    if(!canPlace('canal',x,y))continue;
+    if(![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>canalSourceAt(x+dx,y+dy)))continue;
+    const d=Math.hypot(x-fx,y-fy);if(d<sd){sd=d;src={x,y};}}
+  for(const b of mineB)if(b.type==='canal'&&b.hp>0){
+    const d=Math.hypot(b.x-fx,b.y-fy);
+    if(d<sd){sd=d;src={x:b.x,y:b.y};}}
+  if(!src)continue;
+  const tiles=canalPathTiles(src.x,src.y,fx,fy)
+    .filter(t=>(Math.abs(t.x-fx)>1||Math.abs(t.y-fy)>1)&&!canalAt(t.x,t.y)).slice(0,22);
+  const cost=buildCost('canal',k.id);let placed=0,first=null;
+  for(const t of tiles){
+    if(!canAfford(cost,k.res)||!canPlace('canal',t.x,t.y))continue;
+    pay(cost,k.res);const b=addBuilding('canal',t.x,t.y,k.id,false);b.built=.01;placed++;
+    if(!first)first=b;}
+  if(!placed)continue;
+  const builder=vills.filter(u=>!['flee','attack','hunt','toBuild','building','toRepair','repair'].includes(u.state))
+    .sort((a,c)=>dist(a,entityCenter(first))-dist(c,entityCenter(first)))[0];
+  if(builder)commandBuild(builder,first,0); // 只派一位指定村民，其餘繼續採集
+  if(isExplored(th.x,th.y))logEvent('👁️ '+KINGDOMS[k.id].n+' 正在興修水利工程（'+placed+' 格'+CANAL_TIERS[canalTierForEra(k.era)].n+'）');
+  refreshCanals(true);
+  return true;}
+ return false;}
 function kingdomThink(k){
  if(!k.alive)return;
  const mineB=ownerBuildings(k.id);
@@ -5021,7 +5128,7 @@ function kingdomThink(k){
   const cand=vills.filter(u=>u.state==='idle'&&u.hp>0).sort((a,c)=>dist(a,entityCenter(unbuilt))-dist(c,entityCenter(unbuilt)))[0];
   if(cand&&commandBuild(cand,unbuilt,0))builderAssigned=true;}
  // V3.1.3 敵國修復：優先城牆/城門/箭塔與重要生產建築；主城禁修；速率/效率/成本/受擊減半與玩家相同
- {const repairPrio={wall:0,gate:0,tower:1,barracks:2,archery:2,fishhut:2,dock:2,market:2,institute:2,healtower:2,warehouse:3,house:4,farm:4,well:4,coop:4,pasture:4,pigpen:4,cowshed:4,stable:4};
+ {const repairPrio={wall:0,gate:0,tower:1,barracks:2,archery:2,fishhut:2,dock:2,market:2,institute:2,healtower:2,warehouse:3,house:4,farm:4,well:4,canal:4,coop:4,pasture:4,pigpen:4,cowshed:4,stable:4};
   const damaged=mineB.filter(b=>isRepairable(b))
    .sort((a,c)=>(repairPrio[a.type]??5)-(repairPrio[c.type]??5)||a.hp/a.maxhp-c.hp/c.maxhp);
   let budget=REPAIR.maxCrew-vills.filter(u=>u.state==='repair'||u.state==='toRepair').length;
@@ -5075,6 +5182,7 @@ function kingdomThink(k){
    else if(k.era>=1&&has('market')<1)want='market'; // v4.8 三國皆建市集：城堡時代需求+同速率產金（舊版僅金穗建、敵國金幣無收入）
    else if(has('tower')<1)want='tower';
    else if(k.era>=1&&has('healtower')<1)want='healtower'; // v3.5 第二時代起主城集結區建治癒塔（同成本同規則）
+   else if(k.era>=1&&has('canal')<48&&has('farm')>=1&&!mineB.some(b=>b.type==='farm'&&b.built>=1&&isIrrigated(k.id,b.x+1,b.y+1)))want='canal'; // v6.1 敵國水利：引水灌溉農田
    else if(k.era>=1&&has('coop')<1)want='coop'; // v5.9 村莊時代畜牧：雞舍產蛋
    else if(k.era>=1&&has('pasture')<1)want='pasture'; // 牧羊場產羊毛換金
    else if(k.era>=1&&has('fishhut')<1)want='fishhut'; // 第一座：主城旁漁塘，生產漁船自動捕魚
@@ -5093,7 +5201,8 @@ function kingdomThink(k){
      else if(nextEraCost.gold&&(k.res.gold||0)<nextEraCost.gold&&k.era>=1&&has('market')>=1&&has('market')<3)want='market';
      else if(kingdomUnits(k).length>=kingdomPopCap(k)-1)want='house';
      else want=null;}
-   if(want&&!unbuilt&&canAfford(buildCost(want,k.id),k.res)){
+   if(want==='canal'&&!unbuilt)aiBuildCanal(k,th,vills,mineB); // v6.1 水道多格一次規劃（逐格付費）
+   else if(want&&!unbuilt&&canAfford(buildCost(want,k.id),k.res)){
      const shoreB=want==='fishhut'||want==='dock';
      const placeWant=(bx,by)=>{pay(buildCost(want,k.id),k.res);
        const b=addBuilding(want,bx,by,k.id,false);b.built=.01;
@@ -5246,18 +5355,23 @@ function simulate(dt){
        else simCache.enemyMarkets[b.owner]=(simCache.enemyMarkets[b.owner]||0)+1;}
      else if(b.type==='well'&&b.owner==='player')simCache.wells++;}}
  const wells=simCache.wells,markets=simCache.markets;
- S.res.water=clamp(S.res.water+(wells*.55+(S.weather==='rain'||S.weather==='storm'?.8:0)-(S.weather==='heat'?.5:0))*dt,0,9999);
+ refreshCanals(); // v6.1 水道連通/灌溉快取（簽章未變不重算）
+ const canalSeasonF=S.season===3?.5:S.season===1?.85:1; // 冬季結冰引水減半、夏季蒸發略減
+ S.res.water=clamp(S.res.water+(wells*.55+canalWaterRate('player')*canalSeasonF+(S.weather==='rain'||S.weather==='storm'?.8:0)-(S.weather==='heat'?.5:0))*dt,0,9999);
+ for(const k of S.kingdoms)if(k.alive)k.res.water=clamp((k.res.water||0)+canalWaterRate(k.id)*canalSeasonF*dt,0,9999); // 敵國水道同規則產水
  if(markets){S.res.gold+=markets*dt*.22;S.rateAcc.gold=(S.rateAcc.gold||0)+markets*dt*.22;}
  for(const k of S.kingdoms){const em=simCache.enemyMarkets[k.id]||0; // v4.8 敵國市集同速率產金（每座 .22/秒）
    if(em&&k.alive)k.res.gold=(k.res.gold||0)+em*dt*.22;}
  // farms grow
  for(const f of S.buildings){
    if(f.type!=='farm'||f.built<1)continue;
+   f.irrigated=isIrrigated(f.owner,f.x+1,f.y+1); // v6.1 通水水道兩側3格灌溉（不疊加）
    if(S.weather==='rain'||S.weather==='storm')f.moisture=clamp(f.moisture+dt*.02,0,1);
    else f.moisture=clamp(f.moisture-dt*.004*(S.weather==='heat'?2.2:1),0,1);
+   if(f.irrigated)f.moisture=clamp(f.moisture+dt*.012,0,1); // 灌溉保濕
    if(f.stage>=1&&f.stage<4){
      const crop=CROPS[f.crop];const inSeason=crop.seasons.includes(S.season);
-     let rate=dt/crop.grow*(inSeason?1.15:.3)*(f.moisture>.25?1:.45)*(S.season===0?1.2:S.season===1?1.1:1);
+     let rate=dt/crop.grow*(inSeason?1.15:.3)*(f.moisture>.25?1:.45)*(S.season===0?1.2:S.season===1?1.1:1)*(f.irrigated?1.15:1); // 灌溉生長 +15%
      if(S.res.water>0&&f.moisture<.3){S.res.water=Math.max(0,S.res.water-dt*crop.water*.15);f.moisture=clamp(f.moisture+dt*.015,0,1);}
      f.grow+=rate;f.stage=f.grow<.33?1:f.grow<.75?2:3;
      if(f.grow>=1){f.stage=4;if(f.owner==='player')floater(f.x+1,f.y-1,crop.i+' 成熟可收割！','#c8f7c5');if(f.owner==='player')toast(crop.i+' '+crop.n+' 成熟了，農夫將自動收割');}
@@ -5386,7 +5500,7 @@ function randomEvent(){
    S.disaster={type:ev,t:22};toast('⚠️ 災害預警：'+names[ev]+' 將在 22 秒後發生！');
    logEvent('⚠️ '+names[ev]+' 預警');
    const w=document.getElementById('warn');w.style.display='block';
-   w.textContent='⚠️ '+names[ev]+'預警！'+(ev==='drought'?'水井可減輕損失':ev==='flood'?'倉庫可保護物資':'農夫照顧可減輕損失');
+   w.textContent='⚠️ '+names[ev]+'預警！'+(ev==='drought'?'通水水道/水井可減輕損失':ev==='flood'?'倉庫可保護物資':'農夫照顧可減輕損失');
    setTimeout(()=>w.style.display='none',12000);}
  refreshUI();
 }
@@ -5394,7 +5508,7 @@ function applyDisaster(){
  const d=S.disaster;S.disaster=null;if(!d)return;
  const wells=S.buildings.filter(b=>b.owner==='player'&&b.type==='well'&&b.built>=1).length;
  const warehouses=S.buildings.filter(b=>b.owner==='player'&&b.type==='warehouse'&&b.built>=1).length;
- if(d.type==='drought'){const loss=Math.max(0,60-wells*25);S.res.water=Math.max(0,S.res.water-loss);S.buildings.forEach(f=>{if(f.type==='farm')f.moisture*=.4;});toast('🏜️ 乾旱來襲，水 -'+loss+(wells?'（水井減輕了損失）':''));}
+ if(d.type==='drought'){const liveC=canalLiveCount('player');const loss=Math.max(0,Math.round(60-wells*25-Math.min(30,liveC*1.5)));S.res.water=Math.max(0,S.res.water-loss);S.buildings.forEach(f=>{if(f.type==='farm')f.moisture*=isIrrigated(f.owner,f.x+1,f.y+1)?.8:.4;});toast('🏜️ 乾旱來襲，水 -'+loss+((wells||liveC)?'（'+(wells?'水井':'')+(wells&&liveC?'＋':'')+(liveC?'通水水道 '+liveC+' 格':'')+'減輕了損失，灌溉農田保濕）':''));}
  if(d.type==='flood'){const loss=Math.max(0,70-warehouses*35);S.res.food=Math.max(0,S.res.food-loss);S.buildings.forEach(f=>{if(f.type==='farm')f.health*=.75;});toast('🌊 洪水來襲，食物 -'+loss+(warehouses?'（倉庫保護了物資）':''));}
  if(d.type==='pest'){let hit=0;S.buildings.forEach(f=>{if(f.type==='farm'&&f.stage>0){f.health*=.6;f.grow*=.7;hit++;}});toast(hit?'🐛 病蟲害損害了 '+hit+' 塊農田':'🐛 病蟲害來襲，所幸沒有種植中的農田');}
  logEvent('🌪️ 災害結束，王國繼續運作');refreshUI();
@@ -5425,8 +5539,8 @@ function canPlace(type,x,y,dims){
    const tx=x+dx,ty=y+dy;
    if(tx<1||ty<1||tx>=MAP-1||ty>=MAP-1)return false;
    const t=S.tiles[ty][tx].t;
-   if(isWaterType(t)||t==='ford'||t==='mountain')return false; // 一般建築禁止建造於水域
-   if(blocked(tx,ty)||gateGrid.has(ty*MAP+tx))return false;
+   if(isWaterType(t)||t==='ford'||t==='mountain')return false; // 一般建築禁止建造於水域（水道從岸邊延伸）
+   if(blocked(tx,ty)||gateGrid.has(ty*MAP+tx)||canalGrid.has(ty*MAP+tx))return false; // 水道格不可重疊建造
  }
  if(type==='fishhut'||type==='dock'){ // 只能建造於有效海岸或湖岸（緊鄰水域）
    let waterAdj=0;
@@ -5486,7 +5600,7 @@ function tryPlace(type,tx,ty,keepPlacing,opts){opts=opts||{};
    建造模式中點選只選建造位置，不判定村民/軍隊；拖曳移圖、雙指縮放不觸發建造（見 pointer 事件）。 */
 function planDims(type,rot){const d=BUILD[type];return rot&&d.w!==d.h?{w:d.h,h:d.w}:{w:d.w,h:d.h};}
 function startPlacing(type){placing=type;buildMenu=false;
- bp={type,mode:'single',rot:0,anchor:null,cursor:null,tiles:[],stage:'pick',info:null,infoT:0};}
+ bp={type,mode:type==='canal'?'line':'single',rot:0,anchor:null,cursor:null,tiles:[],stage:'pick',info:null,infoT:0};} // v6.1 水利工程預設起點→終點自動規劃
 function endPlacing(){placing=null;bp=null;}
 function snapTile(sx,sy){ // 自動吸附最近的有效地圖格（依建築佔地置中吸附並夾在地圖內）
  const t=screenToTile(sx,sy),d=planDims(bp.type,bp.rot);
@@ -5505,11 +5619,41 @@ function wallRectTiles(x0,y0,x1,y1){ // 矩形封閉城牆：四邊周長格（�
  for(let x=xa;x<=xb;x++){tiles.push({x,y:ya});if(yb>ya)tiles.push({x,y:yb});}
  for(let y=ya+1;y<yb;y++){tiles.push({x:xa,y});if(xb>xa)tiles.push({x:xb,y});}
  return tiles;}
+function canalPathTiles(x0,y0,x1,y1){ // v6.1 水道自動規劃：A* 繞開樹木/建築/礦點（有界搜尋，手機不卡）
+ const key=(x,y)=>y*MAP+x;
+ const pass=(x,y)=>{if(x<1||y<1||x>=MAP-1||y>=MAP-1)return false;
+   if((x===x0&&y===y0)||(x===x1&&y===y1))return true;
+   if(canalAt(x,y))return true; // 可穿越既有水道銜接
+   return canPlace('canal',x,y);};
+ const xlo=Math.max(1,Math.min(x0,x1)-16),xhi=Math.min(MAP-2,Math.max(x0,x1)+16);
+ const ylo=Math.max(1,Math.min(y0,y1)-16),yhi=Math.min(MAP-2,Math.max(y0,y1)+16);
+ const open=[{x:x0,y:y0,g:0,f:Math.abs(x1-x0)+Math.abs(y1-y0)}];
+ const came=new Map(),gs=new Map([[key(x0,y0),0]]),closed=new Set();
+ let found=null,guard=0;
+ while(open.length&&guard++<30000){
+   let bi=0;for(let i=1;i<open.length;i++)if(open[i].f<open[bi].f)bi=i;
+   const cur=open.splice(bi,1)[0],ck=key(cur.x,cur.y);
+   if(closed.has(ck))continue;closed.add(ck);
+   if(cur.x===x1&&cur.y===y1){found=cur;break;}
+   const dirs=[[1,0],[-1,0],[0,1],[0,-1]]
+     .sort((a,b2)=>(Math.abs(x1-(cur.x+a[0]))+Math.abs(y1-(cur.y+a[1])))
+                   -(Math.abs(x1-(cur.x+b2[0]))+Math.abs(y1-(cur.y+b2[1]))));
+   for(const[dx,dy]of dirs){const nx=cur.x+dx,ny=cur.y+dy;
+     if(nx<xlo||nx>xhi||ny<ylo||ny>yhi||!pass(nx,ny))continue;
+     const nk=key(nx,ny),g=cur.g+1;
+     if(gs.has(nk)&&gs.get(nk)<=g)continue;
+     gs.set(nk,g);came.set(nk,ck);
+     open.push({x:nx,y:ny,g,f:g+Math.abs(x1-nx)+Math.abs(y1-ny)});}}
+ if(!found)return wallPathTiles(x0,y0,x1,y1,0); // 找不到繞行路徑時退回 L 型（紅格提示玩家調整）
+ const tiles=[];let k=key(x1,y1);
+ while(k!==undefined){tiles.push({x:k%MAP,y:(k/MAP)|0});if(k===key(x0,y0))break;k=came.get(k);}
+ return tiles.reverse();}
 function wallLineTiles(x0,y0,x1,y1){return wallPathTiles(x0,y0,x1,y1,0);} // 相容舊匯出
 function planRecompute(){if(!bp)return[];
  if(bp.mode==='single')bp.tiles=bp.cursor?[bp.cursor]:[];
  else if(bp.anchor&&bp.cursor)
    bp.tiles=bp.mode==='rect'?wallRectTiles(bp.anchor.x,bp.anchor.y,bp.cursor.x,bp.cursor.y)
+     :bp.type==='canal'?canalPathTiles(bp.anchor.x,bp.anchor.y,bp.cursor.x,bp.cursor.y)
      :wallPathTiles(bp.anchor.x,bp.anchor.y,bp.cursor.x,bp.cursor.y,bp.rot);
  else bp.tiles=bp.anchor?[bp.anchor]:(bp.cursor?[bp.cursor]:[]);
  bp.info=null;return bp.tiles;}
@@ -5534,10 +5678,34 @@ function planInfo(){ // 即時預覽資訊：格數/可建格/所需資源/預�
  const secs=valid&&effSum?Math.ceil(valid*14/effSum):0; // v5.8 依選取施工人數與遞減效率估算（沒選村民不自動派人）
  bp.info={tiles,states,valid,total:tiles.length,cost,unit,secs,crew,dims,
    allOk:tiles.length>0&&valid===tiles.length};
+ if(bp.type==='canal'){ /* v6.1 建造前預覽：是否連接水源通水、灌溉範圍內農田/畜舍數 */
+   const okSet=new Map();tiles.forEach((t,i)=>{if(states[i]==='ok')okSet.set(t.y*MAP+t.x,t);});
+   const livePrev=new Set(),q=[];
+   const touchesSource=t=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{
+     if(canalSourceAt(t.x+dx,t.y+dy))return true;
+     const ex=canalAt(t.x+dx,t.y+dy);return !!(ex&&ex.owner==='player'&&canalLive(ex));});
+   for(const t of okSet.values())if(touchesSource(t)){livePrev.add(t.y*MAP+t.x);q.push(t);}
+   while(q.length){const t=q.pop();
+     for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+       const n=okSet.get((t.y+dy)*MAP+t.x+dx);
+       if(n&&!livePrev.has(n.y*MAP+n.x)){livePrev.add(n.y*MAP+n.x);q.push(n);}}}
+   let irrFarm=0,irrRanch=0;
+   for(const b of S.buildings){if(b.owner!=='player'||b.built<1)continue;
+     const isF=b.type==='farm',isR=isRanch(b);if(!isF&&!isR)continue;
+     if(isIrrigated('player',b.x+1,b.y+1))continue;
+     let hit=false;
+     for(const k of livePrev){const tx=k%MAP,ty=(k/MAP)|0;
+       if(Math.abs(tx-(b.x+1))<=CANAL_RANGE&&Math.abs(ty-(b.y+1))<=CANAL_RANGE){hit=true;break;}}
+     if(hit){if(isF)irrFarm++;else irrRanch++;}}
+   bp.info.livePrev=livePrev;bp.info.irrFarm=irrFarm;bp.info.irrRanch=irrRanch;}
  bp.infoT=performance.now();return bp.info;}
-function planSetMode(mode){if(!bp||bp.type!=='wall')return;
+function planSetMode(mode){if(!bp||(bp.type!=='wall'&&bp.type!=='canal'))return;
+ if(bp.type==='canal'&&mode==='rect')return;
  bp.mode=mode;bp.anchor=null;bp.cursor=null;bp.stage='pick';planRecompute();
- toast(mode==='single'?'🧱 單格建造：點地圖選位置，確認後建造'
+ toast(bp.type==='canal'
+   ?(mode==='single'?'🌊 單格水道：點地圖選位置（須連接河流/湖泊/水井或通水水道才有效）'
+     :'🌊 水道規劃：先點起點（建議從河岸/湖岸開始），再點終點，自動規劃連接')
+   :mode==='single'?'🧱 單格建造：點地圖選位置，確認後建造'
    :mode==='line'?'🧱 直線建造：先點起點，再點終點（L 型沿格線連續）'
    :'🧱 矩形建造：先點一角，再點對角，自動封閉四邊');
  beep(600,.06);refreshUI();}
@@ -5586,12 +5754,34 @@ function placeWallTiles(tiles){ // 確認後才逐格扣費生成（跳過紅色
    if(first)crew.forEach((u,i)=>commandBuild(u,first,i));}
  return placed;}
 function placeWallLine(tiles){return placeWallTiles(tiles);} // 相容舊匯出
+function placeCanalTiles(tiles){ // v6.1 確認後逐格扣費生成水道（跳過紅色格），選取村民接續施工
+ const cost=buildCost('canal','player');let placed=0;
+ for(const t of tiles){
+   if(!canAfford(cost)||!canPlace('canal',t.x,t.y))continue;
+   pay(cost);const b=addBuilding('canal',t.x,t.y,'player',false);b.built=.01;placed++;
+   if(!replaying)CommandBus.record({type:'place',building:'canal',tx:t.x,ty:t.y});}
+ if(placed){const crew=buildCrew.filter(u=>S.units.includes(u)&&u.hp>0&&u.type==='villager').slice(0,BUILD_MAX_CREW);
+   const first=S.buildings.find(b=>b.owner==='player'&&b.type==='canal'&&b.built<1&&b.hp>0);
+   if(first)crew.forEach((u,i)=>commandBuild(u,first,i));}
+ refreshCanals(true);
+ return placed;}
 function planConfirm(){ // 確認建造：此時才扣資源並正式生成
  if(!bp)return false;
  const info=planInfo();
  if(!info||!info.valid){
    toast(info&&info.total?'❌ 預覽全為紅色（位置被占用或資源不足），調整位置後再確認'
      :'👆 先點地圖選擇建造位置');beep(180,.15);return false;}
+ if(bp.type==='canal'){
+   const okTiles=info.tiles.filter((t,i)=>info.states[i]==='ok');
+   const placed=placeCanalTiles(okTiles),skipped=info.total-placed;
+   if(!placed){toast('❌ 無法建造水道（資源不足或地形/重疊）');beep(180,.15);return false;}
+   const liveN=info.livePrev?info.livePrev.size:0;
+   toast('🌊 已確認建造 '+placed+' 格'+CANAL_TIERS[canalTierForEra(S.era)].n+
+     (skipped?'（跳過 '+skipped+' 格紅色不可建）':'')+
+     (liveN?'，完工後 '+liveN+' 格連接水源通水，兩側3格灌溉生效':'，⚠️ 尚未連接河流/湖泊/水井，完工後不會通水，請延伸接上水源')+
+     (buildCrew.filter(u=>u.hp>0&&u.type==='villager').length?'，選取村民施工中':'，尚未指派村民（選村民點水道施工）')+'；可繼續選下一段');
+   beep(560,.12);
+   bp.anchor=null;bp.cursor=null;bp.stage='pick';planRecompute();refreshUI();return true;}
  if(bp.type==='wall'){
    const okTiles=info.tiles.filter((t,i)=>info.states[i]==='ok');
    const placed=placeWallTiles(okTiles),skipped=info.total-placed;
@@ -5727,7 +5917,7 @@ function upgradeAllWalls(){ // 文明升級後一鍵強化全部現有城牆/城
 /* ---------- 建築拆除：己方建築（主城除外）二次確認後拆除 ---------- */
 function demolishRefund(b){ // 完成返還 50%、未完成返還 100%（無條件捨去）
  const rate=b.built>=1?.5:1,out={};
- Object.entries((b.type==='wall'||b.type==='gate')?wallBuildCostOf(b):BUILD[b.type].cost).forEach(([k,v])=>{out[k]=Math.floor(v*rate);});
+ Object.entries((b.type==='wall'||b.type==='gate')?wallBuildCostOf(b):b.type==='canal'?CANAL_TIERS[b.tier||1].cost:BUILD[b.type].cost).forEach(([k,v])=>{out[k]=Math.floor(v*rate);});
  return out;}
 function demolishQueueRefund(b){const out={};
  (b.queue||[]).forEach(q=>Object.entries(TRAIN[q.type].cost).forEach(([k,v])=>out[k]=(out[k]||0)+v));
@@ -5738,7 +5928,8 @@ function demolishNote(b){
   house:'人口上限 <b>-5</b>（'+popCap()+' → '+(popCap()-5)+'）；現有村民不會消失，但人口達上限時無法再訓練新村民。',
   farm:'田裡的作物將一併清除，農夫將停止耕作。',
   warehouse:'倉庫是搬運入帳點，拆除後村民改搬回主城或其他倉庫入帳。',
-  well:'產水將停止，乾旱時也不再減少水損失。',
+  well:'產水將停止，乾旱時也不再減少水損失；連接此水井的水道也會斷水。',
+  canal:'此格水道移除；若它是通水幹道，後方水道將斷水、灌溉加成停止。',
   institute:'已完成的科技與研究點數都會保留；進行中的研究將取消並退回資源，研究員將停止研究。',
   barracks:'訓練佇列將取消並全額退回資源。',
   archery:'訓練佇列將取消並全額退回資源。',
@@ -5962,15 +6153,18 @@ function appendInfoCancelBtn(box){ /* v5.3 返回/關閉面板一律保留選取
  box.appendChild(actBtn('✖️','關閉面板',S&&S.sel.length?'保留 '+S.sel.length+' 名選取':'回地圖',
    ()=>closeInfoPanel(),false,'只關閉資訊面板，不取消選取','cancelBtn'));}
 function appendBuildingChoices(box,cat){
- Object.keys(BUILD).forEach(k=>{if(cat&&BUILD_CATS[cat]&&!BUILD_CATS[cat].types.includes(k))return;
+ Object.keys(BUILD).forEach(k=>{if(k==='well')return; // v6.1 水井移除建造按鈕（舊存檔保留），改水利工程
+  if(cat&&BUILD_CATS[cat]&&!BUILD_CATS[cat].types.includes(k))return;
   const d=BUILD[k];const locked=S.era<d.era;
    const cost=buildCost(k,'player');
-   const label=(k==='wall'||k==='gate')?WALL_TIERS[wallTierForEra(S.era)].n+(k==='gate'?'城門':''):d.n;
-   box.appendChild(actBtn(d.i,label,locked?'🔒'+ERAS[d.era].n:costTextHTML(cost)+(k==='wall'?'・單格/直線/矩形':''),()=>{
+   const label=(k==='wall'||k==='gate')?WALL_TIERS[wallTierForEra(S.era)].n+(k==='gate'?'城門':'')
+     :k==='canal'?'水利工程・'+CANAL_TIERS[canalTierForEra(S.era)].n:d.n;
+   box.appendChild(actBtn(d.i,label,locked?'🔒'+ERAS[d.era].n:costTextHTML(cost)+(k==='wall'?'・單格/直線/矩形':k==='canal'?'／格・起點→終點':''),()=>{
      if(locked)return toast('🔒 需要'+ERAS[d.era].n+'才能建造'+d.n);
      startPlacing(k);
      toast(k==='wall'?'🧱 城牆建造：下方選單格/直線/矩形，點地圖選位置，黃色預覽按確認才建造'
        :k==='gate'?'🚪 城門建造：點城牆缺口或既有城牆段選位置，確認後建造（預設關閉，點城門面板可開關）'
+       :k==='canal'?'🌊 水利工程：先點起點（從河岸/湖岸/舊水井旁開始），再點終點自動規劃水道；預覽藍色範圍＝灌溉區，確認後才扣資源'
        :'🏗️ 點地圖空地選'+d.n+'位置（綠可建/紅不可建/黃等待確認），確認後才扣資源');
      if(!canAfford(cost))toast('❌ 資源不足：'+d.n+' 需要 '+costText(cost)+'（預覽會顯示紅色）');
      refreshUI();
@@ -6132,16 +6326,20 @@ function renderActionsInner(){
  if(placing&&bp){
    const crew=buildCrew.filter(u=>u.hp>0),pi=planInfo();
    const name=(placing==='wall'||placing==='gate')
-     ?WALL_TIERS[wallTierForEra(S.era)].n+(placing==='gate'?'城門':''):BUILD[placing].n;
-   const modeTxt=placing==='wall'?({single:'單格',line:'直線',rect:'矩形封閉'})[bp.mode]+'模式・':'';
+     ?WALL_TIERS[wallTierForEra(S.era)].n+(placing==='gate'?'城門':'')
+     :placing==='canal'?CANAL_TIERS[canalTierForEra(S.era)].n:BUILD[placing].n;
+   const modeTxt=(placing==='wall'||placing==='canal')?({single:'單格',line:'起點→終點',rect:'矩形封閉'})[bp.mode]+'模式・':'';
    const status=!pi.total?'👆 點地圖選位置'
      :bp.mode!=='single'&&bp.anchor&&!bp.cursor?'📍 已選起點，點終點'
      :pi.valid===0?'🔴 不可建（占用/資源不足）'
      :bp.stage==='confirm'?'🟡 等待確認':'🟢 可以建造';
-   const stats=pi.total
+   const stats=(pi.total
      ?'共 '+pi.total+' 格・可建 '+pi.valid+' 格・'+(pi.valid?costTextHTML(pi.cost):costTextHTML(pi.unit))+
        (pi.crew?'・⏱約 '+pi.secs+' 秒（選取 '+pi.crew+' 位村民施工）':'・尚未選村民施工')
-     :'每格 '+costTextHTML(buildCost(placing,'player'))+'・佔地 '+pi.dims.w+'×'+pi.dims.h+' 格';
+     :'每格 '+costTextHTML(buildCost(placing,'player'))+'・佔地 '+pi.dims.w+'×'+pi.dims.h+' 格')
+     +(placing==='canal'&&pi.total?'<br>'+(pi.livePrev&&pi.livePrev.size
+       ?'💧 完工後 '+pi.livePrev.size+' 格連接水源通水，灌溉範圍（兩側3格）新增覆蓋農田 '+pi.irrFarm+' 座・畜舍 '+pi.irrRanch+' 座（作物+15%・畜牧+10%・繁殖+5%）'
+       :'⚠️ 尚未連接河流/湖泊/舊水井：完工後不會通水，請把起點放在水源岸邊'):'');
    info.innerHTML='<b>'+BUILD[placing].i+' 建造'+name+'</b> '+modeTxt+status+'<br>'+stats
     +'<span class="hint">💡 單指點選位置、單指拖曳移圖、雙指縮放（拖曳/縮放不誤建）；'
     +'綠=可建、紅=占用/資源不足、黃=等待確認。確認前不扣資源。'
@@ -6151,6 +6349,11 @@ function renderActionsInner(){
      ()=>planConfirm(),!pi.valid,'確認後才扣除資源並正式生成建築','confirmBtn'));
    box.appendChild(actBtn('↩️','取消預覽','重選位置',()=>planCancelStage(),!pi.total,
      '清除目前預覽（未扣資源），重新點選位置','backBtn'));
+   if(placing==='canal'){
+     box.appendChild(actBtn('➖','起點→終點','自動規劃水道',()=>planSetMode('line'),false,
+       '先點起點（河岸/湖岸）再點終點，自動規劃連接水道',bp.mode==='line'?'modeOn':''));
+     box.appendChild(actBtn('▦','單格','補一格水道',()=>planSetMode('single'),false,
+       '單格建造：補齊缺口或延伸一格',bp.mode==='single'?'modeOn':''));}
    if(placing==='wall'){
      box.appendChild(actBtn('▦','單格','一格堡柱',()=>planSetMode('single'),false,
        '單格建造：第一格只顯示單一堡柱',bp.mode==='single'?'modeOn':''));
@@ -6231,12 +6434,16 @@ function renderActionsInner(){
        :b.stage===1?'🌱 已播種・發芽中（生長 '+Math.round(b.grow*100)+'%）'
        :b.stage===2?'🌿 生長中（'+Math.round(b.grow*100)+'%）'
        :b.stage===3?'🌾 接近成熟（'+Math.round(b.grow*100)+'%）':'✨ 成熟可收割！';
-     extra='<br>'+CROPS[b.crop].i+CROPS[b.crop].n+'・'+st+'<br>含水'+Math.round(b.moisture*100)+'% 肥沃'+Math.round(b.fertility*100)+'% 健康'+Math.round(b.health*100)+'%';}
+     extra='<br>'+CROPS[b.crop].i+CROPS[b.crop].n+'・'+st+'<br>含水'+Math.round(b.moisture*100)+'% 肥沃'+Math.round(b.fertility*100)+'% 健康'+Math.round(b.health*100)+'%'+(isIrrigated(b.owner,b.x+1,b.y+1)?'<br>💧 灌溉中：生長速度 +15%（通水水道兩側3格內）':'');}
    if(b.type==='fishhut'||b.type==='dock'){const myBoats=(S.boats||[]).filter(bt=>bt.owner===b.owner).length;
      extra='<br>⛵ 漁船 '+myBoats+' 艘・捕魚效率 '+Math.round(fishEff(true)*100)+'%（'+SEASONS[S.season]+'季）'+
      (compHasBigFish(buildingWaterComp(b))?'<br>🌊 鄰接外海深水：漁船可出海捕鮪魚／旗魚深海大魚（12 秒得 20 食物）':'<br><small>鄰接水域無深海大魚；在海岸另蓋漁夫小屋即可派漁船出海</small>')+
      (b.type==='dock'?'<br><small>城堡時代漁業碼頭（規格城鎮時代對應）</small>':'');}
-   if(b.type==='well')extra='<br>💧 產水 +33/分・乾旱時每口井減少 25 點水損失'+(b.built>=1?'・🏮 提燈夜間照明':'');
+   if(b.type==='well')extra='<br>💧 產水 +33/分・乾旱時每口井減少 25 點水損失'+(b.built>=1?'・🏮 提燈夜間照明':'')+'<br><small>舊存檔水井（v6.1 建造選單已改水利工程）；水道連接此井也能通水灌溉</small>';
+   if(b.type==='canal'){const live=canalLive(b);
+     extra='<br>🌊 '+CANAL_TIERS[b.tier||1].n+'（'+CANAL_TIERS[b.tier||1].era+'）・'+(b.built<1?'🏗️ 施工中':live?'💧 已連接水源通水':'⚠️ 未連接水源（乾渠）：延伸接上河流/湖泊/水井才生效')
+       +(live?'<br>灌溉範圍兩側3格：農作物生長+15%・畜牧生產+10%・繁殖+5%（不疊加）・產水約 +'+Math.round(CANAL_TIERS[b.tier||1].water*60)+'／分':'')
+       +'<br><small>水道可通行（小橋跨越不擋路）；村莊泥土→城堡石砌+水車→帝國大型引水</small>';}
    if(b.type==='wall'||b.type==='gate'){const nb=wallNeighbors(b);
      extra='<br>🧱 '+WALL_TIERS[b.tier||1].n+'（'+WALL_TIERS[b.tier||1].era+'）・連接：'+nb.kind+
        (b.type==='gate'?'<br>'+(b.gateOpen?'🔓 城門開啟中（所有人可通行，敵軍也能進來！）':'🔒 城門關閉中（己方也不可穿越，敵軍須破壞城門才能進入）')+((b.open>.05&&b.open<.95)?'・開關動畫中':''):'')+
@@ -6270,6 +6477,7 @@ function renderActionsInner(){
        +'<br>'+prodTxt
        +'<br>💞 繁殖 '+(b.autoBreed?(adults>=2?(total>=d.cap?'已達飼養上限':Math.round((b.breedT||0)*100)+'%（消耗飼料 '+d.breedFeed+'）'):'需至少 2 隻成年'+d.animal):'已關閉自動繁殖')
        +'<br>🧱 圍欄生命 '+Math.ceil(b.fenceHp||0)+'/'+(b.fenceMax||0)+(ranchFenceDamaged(b)?' ⚠️ 受損（選村民點它修復）':'')
+       +(isIrrigated(b.owner,b.x+1,b.y+1)?'<br>💧 灌溉中：生產效率 +10%・繁殖 +5%・飲水需求減半（通水水道兩側3格內）':'')
        +'<br><small>'+ranchSeasonText()+'・自動繁殖 '+(b.autoBreed?'開':'關')+'・自動收集 '+(b.autoCollect?'開':'關')
        +'・自動屠宰 '+(b.autoSlaughter?'開':'關')+'</small>';}
    if(b.type==='townhall'&&b.owner==='player')extra+='<br><small>'+enemyStatusText()+'</small>';
@@ -6381,6 +6589,9 @@ function renderActionsInner(){
      if((b.tier||1)<wallUpgradeTarget())
        box.appendChild(actBtn('⬆️','全部強化城牆','升級至'+WALL_TIERS[wallUpgradeTarget()].n,
          ()=>upgradeAllWalls(),false,'文明升級後一鍵強化全部現有城牆/城門，不必拆除重建','buildBtn'));}
+   if(b.owner==='player'&&b.type==='canal'&&(b.tier||1)<canalTierForEra(S.era))
+     box.appendChild(actBtn('⬆️','全部升級水道','升級至'+CANAL_TIERS[canalTierForEra(S.era)].n,
+       ()=>upgradeAllCanals(),false,'文明升級後一鍵升級全部舊水道（泥土→石砌+水車→大型引水），不必拆除重建','buildBtn'));
    if(b.owner==='player'&&b.type!=='townhall'&&b.built>=1&&b.hp>0&&(b.hp<b.maxhp||ranchFenceDamaged(b))){
      const crew=repairCrew(b);
      if(crew.length<REPAIR.maxCrew)box.appendChild(actBtn('🔨','派村民修復',
@@ -8276,7 +8487,7 @@ function drawPlant(p,crop,g,sway,z,j){
  }
 }
 /* ---------- 遮擋透視：人物在建築/樹木後方時，遮擋物半透明 + 人物輪廓透視 ---------- */
-const BUILD_H={townhall:141,house:78,warehouse:62,barracks:80,archery:54,institute:64,market:64,tower:89,well:40,wall:54,gate:66,farm:26,fishhut:82,dock:92,healtower:104,coop:88,pasture:94,pigpen:92,cowshed:100,stable:98}; // 縮小後本體高度（遮擋/血條/點擊共用）
+const BUILD_H={canal:14,townhall:141,house:78,warehouse:62,barracks:80,archery:54,institute:64,market:64,tower:89,well:40,wall:54,gate:66,farm:26,fishhut:82,dock:92,healtower:104,coop:88,pasture:94,pigpen:92,cowshed:100,stable:98}; // 縮小後本體高度（遮擋/血條/點擊共用）
 /* 精緻貼圖建築比例優化：依類型縮小約 35~50%（主城約 33% 保規模感）。
    w=顯示寬（高度依原圖比例等比縮放，不拉伸不變形）；bottom=底邊相對地基中心下移量，
    以底部中心為錨點貼齊地基前緣，不浮空、不偏移。原圖高解析，下縮保持清晰。 */
@@ -8292,7 +8503,7 @@ function buildH(b){return b.type==='townhall'?townhallSpr(b).h:BUILD_H[b.type]||
 function spriteOf(b){return b.type==='townhall'?townhallSpr(b):SPRITE_B[b.type];}
 let occluderSet=new Set(),occludedUnits=[],frameDt=.016,lastRenderT=0;
 const fadeMap=new WeakMap(),silCache=new Map();
-function buildingDepth(b){return b.x+b.y+(b.w+b.h)/2-(b.type==='farm'?2.2:0);}
+function buildingDepth(b){return b.x+b.y+(b.w+b.h)/2-(b.type==='farm'?2.2:b.type==='canal'?1.8:0);}
 function fadeAlpha(obj,target){
  let cur=fadeMap.get(obj);if(cur===undefined)cur=1;
  cur+=clamp(target-cur,-frameDt*4.5,frameDt*4.5);fadeMap.set(obj,cur);return cur;
@@ -9065,12 +9276,159 @@ function drawRanchAnimal(a,b,time){
  if(a.hp<a.maxhp||S.selBuilding===b)
   bar(p.x,p.y-wdt*.78-6*z,26*z,clamp(a.hp/a.maxhp,0,1),hpColor(a.hp/a.maxhp));
 }
+/* v6.1 水道繪製：依四鄰自動拼接（直線/轉角/T字/十字/端點），
+   渠岸（泥土/石砌/大型引水）+ 流動水面（流紋/水波/反光/季節）+
+   河岸草石植被 + 跨渠小橋（可通行）+ 城堡時代起水車。非單純藍色色塊。 */
+function drawCanal(b,time,opts){
+ opts=opts||{};
+ const z=cam.zoom,c=tileToScreen(b.x+.5,b.y+.5);
+ if(c.x<-90||c.x>W+90||c.y<-90||c.y>H+90)return;
+ const tier=b.tier||1,season=S.season,detail=quality().detail;
+ const live=opts.live!==undefined?opts.live:canalLive(b);
+ const building=b.built<1;
+ const dirs=[[0,-1],[1,0],[0,1],[-1,0]]; // N E S W
+ const edge=[tileToScreen(b.x+.5,b.y),tileToScreen(b.x+1,b.y+.5),
+             tileToScreen(b.x+.5,b.y+1),tileToScreen(b.x,b.y+.5)];
+ const conn=dirs.map(([dx,dy])=>{
+   const nx=b.x+dx,ny=b.y+dy;
+   if(opts.extra&&opts.extra.has(ny*MAP+nx))return true;
+   const n=canalAt(nx,ny);
+   if(n&&n.owner===b.owner)return true;
+   return canalSourceAt(nx,ny);}); // 接河流/湖泊/水井：渠口開向水源
+ const connN=conn.filter(Boolean).length;
+ const bankCol=tier===1?'#8a6a42':tier===2?'#9b968a':'#b3aa97';
+ const bankEdge=tier===1?'#66492a':tier===2?'#6f6a5e':'#7d6f52';
+ const waterCol=building?'#7d6242':!live?'#a8906a'
+   :season===3?'#9fd0e8':tier===3?'#2f8fc4':season===1?'#35a3d8':season===2?'#4a96c8':'#43a8d8';
+ const bankW=(tier===3?20:tier===2?17.5:15.5)*z,waterW=(tier===3?15:tier===2?13.5:11.5)*z;
+ ctx.lineCap='round';ctx.lineJoin='round';
+ /* 濕潤渠床底影（灌溉水氣感，貼地菱形） */
+ diamond(c.x,c.y+1.5*z,TW*z*.98,TH*z*.98,live?'rgba(70,130,90,.20)':'rgba(110,90,60,.16)');
+ const strokePath=(w,col,dash,off)=>{
+   ctx.strokeStyle=col;ctx.lineWidth=w;
+   if(dash){ctx.setLineDash(dash);ctx.lineDashOffset=off||0;}else ctx.setLineDash([]);
+   ctx.beginPath();
+   if(connN===0){ctx.moveTo(c.x-9*z,c.y);ctx.lineTo(c.x+9*z,c.y);}
+   else conn.forEach((on,i)=>{if(!on)return;ctx.moveTo(c.x,c.y);ctx.lineTo(edge[i].x,edge[i].y);});
+   ctx.stroke();ctx.setLineDash([]);};
+ /* 渠岸本體 + 岸緣深線（帝國大型引水金邊） */
+ if(tier===3)strokePath(bankW+5*z,'rgba(201,168,106,.9)');
+ strokePath(bankW+3.5*z,bankEdge);
+ strokePath(bankW,bankCol);
+ ctx.fillStyle=bankCol;ctx.beginPath();ctx.ellipse(c.x,c.y,bankW*.52,bankW*.30,0,0,7);ctx.fill();
+ /* 水面（乾渠為乾裂泥床、施工中為挖開的土渠） */
+ strokePath(waterW,waterCol);
+ ctx.fillStyle=waterCol;ctx.beginPath();ctx.ellipse(c.x,c.y,waterW*.55,waterW*.32,0,0,7);ctx.fill();
+ if(live&&!building){
+   /* 水面柔光 + 流動流紋（輕量虛線流動，不做流體模擬） */
+   strokePath(waterW*.45,'rgba(210,242,255,.35)');
+   if(detail>0&&ENVFX.on)strokePath(2.1*z,season===3?'rgba(255,255,255,.5)':'rgba(255,255,255,.55)',
+     [5*z,10*z],-time*(season===3?7:26)*z);
+   if(season===3){ /* 冬季薄冰：冰面 + 裂紋 */
+     strokePath(waterW*.82,'rgba(226,244,250,.55)');
+     if(detail>0){ctx.strokeStyle='rgba(130,175,205,.7)';ctx.lineWidth=1.1;
+       const h1=natHash(b.x,b.y,3);
+       ctx.beginPath();ctx.moveTo(c.x-10*z,c.y+(h1*6-3)*z);
+       ctx.lineTo(c.x-2*z,c.y+(h1*4-2)*z);ctx.lineTo(c.x+7*z,c.y+(h1*6-3)*z);ctx.stroke();}}
+   /* 反光閃爍 */
+   if(detail>0&&natHash(b.x,b.y,5)>.55){
+     const tw=.5+.5*Math.sin(time*2.8+b.x*2.3+b.y*1.7);
+     if(tw>.6){const px=c.x+Math.sin(b.x*5.1+b.y)*9*z,py=c.y-2*z,rr=3*z;
+       ctx.strokeStyle='rgba(255,255,240,'+(.3+.5*tw)+')';ctx.lineWidth=1.2;
+       ctx.beginPath();ctx.moveTo(px-rr,py);ctx.lineTo(px+rr,py);
+       ctx.moveTo(px,py-rr*.6);ctx.lineTo(px,py+rr*.6);ctx.stroke();}}
+ }else if(!building&&detail>0){ /* 乾渠裂紋 */
+   ctx.strokeStyle='rgba(90,70,45,.65)';ctx.lineWidth=1.1;
+   const h1=natHash(b.x,b.y,4);
+   ctx.beginPath();ctx.moveTo(c.x-8*z,c.y);ctx.lineTo(c.x-2*z,c.y+(h1*5-2.5)*z);
+   ctx.lineTo(c.x+4*z,c.y);ctx.lineTo(c.x+9*z,c.y+(h1*4-2)*z);ctx.stroke();
+ }
+ /* 渠岸細節：石塊/草叢/季節落花落葉（確定性 hash，不閃爍） */
+ if(detail>0){
+   for(let i=0;i<3;i++){const h=natHash(b.x,b.y,10+i);
+     const px=c.x+(h*44-22)*z,py=c.y+(natHash(b.x,b.y,20+i)*16-8)*z;
+     if(Math.abs(px-c.x)<bankW*.42&&Math.abs(py-c.y)<bankW*.24)continue;
+     if(tier>=2||h>.6){ctx.fillStyle=tier===1?'#a39a8a':'#8f8a7d';
+       ctx.beginPath();ctx.ellipse(px,py,3.4*z,2.1*z,0,0,7);ctx.fill();
+       ctx.fillStyle='rgba(255,255,255,.35)';
+       ctx.beginPath();ctx.ellipse(px-1*z,py-1*z,1.6*z,1*z,0,0,7);ctx.fill();}
+     else{ctx.strokeStyle=season===3?'#c8d8d2':season===2?'#b2a04f':'#5d9a44';
+       ctx.lineWidth=1.6*z;ctx.beginPath();
+       ctx.moveTo(px,py);ctx.quadraticCurveTo(px-2*z,py-5*z,px-3.5*z,py-7*z);
+       ctx.moveTo(px,py);ctx.quadraticCurveTo(px+1*z,py-6*z,px+2.5*z,py-8*z);ctx.stroke();}}
+   if(season===0||season===2){const h=natHash(b.x,b.y,31);
+     if(h>.45){ctx.fillStyle=season===0?'rgba(244,167,195,.85)':'rgba(217,123,46,.85)';
+       ctx.beginPath();ctx.ellipse(c.x+(h*36-18)*z,c.y+7*z,2.6*z,1.5*z,.5,0,7);ctx.fill();}}
+   if(tier===3){ /* 大型引水金邊飾點 */
+     ctx.fillStyle='#e8b93e';
+     conn.forEach((on,i)=>{if(!on)return;
+       ctx.beginPath();ctx.arc((c.x+edge[i].x)/2,(c.y+edge[i].y)/2-bankW*.34,1.7*z,0,7);ctx.fill();});}
+ }
+ /* 跨渠小橋：直線段木板橋（村民士兵直接跨越）、T/十字中央木平台 */
+ if(!building&&connN>=2){
+   const straightNS=conn[0]&&conn[2]&&!conn[1]&&!conn[3];
+   const straightEW=conn[1]&&conn[3]&&!conn[0]&&!conn[2];
+   if((straightNS||straightEW)&&((b.x+b.y)%4===0||opts.preview&&((b.x+b.y)%4===0))){ // 小橋每約4格一座，其餘渠段保持水面連續
+     const ang=straightNS?Math.atan2(16,32):Math.atan2(16,-32); // 渠向（螢幕）
+     ctx.save();ctx.translate(c.x,c.y);ctx.rotate(ang+Math.PI/2);
+     ctx.fillStyle='#a87f45';ctx.strokeStyle='#6b4a1f';ctx.lineWidth=1.4*z;
+     const bw=bankW*1.35,bh=9.5*z;
+     ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-bw/2,-bh/2,bw,bh,3*z);else ctx.rect(-bw/2,-bh/2,bw,bh);
+     ctx.fill();ctx.stroke();
+     ctx.strokeStyle='rgba(107,74,31,.75)';ctx.lineWidth=1.3*z;
+     for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*bw/5,-bh/2);ctx.lineTo(i*bw/5,bh/2);ctx.stroke();}
+     ctx.fillStyle='#8a6238';
+     [-bw/2+2*z,bw/2-4*z].forEach(px=>{ctx.fillRect(px,-bh/2-3.5*z,2.4*z,3.5*z);
+       ctx.fillRect(px,bh/2,2.4*z,3.5*z);});
+     ctx.restore();
+   }else if(connN>=3){
+     ctx.fillStyle='#a87f45';ctx.strokeStyle='#6b4a1f';ctx.lineWidth=1.4*z;
+     ctx.beginPath();ctx.ellipse(c.x,c.y,11.5*z,7*z,0,0,7);ctx.fill();ctx.stroke();
+     ctx.strokeStyle='rgba(107,74,31,.7)';ctx.lineWidth=1.2*z;
+     for(let i=-1;i<=1;i++){ctx.beginPath();
+       ctx.moveTo(c.x-10*z,c.y+i*4*z);ctx.lineTo(c.x+10*z,c.y+i*4*z);ctx.stroke();}}
+ }
+ /* 水車：城堡時代石砌水道起，取水口/沿線設置，通水才轉動 */
+ if(tier>=2&&!building&&(dirs.some(([dx,dy])=>canalSourceAt(b.x+dx,b.y+dy))||natHash(b.x,b.y,7)<.13)){
+   const mx=c.x+20*z,my=c.y-13*z,r=12.5*z;
+   ctx.strokeStyle='#6b4a1f';ctx.lineWidth=2.6*z;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(mx-6*z,my+r*.95);ctx.lineTo(mx,my);ctx.lineTo(mx+6*z,my+r*.95);ctx.stroke();
+   const ang=(live&&ENVFX.on?time*1.7:0)+b.id;
+   ctx.strokeStyle='#8a6238';ctx.lineWidth=2.4*z;
+   ctx.beginPath();ctx.arc(mx,my,r,0,7);ctx.stroke();
+   ctx.lineWidth=2*z;
+   for(let i=0;i<8;i++){const a=ang+i*Math.PI/4;
+     ctx.beginPath();ctx.moveTo(mx,my);
+     ctx.lineTo(mx+Math.cos(a)*r,my+Math.sin(a)*r);ctx.stroke();
+     ctx.fillStyle='#a87f45';
+     ctx.fillRect(mx+Math.cos(a)*r-2.2*z,my+Math.sin(a)*r-2.2*z,4.4*z,4.4*z);}
+   ctx.fillStyle='#5d4020';ctx.beginPath();ctx.arc(mx,my,2.6*z,0,7);ctx.fill();
+   if(live&&detail>0&&ENVFX.on){ctx.strokeStyle='rgba(190,235,255,.75)';ctx.lineWidth=1.5*z;
+     for(let i=0;i<3;i++){const ph=((time*1.4+i*.33+b.id*.1)%1);
+       ctx.globalAlpha=1-ph;ctx.beginPath();
+       ctx.arc(mx+8*z+ph*7*z,my+r*.7+ph*5*z,1.6*z,0,7);ctx.stroke();}
+     ctx.globalAlpha=1;}
+ }
+ /* 敵國水道小旗標示歸屬；玩家乾渠端點小警示（不擋面板） */
+ if(b.owner!=='player'&&natHash(b.x,b.y,9)<.22){
+   ctx.strokeStyle='#5d4020';ctx.lineWidth=1.8*z;
+   ctx.beginPath();ctx.moveTo(c.x+14*z,c.y+2*z);ctx.lineTo(c.x+14*z,c.y-13*z);ctx.stroke();
+   ctx.fillStyle=KINGDOMS[b.owner].color;ctx.beginPath();
+   ctx.moveTo(c.x+14*z,c.y-13*z);ctx.lineTo(c.x+23*z,c.y-10*z);ctx.lineTo(c.x+14*z,c.y-7*z);
+   ctx.closePath();ctx.fill();}
+ else if(b.owner==='player'&&!building&&!live&&connN<=1&&!opts.preview){
+   ctx.fillStyle='rgba(58,42,24,.88)';ctx.strokeStyle='#ffcf28';ctx.lineWidth=1.2;
+   ctx.beginPath();ctx.arc(c.x,c.y-15*z,7*z,0,7);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#ffcf28';ctx.font='800 '+Math.max(9,10*z)+'px sans-serif';
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!',c.x,c.y-14.5*z);
+   ctx.textAlign='left';ctx.textBaseline='alphabetic';}
+}
 function drawBuilding(b,time){
  const z=cam.zoom,enemy=b.owner!=='player';
  const cx=b.x+b.w/2,cy=b.y+b.h/2,sp=tileToScreen(cx,cy);
  if(sp.x<-260||sp.x>W+260||sp.y<-320||sp.y>H+200)return;
  const alpha=(b.built<1?.55+.45*b.built:1)*fadeAlpha(b,occluderSet.has(b)?.38:1)*(b.collapseAlpha!==undefined?b.collapseAlpha:1);ctx.globalAlpha=alpha;
- if(b.type!=='farm'&&b.type!=='wall'&&b.type!=='gate'){diamond(sp.x,sp.y+2*z,(b.w+b.h)*TW/2*z*.96,(b.w+b.h)*TH/2*z*.96,
+ if(b.type!=='farm'&&b.type!=='wall'&&b.type!=='gate'&&b.type!=='canal'){diamond(sp.x,sp.y+2*z,(b.w+b.h)*TW/2*z*.96,(b.w+b.h)*TH/2*z*.96,
    KINGDOMS[b.owner].color+(enemy?'45':'2e')); // 建築地基勢力色（萌芽綠/赤焰紅/紫晶紫/金穗黃）
    if(enemy){ctx.strokeStyle=KINGDOMS[b.owner].color;ctx.lineWidth=Math.max(2,2.6*z);
      const fw=(b.w+b.h)*TW/2*z*.96,fh=(b.w+b.h)*TH/2*z*.96;
@@ -9217,6 +9575,7 @@ function drawBuilding(b,time){
      ctx.strokeStyle='#6b4a1f';ctx.lineWidth=2.4*z;ctx.beginPath();ctx.moveTo(p.x-9*z,p.y);ctx.lineTo(p.x-9*z,p.y-17*z);ctx.moveTo(p.x+9*z,p.y);ctx.lineTo(p.x+9*z,p.y-17*z);ctx.stroke();
      ctx.fillStyle='#5a7fae';ctx.beginPath();ctx.moveTo(p.x-12.5*z,p.y-16*z);ctx.lineTo(p.x,p.y-25*z);ctx.lineTo(p.x+12.5*z,p.y-16*z);ctx.closePath();ctx.fill();
    }
+ } else if(b.type==='canal'){drawCanal(b,time);
  } else if(b.type==='fishhut'||b.type==='dock'){
    // 使用者設計圖去背貼圖：藍瓦木屋、魚招牌、木棧道、小漁船、海鷗魚簍（內嵌貼圖）
    // 碼頭共用本體放大 + 向水面延伸木棧道與王國旗幟區分
@@ -9242,8 +9601,8 @@ function drawBuilding(b,time){
  drawDamageCracks(b,sp,z); // v3.5 受損裂痕（血量越低越多，修復回升漸減、修滿消失）
  ctx.globalAlpha=1;
  if(b.built<1){ // 施工進度：城牆/城門不畫鷹架方框（避免殘留矩形框），只在牆頂上方一條不超過牆段寬的小進度條
-   if(b.type==='wall'||b.type==='gate'){
-     bar(sp.x,sp.y-(WALL_H[b.tier||1]+(b.type==='gate'?26:18))*z,30*z,b.built,'#f2b84b');
+   if(b.type==='wall'||b.type==='gate'||b.type==='canal'){
+     bar(sp.x,sp.y-((b.type==='canal'?18:WALL_H[b.tier||1]+(b.type==='gate'?26:18)))*z,30*z,b.built,'#f2b84b');
    }else{ // 其他建築鷹架貼齊底邊
      const spr=spriteOf(b);
      const sw=(spr?spr.w*.92:(b.w+b.h)*26)*z,
@@ -10370,7 +10729,22 @@ function render(time){
      });
      // 模型預覽（與正式建造一致的節點連線；城門只在城門預覽格出現）
      ctx.globalAlpha=.92;
-     if(placing==='wall'){
+     if(placing==='canal'){ /* v6.1 灌溉範圍（兩側3格）藍綠覆蓋 + 水道拼接預覽 */
+       if(info.livePrev&&info.livePrev.size){
+         const rangeSet=new Set();
+         for(const k of info.livePrev){const tx=k%MAP,ty=(k/MAP)|0;
+           for(let dy=-CANAL_RANGE;dy<=CANAL_RANGE;dy++)for(let dx=-CANAL_RANGE;dx<=CANAL_RANGE;dx++){
+             const rx=tx+dx,ry=ty+dy;
+             if(rx>=0&&ry>=0&&rx<MAP&&ry<MAP)rangeSet.add(ry*MAP+rx);}}
+         for(const k of rangeSet){const p=tileToScreen(k%MAP+.5,((k/MAP)|0)+.5);
+           if(p.x<-60||p.x>W+60||p.y<-60||p.y>H+60)continue;
+           diamond(p.x,p.y,TW*z,TH*z,'rgba(64,190,220,.11)');}}
+       const extra=new Map(info.tiles.filter((t,i)=>info.states[i]==='ok')
+         .map(t=>[t.y*MAP+t.x,{x:t.x,y:t.y,type:'canal',tier:canalTierForEra(S.era),
+           owner:'player',hp:1,maxhp:1,built:1,id:-1}]));
+       for(const f of extra.values())
+         drawCanal(f,time,{extra,preview:true,live:!!(info.livePrev&&info.livePrev.has(f.y*MAP+f.x))});
+     }else if(placing==='wall'){
        const extra=new Map(info.tiles.map(t=>[t.y*MAP+t.x,
          {x:t.x,y:t.y,type:'wall',tier:wallTierForEra(S.era),owner:'player',
           hp:1,maxhp:1,open:0,id:-1,_preview:true}]));
@@ -10561,7 +10935,10 @@ function drawMinimap(){
    mmx.fillStyle=KINGDOMS[bt.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.5;
    mmx.beginPath();mmx.arc(bt.x*s,bt.y*s,3.4,0,7);mmx.fill();mmx.stroke();mmx.globalAlpha=1;}});
  S.buildings.forEach(b=>{if(b.type!=='townhall'&&(b.owner==='player'||isExplored(b.x+b.w/2,b.y+b.h/2))){
-   const sz=Math.max(6.5,Math.max(b.w,b.h)*s*1.7),mx=(b.x+b.w/2)*s,my=(b.y+b.h/2)*s; // 方點=建築（放大到手機也看得見）
+   const mx=(b.x+b.w/2)*s,my=(b.y+b.h/2)*s;
+   if(b.type==='canal'){mmx.fillStyle=canalLive(b)?'#57b6e8':'#9a8a6a'; // v6.1 小地圖水道：通水藍、乾渠土色
+     mmx.fillRect(mx-2.2,my-2.2,4.4,4.4);return;}
+   const sz=Math.max(6.5,Math.max(b.w,b.h)*s*1.7); // 方點=建築（放大到手機也看得見）
    mmx.fillStyle=KINGDOMS[b.owner].color;mmx.strokeStyle='#fff6e0';mmx.lineWidth=1.3;
    mmx.beginPath();mmx.rect(mx-sz/2,my-sz/2,sz,sz);mmx.fill();mmx.stroke();}});
  (S.springs||[]).forEach(sp2=>{if(isExplored(sp2.x,sp2.y)){ // v3.5 治癒泉小地圖青綠標記
@@ -10729,6 +11106,10 @@ function normalizeLoaded(){
      b.def=WALL_TIERS[b.tier].def;b.open=b.open||0;
       if(b.type==='gate'&&b.gateOpen===undefined)b.gateOpen=false;} // 舊存檔城門預設關閉（安全），點城門面板可開啟
    else b.def=b.def!==undefined?b.def:b.type==='townhall'?8:b.type==='tower'?6:4;
+   if(b.type==='canal'){ // v6.1 水道欄位補齊（舊存檔無水道、水井原樣保留不動）
+     if(!b.tier)b.tier=canalTierForEra(b.owner==='player'?S.era:((kingdomOf(b.owner)||{}).era||0));
+     if(!b.maxhp)b.maxhp=CANAL_TIERS[b.tier].hp;
+     if(!b.hp||b.hp>b.maxhp)b.hp=b.maxhp;}
    b.burnT=b.burnT||0;b.burnSrc=null;
    b.combatT=0;b.deadFlag=false;b.queue=b.queue||[];
 b.queue.forEach(q=>{if(q.type==='sword')q.type='spearman';}); // v4.6 訓練佇列劍士→矛槍兵
@@ -12879,7 +13260,7 @@ $('continueBtn').onclick=()=>{
 newGame('conquest',256,undefined,'normal');syncTerritoryBtn(); // preview behind title: offset so townhall+villagers show beside the card
 cam.x=cam.tx+=effW>760?330:0;cam.y=cam.ty+=effW>760?60:0;
 try{if(localStorage.getItem(SAVE_KEY))$('continueBtn').style.display='inline-block';}catch(e){}
-window.MengyaGame={version:'6.0',Mengya,get S(){return S;},get MAP(){return MAP;},
+window.MengyaGame={version:'6.1',Mengya,get S(){return S;},get MAP(){return MAP;},
  newGame,simulate,applyDamage,calcDamage,commandHunt,declareWar,findPath,blocked,
  isVisible,isExplored,ANIMALS,KINGDOMS,ECO,kingdomSpots:()=>kingdomSpotsCache,
  saveGame,loadGame,render,BUILD,SPRITE_B,BUILD_H,zoomAt,pickAt,canPlace,tryPlace,addBuilding,demolishBuilding,openDemolishConfirm,popCap,pop,
@@ -12938,6 +13319,7 @@ window.MengyaGame={version:'6.0',Mengya,get S(){return S;},get MAP(){return MAP;
  oreTargets,treeTarget,oreFieldCounts,topUpMapResOnce,oreInfo,
 /* v4.6 矛槍兵 */ TRAIN,unitImg,spearTinted,
  /* v4.8 經濟平衡 */ GATHER_EFF,ERAS,ERA_REQ,eraReqOk,
+ /* v6.1 水利工程 */ CANAL_TIERS,CANAL_RANGE,canalTierForEra,canalAt,canalSourceAt,refreshCanals,canalLive,isIrrigated,canalWaterRate,canalLiveCount,upgradeAllCanals,placeCanalTiles,aiBuildCanal,drawCanal,canalPathTiles,
  /* v4.7 紫晶聖僧 */ MONK,updateMonk,monkPickTarget,castMonkHeal,monkTargetOK,
  /* V3.2 村莊生命感 */
  envFx:{get on(){return ENVFX.on;},toggle:envFxToggle,counts:()=>({smoke:ENVFX.smoke.length,sparks:ENVFX.sparks.length,leaves:ENVFX.leaves.length,flies:ENVFX.flies.length,birds:ENVFX.birds.length,snow:ENVFX.snow.length}),sample:()=>ENVFX.smoke.slice(0,24).map(p=>({bid:p.bid,t:+p.t.toFixed(2),life:+p.life.toFixed(2),r:+p.r.toFixed(1),h:+p.h.toFixed(1),a0:+p.a0.toFixed(2)}))}};
